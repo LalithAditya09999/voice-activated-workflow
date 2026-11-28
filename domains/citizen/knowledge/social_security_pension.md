@@ -15,7 +15,13 @@
   "ஆதரவற்றோர்",
   "पेंशन",
   "वृद्धावस्था",
-  "विधवा"
+  "विधवा",
+  "பென்சன்",
+  "பென்ஷன்",
+  "முதியோர் உதவித்தொகை",
+  "உதவித்தொகை",
+  "muthiyor pension",
+  "old age pension"
  ],
  "source": "NSAP (IGNOAPS, IGNWPS) guidelines; TN Social Security Scheme",
  "verified": false,

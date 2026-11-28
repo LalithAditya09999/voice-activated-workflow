@@ -29,6 +29,15 @@ def test_hybrid_beats_or_matches_keyword_search():
     assert score(hybrid, clear) >= 64 and score(hybrid, hard) >= 21 and score(hybrid, spoken) >= 47
 
 
+def test_real_farmer_questions_from_youtube_comments():
+    """50 real questions from comments on Tamil farming videos (text only, no names or links).
+    First scored before any tuning: 33/50. Kept as a regression guard."""
+    reg = load_registry(ROOT / "domains", ["farmer", "citizen"])
+    youtube = [e for e in EVAL if e["set"] == "youtube"]
+    assert len(youtube) == 50
+    assert score(lambda q: [d.id for d, _ in reg.search(q, 3)], youtube) >= 42
+
+
 def test_everyday_words_and_joined_words_are_understood():
     reg = load_registry(ROOT / "domains", ["farmer", "citizen"])
     assert "solar pump" in reg.expand_query("solar motor for my borewell")

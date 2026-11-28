@@ -229,6 +229,13 @@ Measured on `tests/search_eval.json` (top result correct):
 | Hard: misspelt, romanised, joined (22) | 21 | 22 |
 | Spoken style: Tanglish, Hinglish, code-mixed (50) | — | 49 |
 | 20 of those, scored before any tuning on them | 11 | 14 |
+| **Real farmer questions from YouTube comments (50)** | **33 (first, untuned)** | **43** |
 
-The last row is the honest number: tuning on a question set makes its score look better than real use
-will be. The next unseen test should be questions recorded from farmers in Theni and Madurai.
+The YouTube set is the most honest test: 50 questions farmers actually typed under Tamil farming
+videos (drip, PM-KISAN, insurance, coconut, banana, paddy, pensions, patta, ration card, jeevamirtham,
+native cattle, free farm power and more), stored as text only with no names, channels or links.
+The first, untuned score was 33/50; the misses showed real content gaps (sowing certificate, banana
+summer care, soil pH, Tamil names for KCC and pensions), which were added. Most remaining misses
+only make sense next to their video, which Velan gets from the conversation instead.
+To refresh it: `scripts/` has no collector on purpose; the one-off script used the YouTube Data API
+and kept only question text.

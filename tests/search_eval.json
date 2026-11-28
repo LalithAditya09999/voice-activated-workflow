@@ -716,5 +716,283 @@
   "expect": "grain_storage_pledge",
   "set": "spoken",
   "first_unseen": true
+ },
+ {
+  "q": "அரசு தரும் மானியத்தில் சொட்டு நீர் பாசனம் அமைக்க முடியுமா இல்லை மேலும் பணம் செலுத்தும் விதமாக இருக்குமா...",
+  "expect": "pmksy_micro_irrigation",
+  "set": "youtube"
+ },
+ {
+  "q": "நஞ்சை 1.5 ஏக்கர் மற்றும் புஞ்சை 3 ஏக்கர் இரண்டும் சேர்த்து ஐந்து ஏக்கருக்குள் இருந்தால் மானியம் பெற முடியுமா",
+  "expect": "pmksy_micro_irrigation",
+  "set": "youtube"
+ },
+ {
+  "q": "75% என்ன documents வேண்டும்,chitta irruku ,7 acres irruku",
+  "expect": "pmksy_micro_irrigation",
+  "set": "youtube"
+ },
+ {
+  "q": "Good day sir, என்னுடைய aadhar என்னை bank account ல் இணைத்து ஒரு மாதத்திற்க்கு மேல் ஆகிறது. இன்னும் pmkishan port ல் update ஆகவில்லை, என்ன செய்வது? Thanks",
+  "expect": "pm_kisan",
+  "set": "youtube"
+ },
+ {
+  "q": "My customer amount received regularly, last two years amount not received. that person name kyc pending list. but put aathar number record is not fount. what can i do?",
+  "expect": "pm_kisan",
+  "set": "youtube"
+ },
+ {
+  "q": "Nan new va insurance podanum epadi apply pantrathu bro?",
+  "expect": "pmfby",
+  "set": "youtube"
+ },
+ {
+  "q": "Sowing certificate எப்படி வாங்குவது",
+  "expect": "pmfby",
+  "set": "youtube"
+ },
+ {
+  "q": "Sir. For one single tree, how many times we can give aluminium phosphide , and what are the intervals between each time.",
+  "expect": "coconut_cultivation",
+  "set": "youtube"
+ },
+ {
+  "q": "சிவப்பு கூன் வண்டு தாக்கிய மரத்தின் ஓட்டை வழியாக நீர் வடிகிறது தடுக்க என்ன செய்யலாம்",
+  "expect": "coconut_cultivation",
+  "set": "youtube"
+ },
+ {
+  "q": "Sir thennai 2 years kannu ku yenna uram evlo vaikanum please sollunga",
+  "expect": "coconut_cultivation",
+  "set": "youtube"
+ },
+ {
+  "q": "How to protect banana tree in hot season",
+  "expect": "banana_cultivation",
+  "set": "youtube"
+ },
+ {
+  "q": "நண்பரே வணக்கம் செவ்வாழை மரத்திற்கு எவ்வளவு உரம் கொடுக்க வேண்டும் என்று எல்லோருக்கும் புரியும் படி சொன்னீர்கள் நன்றி ❤",
+  "expect": "banana_cultivation",
+  "set": "youtube"
+ },
+ {
+  "q": "Bro goat manure evlo kg per red banana kodukalam?",
+  "expect": "banana_cultivation",
+  "set": "youtube"
+ },
+ {
+  "q": "Natthula vella vellaya irukku bro enna marunthu adikkalam",
+  "expect": "paddy_sri",
+  "also": [
+   "crop_protection_ipm"
+  ],
+  "set": "youtube"
+ },
+ {
+  "q": "R.N.R.நெல் நட்டுள்ளேன். 10 நாட்களுக்குள் களைக் கொல்லிபோடமுடியவில்லை.இப்பொழுது நடவு நட்டு 30 நாட்கள் ஆகிறது. கைகளால்களை எடுத்துவிட்டேன்.என்றாலும் களை அதிகமாக உள்ளது. களைக்கொல்லி போடலாமா?",
+  "expect": "paddy_sri",
+  "set": "youtube"
+ },
+ {
+  "q": "மூன்றாம் நிலைஉரம்என்னதெளிக்கலாம் ஏக்கருக்கு",
+  "expect": "paddy_sri",
+  "also": [
+   "soil_health_card"
+  ],
+  "set": "youtube"
+ },
+ {
+  "q": "Varumai kottirku keel irunthal mattum than muthiyor thogai kidaikkuma? Sir",
+  "expect": "social_security_pension",
+  "set": "youtube"
+ },
+ {
+  "q": "ஐயா நான் பிரைவேட் கம்பெனியில் வேலை பார்த்து ஓய்வு பெற்று உள்ளேன் பென்சன் 1500/ வருகிறது இதற்கு நான் apply பண்ண முடியுமா",
+  "expect": "social_security_pension",
+  "set": "youtube"
+ },
+ {
+  "q": "ஐயா தனியாரில் வேலை செய்த எனக்கு பதிவு செய்யாத காரணத்தால் முதியோர் பென்ஷன் வாங்க இயலவில்லை எனக்கு வயது எழுபது ஆகிறது இப்போது கிடைக்குமா அறியவிரும்புகிறேன். சிலர் கிடைக்காதுஎன்கின்றனர் இதற்கு முடிவ எப்படி.",
+  "expect": "social_security_pension",
+  "set": "youtube"
+ },
+ {
+  "q": "முதியோர் உதவித்தொகை அப்ரூவல் ஆகி ஒரு மாதம் ஆகியும் பணம் வரவில்லை என்ன செய்வது. இந்த மாதமும் வரவில்லை",
+  "expect": "social_security_pension",
+  "set": "youtube"
+ },
+ {
+  "q": "மாதாமாதம் முதியோர் உதவித்தொகை வந்துவிட்டது என்பதை ஆன்லைன் மூலம் தெரிந்து கொள்ள முடியுமா",
+  "expect": "social_security_pension",
+  "set": "youtube"
+ },
+ {
+  "q": "anna 28 widow pension epdi vagathunu vedio poduga pls",
+  "expect": "social_security_pension",
+  "set": "youtube"
+ },
+ {
+  "q": "இரண்டு சிலிண்டர் இருந்தால் முதியோர் உதவி தொகைக்கு விண்ணப்பிக்க முடியாதா?",
+  "expect": "social_security_pension",
+  "set": "youtube"
+ },
+ {
+  "q": "உறவு மகள் என்பதற்கு பதிலாக மனைவி என்று பட்டாவில் இருக்கிறது எப்படி மாற்றுவது",
+  "expect": "patta_transfer",
+  "set": "youtube"
+ },
+ {
+  "q": "அண்ணா பட்டா அப்பா பெயரில் உள்ளது என் பெயரில் மாற்ற முடியுமா",
+  "expect": "patta_transfer",
+  "set": "youtube"
+ },
+ {
+  "q": "two people jointly bought the land. both their name should come on the new patta, how to apply sir",
+  "expect": "patta_transfer",
+  "set": "youtube"
+ },
+ {
+  "q": "Thank you for your useful updates, ration cardla number add pannita apram, antha process complete aga evlo nal agum bro...",
+  "expect": "ration_card",
+  "set": "youtube"
+ },
+ {
+  "q": "Sir Nan new subscriber Oru doubt sir Enkita birth certificate eruku pappaku 11 month thaan aaguthu Eppo ration cardla serklaama Or age eligble ethaachum erukaa",
+  "expect": "ration_card",
+  "set": "youtube"
+ },
+ {
+  "q": "பெயர் சேர்த்து பிறகு எவ்வளவு நாட்களில் நமது ration Card la add பன்னுவாங்க",
+  "expect": "ration_card",
+  "set": "youtube"
+ },
+ {
+  "q": "மருமகள் குடும்ப அட்டையில் சேர்க்க என்ன document அப்லோடு செய்யலாம்",
+  "expect": "ration_card",
+  "set": "youtube"
+ },
+ {
+  "q": "Ration card phone number link pannuvathu eppadi?",
+  "expect": "ration_card",
+  "set": "youtube"
+ },
+ {
+  "q": "ஜிவாமிர்தம் தயாரிப்பு எவ்வளவு நாள் கெடாமல் இருக்கும் ஜயா",
+  "expect": "nammalvar_preparations",
+  "also": [
+   "organic_inputs"
+  ],
+  "set": "youtube"
+ },
+ {
+  "q": "Is Jeevamirtham and Panchakaviyam different ?",
+  "expect": "nammalvar_preparations",
+  "also": [
+   "organic_inputs",
+   "compare_soil_nutrition"
+  ],
+  "set": "youtube"
+ },
+ {
+  "q": "ஜீவாமிர்தத்தை ஒரு ஏக்கர் நெல் வயலுக்கு நடவு முதல் அறுவடை வரை எத்தனை முறை பயன்படுத்த வேண்டும் எவ்வளவு நாள் இடைவெளியில் பயன்படுத்த வேண்டும்",
+  "expect": "nammalvar_preparations",
+  "also": [
+   "organic_inputs"
+  ],
+  "set": "youtube"
+ },
+ {
+  "q": "ஐயா இந்த ஜீவாமிர்தத்தை இலையின் மீது தெளிக்கலாமா..?",
+  "expect": "nammalvar_preparations",
+  "also": [
+   "organic_inputs"
+  ],
+  "set": "youtube"
+ },
+ {
+  "q": "ஆலம்பாடி மாடு இப்போதும் இருக்கின்றதா?",
+  "expect": "tn_native_breeds",
+  "set": "youtube"
+ },
+ {
+  "q": "Very useful information sir. I'm at dindigul which native breed is good for milking in dindigul sir",
+  "expect": "tn_native_breeds",
+  "also": [
+   "dairy_cattle_care"
+  ],
+  "set": "youtube"
+ },
+ {
+  "q": "குமரி மாவட்டத்தில் பசு மாடுகள் வளர்க்க முடியுமா?",
+  "expect": "tn_native_breeds",
+  "also": [
+   "dairy_cattle_care"
+  ],
+  "set": "youtube"
+ },
+ {
+  "q": "Enaku 35 cent vivasayam nilam ulladhu ethanai aadu valarkalam",
+  "expect": "goat_farming",
+  "set": "youtube"
+ },
+ {
+  "q": "கடலைச் செடி பிடுங்கி எத்தனையாவது நாளில் மண் பரிசோதனை செய்யலாம். நிலம் ஈரமாக இருக்கும் போது செய்யலாமா",
+  "expect": "soil_health_card",
+  "set": "youtube"
+ },
+ {
+  "q": "bro soil pH value pathi soniga matha enna enna lam erukkanum athu evalow erukkanum atha pathi solluka bro",
+  "expect": "soil_health_card",
+  "set": "youtube"
+ },
+ {
+  "q": "மேடம் எனக்கு உதவுங்கள் எனக்கு சொந்தமாக எந்த ஒரு நிலமும் கிடையாது நான் கிசான் கிரெடிட் கார்ட் என்னிடம் இல்லை இதை நான் இந்த ஸ்கீமை நான் எப்படி பயன்படுத்துவது எனக்கு சொல்லுங்கள்",
+  "expect": "kcc",
+  "set": "youtube"
+ },
+ {
+  "q": "EPpo tracter subsidy Ella news Spride pannthinga",
+  "expect": "farm_machinery_subsidy",
+  "set": "youtube"
+ },
+ {
+  "q": "Sir எ கிட்ட 60 cent நிலம் இருக்கு ஆனால் தன்னிக்கு மின் இணைப்பு இல்லை, இப்போ இருக்குற இலவச விவசாய மின் இணைப்புக் எப்படி apply செய்வது சொல்லுங்க please😢",
+  "expect": "farm_power_connection",
+  "set": "youtube"
+ },
+ {
+  "q": "இலவச மின் இணைப்பு என்னென்ன ப்ரூப் தேவை படும் சொல்லுங்க ப்ரோ",
+  "expect": "farm_power_connection",
+  "set": "youtube"
+ },
+ {
+  "q": "நான் சோலார் போட்டுள்ளேன் தட்கல் மின்சாரம் கிடைக்குமா",
+  "expect": "farm_power_connection",
+  "also": [
+   "pm_kusum"
+  ],
+  "set": "youtube"
+ },
+ {
+  "q": "How to get free Eb connection",
+  "expect": "farm_power_connection",
+  "set": "youtube"
+ },
+ {
+  "q": "தக்கல் மின்சாரம் கட் ஆஃப் தேதி எப்போ வரும்",
+  "expect": "farm_power_connection",
+  "set": "youtube"
+ },
+ {
+  "q": "தக்காளி அடிப்பாகம் கருப்பாக மாறி விடுகிறது என்ன செய்ய?",
+  "expect": "vegetables_tomato_brinjal",
+  "set": "youtube"
+ },
+ {
+  "q": "தக்காளி தளிர் கபிலமஞ்சள் ஆவது ஏன்",
+  "expect": "vegetables_tomato_brinjal",
+  "set": "youtube"
  }
 ]

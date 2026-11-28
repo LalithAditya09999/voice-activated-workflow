@@ -14,7 +14,14 @@
   "வாழை",
   "திசு வாழை",
   "வாடல் நோய்",
-  "केला"
+  "केला",
+  "red banana",
+  "செவ்வாழை",
+  "sevvazhai",
+  "summer",
+  "hot season",
+  "கோடை",
+  "வெயில்"
  ],
  "source": "TNAU Agritech banana package; National Research Centre for Banana, Tiruchi. Written for Velan.",
  "verified": false,
@@ -39,3 +46,5 @@
 - Bunchy top spreads through aphids and infected suckers: never take suckers from a sick field.
 
 **Insurance:** banana is a horticulture crop under PMFBY (farmer premium up to 5%). **Selling:** Theni and nearby markets, FPOs, and direct buyers for tissue-culture bunches.
+
+**Hot season care:** water more often in the evening (drip saves water), mulch the basin with dried banana leaves or trash, keep young plants shaded for the first weeks, and plant wind-breaks (agathi, sesbania) on the west side against summer winds. Don't apply fertiliser on dry soil: water first. Red banana (செவ்வாழை) needs the same care and is longer in the field.

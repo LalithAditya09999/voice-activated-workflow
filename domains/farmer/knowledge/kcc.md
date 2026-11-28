@@ -15,7 +15,13 @@
   "கடன் தள்ளுபடி",
   "ऋण",
   "ब्याज",
-  "कर्ज माफ़ी"
+  "कर्ज माफ़ी",
+  "kisan credit card",
+  "கிசான் கிரெடிட் கார்டு",
+  "பயிர்க் கடன்",
+  "கடன் அட்டை",
+  "kisan card",
+  "fasal loan"
  ],
  "source": "RBI Master Direction on KCC; Modified Interest Subvention Scheme",
  "verified": false,

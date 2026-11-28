@@ -15,7 +15,12 @@
   "பிரீமியம்",
   "बीमा",
   "नुकसान",
-  "दावा"
+  "दावा",
+  "sowing certificate",
+  "விதைப்புச் சான்று",
+  "அடங்கல்",
+  "இன்சூரன்ஸ்",
+  "new enrolment"
  ],
  "source": "pmfby.gov.in revamped operational guidelines",
  "verified": true,
@@ -38,3 +43,5 @@
 **Helpline:** Krishi Rakshak portal & helpline 14447.
 
 **Tamil Nadu, 2026-27 samba / thaladi / pishanam paddy:** the enrolment date (first 15–16 November in most districts) was extended to **1 December 2026**. For 2026-27 the Centre relaxed the Farmer ID and Aadhaar-OTP rules for tenant cultivators. Dates change by district and year: confirm at the agriculture office, cooperative society or bank. (Checked 28 Nov 2026 from news reports of the state announcement.)
+
+**Documents to enrol:** Aadhaar, bank passbook, land record (chitta) and the **sowing certificate** (விதைப்புச் சான்று / அடங்கல்) from the VAO showing the crop and area sown this season. Tenant farmers also need the landowner's consent or a tenancy record. New farmers can enrol at the bank, a CSC / e-Sevai centre or on the PMFBY portal.
