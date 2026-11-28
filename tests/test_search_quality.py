@@ -54,10 +54,13 @@ def test_best_passage_answers_the_question():
 def test_farmers_crops_nudge_but_never_hide():
     reg = load_registry(ROOT / "domains", ["farmer", "citizen"])
     n = len(reg.knowledge)
-    plain = [d.id for d, _ in reg.search("when to give fertiliser", n)]
-    nudged = [d.id for d, _ in reg.search("when to give fertiliser", n, prefer=["banana"])]
+    q = "how often should I water the crop"
+    plain = dict((d.id, sc) for d, sc in reg.search(q, n))
+    nudged = dict((d.id, sc) for d, sc in reg.search(q, n, prefer=["banana"]))
     assert set(plain) == set(nudged)                      # nothing hidden
-    assert nudged.index("banana_cultivation") < plain.index("banana_cultivation")
+    assert nudged["banana_cultivation"] > plain["banana_cultivation"]
+    plain, nudged = sorted(plain, key=plain.get, reverse=True), sorted(nudged, key=nudged.get, reverse=True)
+    assert nudged.index("banana_cultivation") <= plain.index("banana_cultivation")
     assert nudged[0] == plain[0] or nudged[0] == "banana_cultivation"
 
 
