@@ -40,7 +40,10 @@ Status: ✅ confirmed by an official document · 🟡 confirmed by news / second
 4. **Crop calendar timings** (`domains/farmer/calendar.json`): not checked yet. Compare against the TNAU Crop Production Guide at [agritech.tnau.ac.in](https://agritech.tnau.ac.in).
 5. Nammalvar material: needs permission from the rights holders, as noted in the README.
 
-## Something new to consider
+## Farmer ID (AgriStack)
 
-A **Farmer ID (AgriStack Farmer Registry)** is becoming a requirement for PM-KISAN and crop insurance. Velan
-doesn't cover it yet; a short knowledge article and a "Farmer ID" chip would be a good next step.
+Added as `domains/farmer/knowledge/farmer_id_agristack.md`. Confirmed: Tamil Nadu's registry is Farmer Registry TN,
+with a TNAU registration guide dated May 2026 ([PDF](https://agritech.tnau.ac.in/pdf/விவசாயி%20பதிவுசெய்யும்%20செயல்முறை%20–%20Farmer%20Registry%20TN%20மொபைல்%20செயலியில்%20(1).pdf));
+about 31 lakh TN Farmer IDs by July 2025 ([Lok Sabha reply](https://eparlib.sansad.in/bitstream/123456789/2996885/1/AU310_EyQz8b.pdf)).
+Not confirmed: exactly which schemes require it in Tamil Nadu this season, so the article tells farmers to ask.
+Portal to check by hand: https://tnfr.agristack.gov.in/

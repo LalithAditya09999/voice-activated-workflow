@@ -231,6 +231,12 @@ Measured on `tests/search_eval.json` (top result correct):
 | 20 of those, scored before any tuning on them | 11 | 14 |
 | **Real farmer questions from YouTube comments (50)** | **33 (first, untuned)** | **43** |
 
+**A trained model (tried, switched off).** `scripts/train_query_model.py` trains a naive-Bayes model on the
+465 other collected comments, labelled roughly by the topic they were collected under. On held-back comments it
+helped (21 → 37 of 93), but every blend weight that helped also hurt the hand-labelled questions (65 → 20 at its
+best validation weight), so the saved model has weight 0. The script now refuses any weight that makes the
+hand-labelled sets worse. It needs more and cleaner labelled questions before it earns its place.
+
 The YouTube set is the most honest test: 50 questions farmers actually typed under Tamil farming
 videos (drip, PM-KISAN, insurance, coconut, banana, paddy, pensions, patta, ration card, jeevamirtham,
 native cattle, free farm power and more), stored as text only with no names, channels or links.

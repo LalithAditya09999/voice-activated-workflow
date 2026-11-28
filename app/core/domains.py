@@ -17,7 +17,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .semantic import CharNgramIndex
+from .semantic import CharNgramIndex, char_ngrams
 from .text import normalize, tokens
 
 # trailing Tamil / Devanagari vowel signs and virama: உரம் / உரமா / உரமும் share the stem உரம
@@ -92,6 +92,8 @@ class Registry:
     _ml: CharNgramIndex | None = None
     synonyms: list[dict] = field(default_factory=list)   # how people say it -> what the articles say
     _sections: dict[str, list[tuple[str, Counter]]] = field(default_factory=dict)
+    query_model: dict = field(default_factory=dict)   # learned from real farmer questions (scripts/train_query_model.py)
+    query_model_weight: float = 0.0
 
     # ---------- knowledge search (BM25-lite, works across scripts) ----------
     def _index(self) -> None:
@@ -160,6 +162,11 @@ class Registry:
                         best[end] = cand
         return best[n] if best[n] and len(best[n]) > 1 else None
 
+    def _learned_scores(self, text: str) -> dict[str, float]:
+        f = Counter(f"w:{t}" for t in search_tokens(text) if len(t) > 1)
+        f.update(f"c:{g}" for g in char_ngrams(text, (4,)) if g.strip())
+        return {label: sum(w.get(x, 0) for x in f) for label, w in self.query_model.items()}
+
     def best_passage(self, doc_id: str, query: str) -> str:
         """The paragraph of an article that best answers the question (for reading out)."""
         q = [t for t in search_tokens(self.expand_query(query)) if len(t) > 1]
@@ -181,6 +188,13 @@ class Registry:
         ml = self._ml.query(query) if self._ml else {}
         top_kw, top_ml = max(kw.values(), default=0) or 1, max(ml.values(), default=0) or 1
         scores = {i: 0.5 * kw.get(i, 0) / top_kw + 0.5 * ml.get(i, 0) / top_ml for i in set(kw) | set(ml)}
+        if self.query_model and self.query_model_weight:
+            learned = self._learned_scores(query)
+            top_l = max(learned.values(), default=0)
+            if top_l > 0:
+                w = self.query_model_weight
+                scores = {i: (1 - w) * scores.get(i, 0) + w * max(learned.get(i, 0), 0) / top_l
+                          for i in set(scores) | {j for j, v in learned.items() if v > 0 and j in self.knowledge}}
         for p in prefer or []:
             p = p.lower().rstrip("s")
             for i in scores:
@@ -329,6 +343,11 @@ def load_registry(domains_dir: Path, enabled: list[str]) -> Registry:
         for k in svc.knowledge:
             if k not in reg.knowledge:
                 raise ValueError(f"Service {svc.id} references missing knowledge doc {k}")
+    qm = domains_dir / "_common" / "query_model.json"
+    if qm.exists():
+        data = json.loads(qm.read_text(encoding="utf-8"))
+        reg.query_model = {k: v for k, v in data.get("articles", {}).items() if k in reg.knowledge}
+        reg.query_model_weight = float(data.get("weight", 0))
     syn = domains_dir / "_common" / "synonyms.json"
     if syn.exists():
         reg.synonyms = json.loads(syn.read_text(encoding="utf-8")).get("groups", [])

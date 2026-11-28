@@ -534,6 +534,18 @@
     "அடங்கல்"
    ],
    "means": "sowing certificate crop insurance enrolment"
+  },
+  {
+   "say": [
+    "agriestack",
+    "agristack",
+    "agri stack",
+    "farmer id",
+    "farmer registry",
+    "id kekuthu",
+    "அடையாள எண்"
+   ],
+   "means": "farmer id agristack farmer registry"
   }
  ]
 }
