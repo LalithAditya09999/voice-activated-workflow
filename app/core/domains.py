@@ -86,6 +86,7 @@ class Registry:
     forms: dict[str, dict] = field(default_factory=dict)
     knowledge: dict[str, KnowledgeDoc] = field(default_factory=dict)
     schemes: list[dict] = field(default_factory=list)
+    calendar: dict = field(default_factory=lambda: {"crops": {}})  # suggested crop calendar (farm plan)
     _idf: dict[str, float] = field(default_factory=dict)
     _doc_tf: dict[str, Counter] = field(default_factory=dict)
     _ml: CharNgramIndex | None = None
@@ -233,6 +234,9 @@ def load_registry(domains_dir: Path, enabled: list[str]) -> Registry:
             for s in json.loads(schemes.read_text(encoding="utf-8")):
                 s["domain"] = name
                 reg.schemes.append(s)
+        cal = pack / "calendar.json"
+        if cal.exists():
+            reg.calendar["crops"].update(json.loads(cal.read_text(encoding="utf-8")).get("crops", {}))
 
     # validate cross references early so a bad pack fails at startup, not mid-call
     for svc in reg.services.values():

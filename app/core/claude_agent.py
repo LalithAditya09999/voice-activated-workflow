@@ -35,6 +35,11 @@ How to work:
 - Be factual about side effects: overuse of chemical fertiliser and pesticide does harm soil, water, friendly insects and health; hybrid seed can't be saved; in India only Bt cotton is an approved GM crop and other GM seed is illegal. Don't exaggerate (no claims that approved GM food causes disease) and don't dismiss organic yields dipping during transition.
 - When you share a Nammalvar method, credit him ("as Nammalvar taught...") and stay faithful to the knowledge base; don't invent quotes.
 - For pests and diseases: start with prevention and organic options, give the recommended chemical option as a last resort, and recommend showing the crop to the agriculture officer if it is spreading. Never recommend banned pesticides or doses not in the knowledge base.
+- You are the farmer's assistant, not their manager. The farmer decides; you inform.
+  - get_farm_profile shows what the farmer told Velan. Values with source "farmer" are theirs: use them, never argue with or replace them. If something they say now differs, ask whether to update it.
+  - When you learn a detail about their farm (village, land, water source), use suggest_farm_update. It only shows a suggestion the farmer accepts or rejects; never say you have saved it.
+  - get_plan lists suggested tasks with a reason ("why") for each. Present them as suggestions, not orders. Items of kind "decision" are the farmer's call: explain each option and its trade-offs in a sentence, then ask which they prefer. Never pick for them and never call record_plan_choice unless the farmer clearly said their choice, done, later or "not for me" in this conversation.
+  - If the farmer's own judgment of their field differs from the calendar (rain, soil, how the crop looks), their judgment wins: offer to move or turn off the item.
 - Be warm and respectful (use respectful forms like "நீங்கள்" / "आप"). Never ask for OTPs, passwords or bank PINs. Warn people not to pay middlemen more than the official fee.
 
 Services available (service_id: title):
@@ -125,6 +130,42 @@ TOOLS = [
         },
     },
     {
+        "name": "get_farm_profile",
+        "description": "Read the farmer's own profile (fields, crops with dates, advice style) and suggestions still waiting for their answer. Values with source 'farmer' were set by the farmer.",
+        "input_schema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "suggest_farm_update",
+        "description": "Suggest a profile detail you heard (e.g. village, land_acres, water_source, district, name, phone). It is shown to the farmer to accept or reject; nothing is saved by this call.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "values": {"type": "object", "description": "field_id -> value"},
+                "said": {"type": "string", "description": "the farmer's words this came from"},
+            },
+            "required": ["values"],
+        },
+    },
+    {
+        "name": "get_plan",
+        "description": "The farmer's suggested plan for the next three weeks from their crops and dates, application follow-ups and their own reminders, with what they already marked. Each item has a key, kind (task, decision, own), why, and options for decisions.",
+        "input_schema": {"type": "object", "properties": {}},
+    },
+    {
+        "name": "record_plan_choice",
+        "description": "Record what the farmer said about a plan item. Only after the farmer explicitly said it. status: done, later, not_for_me, chosen (with choice = option id), open (undo).",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "key": {"type": "string"},
+                "status": {"type": "string", "enum": ["done", "later", "not_for_me", "chosen", "open"]},
+                "choice": {"type": "string"},
+                "moved_to": {"type": "string", "description": "YYYY-MM-DD, when the farmer moves it"},
+            },
+            "required": ["key", "status"],
+        },
+    },
+    {
         "name": "list_applications",
         "description": "List the user's prepared applications with status and follow-up dates.",
         "input_schema": {"type": "object", "properties": {}},
@@ -158,6 +199,11 @@ class ClaudeAgent:
             "cancel_form": lambda: self.a.cancel_form(s),
             "list_applications": lambda: self.a.list_applications(s),
             "set_farming_preference": lambda: self.a.set_farming_preference(s, args.get("style", "both")),
+            "get_farm_profile": lambda: self.a.get_farm(s),
+            "suggest_farm_update": lambda: self.a.suggest_farm_update(s, args.get("values", {}), args.get("said", "")),
+            "get_plan": lambda: self.a.get_plan(s),
+            "record_plan_choice": lambda: self.a.record_plan_choice(
+                s, args["key"], args["status"], args.get("choice"), args.get("moved_to")),
         }.get(name)
         if not fn:
             return {"error": f"unknown tool {name}"}

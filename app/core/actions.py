@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 
 from .domains import Registry
 from .eligibility import evaluate
+from .farm import PROFILE_FIELDS, FarmStore, build_plan
 from .forms import FieldError, FormSession, message, t
 from .tracker import Tracker
 
@@ -36,9 +37,10 @@ def spoken_digits(value) -> str:
 
 
 class Actions:
-    def __init__(self, registry: Registry, tracker: Tracker):
+    def __init__(self, registry: Registry, tracker: Tracker, farm: FarmStore | None = None):
         self.reg = registry
         self.tracker = tracker
+        self.farm = farm or FarmStore(tracker.db_path)
 
     # ---------------- knowledge ----------------
     def search_knowledge(self, s: Session, query: str, k: int = 3) -> dict:
@@ -180,7 +182,8 @@ class Actions:
             "deadline_note": t(form.get("deadline_note", ""), s.lang),
         }
         s.emit("application", app_view)
-        return {"submitted": True, **app_view}
+        noticed = self._notice_profile(s, values, said=t(form["title"], s.lang))
+        return {"submitted": True, **app_view, "profile_suggestions": noticed}
 
     def cancel_form(self, s: Session) -> dict:
         s.form = None
@@ -192,6 +195,7 @@ class Actions:
         if style not in ("organic", "conventional", "both"):
             return {"error": "style must be organic, conventional or both"}
         s.farming_style = style
+        self.farm.set_prefs(s.user_id, {"style": style})  # the farmer said it, so it is theirs
         s.emit("preference", style)
         return {"farming_style": style}
 
@@ -212,3 +216,41 @@ class Actions:
              "follow_up_on": a["follow_up_on"], "overdue": a["overdue"]}
             for a in apps
         ]}
+
+    # ---------------- the farmer's own farm and plan (Velan suggests, the farmer decides) ----------------
+    def _notice_profile(self, s: Session, values: dict, said: str = "") -> list[dict]:
+        found = {k: values[k] for k in PROFILE_FIELDS if values.get(k) not in (None, "")}
+        added = self.farm.suggest(s.user_id, found, said=said) if found else []
+        if added:
+            s.emit("farm_suggestions", added)
+        return added
+
+    def get_farm(self, s: Session) -> dict:
+        data = self.farm.get(s.user_id)
+        return {
+            "fields": {k: {**v, "label": t(PROFILE_FIELDS[k], s.lang)} for k, v in data["fields"].items()},
+            "crops": data["crops"], "prefs": data["prefs"],
+            "waiting_for_farmer": data["suggestions"],
+            "note": "Values with source 'farmer' were set by the farmer; never contradict or replace them.",
+        }
+
+    def suggest_farm_update(self, s: Session, values: dict, said: str = "") -> dict:
+        added = self._notice_profile(s, values, said)
+        return {"suggested": added, "saved": False,
+                "note": "Shown to the farmer to accept or reject. Nothing is saved until they accept. "
+                        "Values the farmer already set are kept."}
+
+    def get_plan(self, s: Session) -> dict:
+        farm = self.farm.get(s.user_id)
+        plan = build_plan(farm, self.reg.calendar, s.lang, applications=self.tracker.list(s.user_id))
+        plan["has_crops"] = bool(farm["crops"])
+        s.emit("plan", plan)
+        return plan
+
+    def record_plan_choice(self, s: Session, key: str, status: str, choice: str | None = None,
+                           moved_to: str | None = None) -> dict:
+        try:
+            self.farm.set_item(s.user_id, key, status, choice=choice, moved_to=moved_to)
+        except ValueError as e:
+            return {"error": str(e)}
+        return {"recorded": {"key": key, "status": status, "choice": choice, "moved_to": moved_to}}

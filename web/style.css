@@ -352,3 +352,54 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .settings { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .settings .mode-chip { align-self: auto; }
+
+/* ---------- My farm and This week: quiet, editable, the farmer's own ---------- */
+.farm-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 22px; }
+.quiet-btn { border: 0; background: transparent; color: var(--ink); font: 600 16px/1.2 var(--text); padding: 10px 12px; min-height: 44px; border-bottom: 2px solid var(--line); border-radius: 0; display: inline-flex; align-items: center; gap: 6px; }
+.quiet-btn:hover { border-bottom-color: var(--turmeric); }
+.dot-badge { background: var(--turmeric); color: var(--deep); font-size: 12px; font-weight: 700; border-radius: 99px; min-width: 20px; height: 20px; display: inline-grid; place-items: center; padding: 0 5px; }
+.sheet-note { margin: -4px 0 12px; color: var(--muted); font-size: 15px; }
+.sub-head { margin: 18px 0 8px; font-size: 16px; color: var(--ink); }
+.plan-list { display: grid; gap: 10px; }
+.pi { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: var(--card); }
+.pi-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.pi-crop { font-weight: 600; color: var(--leaf); }
+.pi-date { margin-left: auto; }
+.pi-text { margin: 4px 0 6px; color: var(--ink); font-weight: 600; }
+.pi-why summary { cursor: pointer; color: var(--muted); font-size: 15px; }
+.pi-why p { margin: 4px 0; font-size: 15px; }
+.pi-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.pi-state { color: var(--leaf); font-weight: 600; font-size: 15px; }
+.pi-move { font: inherit; padding: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); }
+.tag.call { background: var(--turmeric-soft); color: var(--ink); }
+.tag.own { background: color-mix(in srgb, var(--leaf) 14%, transparent); color: var(--leaf); }
+.opt-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.opt { border: 1.5px solid color-mix(in srgb, var(--turmeric) 55%, var(--line)); background: transparent; color: var(--ink); border-radius: 10px; padding: 8px 12px; min-height: 44px; font: 600 15px/1.2 var(--text); }
+.opt:hover { background: var(--turmeric-soft); }
+.mini { border: 0; border-radius: 10px; padding: 8px 12px; min-height: 40px; font: 700 14px/1 var(--text); background: var(--leaf); color: var(--leaf-ink); }
+.mini.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.linkish { border: 0; background: none; color: var(--leaf); font: 600 15px var(--text); padding: 4px 0; text-decoration: underline; }
+.own { margin-top: 14px; }
+.own summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 8px 0; }
+.row-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 6px; }
+.row-form input, .row-form select, .farm-fields input, .pi input { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); min-height: 44px; }
+.row-form input:not([type]), .row-form #ownText { flex: 1 1 180px; }
+.row-form .btn { min-height: 44px; padding: 8px 16px; }
+.mini-label { display: grid; gap: 2px; font-size: 13px; color: var(--muted); }
+.narrow { width: 90px; }
+.farm-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.farm-fields .ff { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+.farm-fields .btn { grid-column: 1 / -1; }
+.badge-set { color: var(--leaf); font-weight: 600; }
+.sg-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.sg { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.sg small { color: var(--muted); }
+.sg-acts { display: flex; gap: 6px; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { border: 1.5px solid var(--line); background: transparent; color: var(--ink); border-radius: 10px; padding: 8px 12px; min-height: 44px; font: 600 15px var(--text); }
+.seg button[aria-pressed="true"] { border-color: var(--leaf); background: color-mix(in srgb, var(--leaf) 12%, transparent); }
+.seg-note { width: 100%; color: var(--muted); }
+.plan-mini { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
+.empty-note { color: var(--muted); }
+@media (max-width: 420px) { .farm-fields { grid-template-columns: 1fr; } }
+.pi-acts .pi-date { margin-left: 0; font-size: 14px; color: var(--muted); }

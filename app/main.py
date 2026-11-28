@@ -5,6 +5,7 @@ Run:  uvicorn app.main:app --reload --port 3000   (or: docker compose up --build
 from __future__ import annotations
 
 import logging
+from datetime import date
 
 import anthropic
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -16,6 +17,7 @@ from . import config
 from .core import speech
 from .core.actions import Actions, Session
 from .core.domains import load_registry
+from .core.farm import PROFILE_FIELDS, STATUSES, STYLES, build_plan
 from .core.forms import render_application_html, t
 from .core.offline_agent import OfflineAgent
 from .core.tracker import Tracker
@@ -85,6 +87,7 @@ def get_services(lang: str = "en"):
 @app.post("/api/session")
 def new_session(body: NewSession):
     s = Session(lang=body.lang if body.lang in config.LANGUAGES else config.DEFAULT_LANG, user_id=body.user_id)
+    s.farming_style = actions.farm.get(s.user_id)["prefs"].get("style", "both")
     sessions[s.id] = s
     return {"session_id": s.id, "greeting": offline_agent.respond(s, "")}
 
@@ -146,6 +149,135 @@ def print_application(app_id: str):
         raise HTTPException(404, "application not found")
     form = registry.forms[a["form_id"]]
     return render_application_html(form, a["values"], a["id"], a["created_at"])
+
+
+# ---------------- My farm and This week: the farmer edits everything here ----------------
+class FarmFields(BaseModel):
+    user_id: str = "demo-user"
+    fields: dict = {}
+    prefs: dict = {}
+
+
+class CropIn(BaseModel):
+    user_id: str = "demo-user"
+    crop: str
+    start: str | None = None
+    acres: float | None = None
+    label: str = ""
+
+
+class Answer(BaseModel):
+    user_id: str = "demo-user"
+    accept: bool
+
+
+class PlanMark(BaseModel):
+    user_id: str = "demo-user"
+    status: str
+    choice: str | None = None
+    moved_to: str | None = None
+    note: str = ""
+
+
+class OwnReminder(BaseModel):
+    user_id: str = "demo-user"
+    text: str
+    date: str
+
+
+def _iso(d: str | None) -> str | None:
+    if not d:
+        return None
+    try:
+        return date.fromisoformat(d).isoformat()
+    except ValueError as e:
+        raise HTTPException(422, "dates must be YYYY-MM-DD") from e
+
+
+def _farm_view(user_id: str, lang: str = "en") -> dict:
+    data = actions.farm.get(user_id)
+    cal = registry.calendar["crops"]
+    return {
+        **data,
+        "field_labels": {k: t(v, lang) for k, v in PROFILE_FIELDS.items()},
+        "crop_options": [{"id": k, "name": t(v["name"], lang), "start_label": t(v["start_label"], lang) if v.get("start_label") else None}
+                         for k, v in cal.items()],
+    }
+
+
+@app.get("/api/farm")
+def get_farm(user_id: str = "demo-user", lang: str = "en"):
+    return _farm_view(user_id, lang)
+
+
+@app.put("/api/farm")
+def put_farm(body: FarmFields, lang: str = "en"):
+    if body.fields:
+        actions.farm.set_fields(body.user_id, body.fields)
+    if body.prefs:
+        actions.farm.set_prefs(body.user_id, body.prefs)
+        for s in sessions.values():
+            if s.user_id == body.user_id and body.prefs.get("style") in STYLES:
+                s.farming_style = body.prefs["style"]
+    return _farm_view(body.user_id, lang)
+
+
+@app.post("/api/farm/crops")
+def add_crop(body: CropIn, lang: str = "en"):
+    if body.crop not in registry.calendar["crops"] and not body.label:
+        raise HTTPException(422, "unknown crop; give a label for your own crop")
+    actions.farm.add_crop(body.user_id, body.crop, _iso(body.start), body.acres, body.label)
+    return _farm_view(body.user_id, lang)
+
+
+@app.put("/api/farm/crops/{crop_id}")
+def edit_crop(crop_id: str, body: CropIn, lang: str = "en"):
+    actions.farm.update_crop(body.user_id, crop_id, {"crop": body.crop, "start": _iso(body.start),
+                                                     "acres": body.acres, "label": body.label})
+    return _farm_view(body.user_id, lang)
+
+
+@app.delete("/api/farm/crops/{crop_id}")
+def delete_crop(crop_id: str, user_id: str = "demo-user", lang: str = "en"):
+    actions.farm.remove_crop(user_id, crop_id)
+    return _farm_view(user_id, lang)
+
+
+@app.post("/api/farm/suggestions/{sid}")
+def answer_suggestion(sid: str, body: Answer, lang: str = "en"):
+    actions.farm.answer_suggestion(body.user_id, sid, body.accept)
+    return _farm_view(body.user_id, lang)
+
+
+@app.get("/api/plan")
+def get_plan(user_id: str = "demo-user", lang: str = "en"):
+    farm = actions.farm.get(user_id)
+    plan = build_plan(farm, registry.calendar, lang if lang in config.LANGUAGES else "en",
+                      applications=tracker.list(user_id))
+    plan["has_crops"] = bool(farm["crops"])
+    return plan
+
+
+@app.post("/api/plan/items/{key:path}")
+def mark_item(key: str, body: PlanMark, lang: str = "en"):
+    if body.status not in STATUSES:
+        raise HTTPException(422, f"status must be one of {STATUSES}")
+    actions.farm.set_item(body.user_id, key, body.status, body.choice, _iso(body.moved_to), body.note)
+    return get_plan(body.user_id, lang)
+
+
+@app.post("/api/plan/own")
+def add_own(body: OwnReminder, lang: str = "en"):
+    if not body.text.strip():
+        raise HTTPException(422, "say what to remind you about")
+    actions.farm.add_own(body.user_id, body.text.strip()[:200], _iso(body.date))
+    return get_plan(body.user_id, lang)
+
+
+@app.delete("/api/plan/own/{own_id}")
+def delete_own(own_id: str, user_id: str = "demo-user", lang: str = "en"):
+    actions.farm.remove_own(user_id, own_id)
+    return get_plan(user_id, lang)
 
 
 @app.get("/")

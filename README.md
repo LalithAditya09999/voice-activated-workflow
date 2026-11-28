@@ -97,6 +97,31 @@ the Claude agent remembers that preference and leads with it.
 | `integrated_farming` | Crops + cattle + goats + poultry + fish + trees; native vs crossbred cattle |
 | `nammalvar_teachings`, `nammalvar_preparations` | His principles; amirtha karaisal, fish amino acid, thema mor, herbal pest repellent |
 
+## My farm and This week: an assistant, not a manager
+
+The farmer knows their field better than any calendar, so Velan only suggests and the farmer decides.
+The rules are enforced in code (`app/core/farm.py`), not just in the prompt:
+
+- **The farmer's word wins.** Everything in *My farm* (village, land, water source, crops and their
+  dates, advice style) is edited by the farmer and marked "you set". Velan never overwrites it.
+- **Nothing is learned silently.** Details Velan hears (for example, the village on a submitted form)
+  become suggestions such as "I noticed these. Save them to My farm?" They are saved only if the
+  farmer says yes. Aadhaar is never suggested.
+- **Every plan item is a suggestion with a reason.** *This week* is built from
+  `domains/farmer/calendar.json` (paddy, banana, coconut, grapes, vegetables), counted from the farmer's
+  own transplanting, planting or pruning date, plus application follow-ups and the farmer's own
+  reminders. Each item has a "Why?", and the farmer can mark it **Done**, **Later** (to a date they
+  pick) or **Not for me**. Every mark can be undone.
+- **Decisions are "Your call".** For top dressing, spraying, insurance and sell or store, Velan
+  lists the options (the farmer's preferred style first, nothing removed) and records what the farmer
+  picks. It never picks for them, and the Claude agent may record a choice only after the farmer says it.
+- Ask by voice: "what should I do this week" / "இந்த வாரம் என்ன செய்ய வேண்டும்" / "इस हफ़्ते क्या करना है".
+
+API: `GET/PUT /api/farm`, `POST/PUT/DELETE /api/farm/crops`, `POST /api/farm/suggestions/{id}`,
+`GET /api/plan`, `POST /api/plan/items/{key}`, `POST/DELETE /api/plan/own`.
+The calendar timings are general guidance and are marked for checking against TNAU and local
+extension advice.
+
 ## Adding Nammalvar's books, talks and videos (with permission)
 
 His books, recorded talks and documentaries are copyrighted by their publishers and creators, so

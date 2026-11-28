@@ -60,6 +60,10 @@
         <p class="hello" data-i18n="helloTitle">வணக்கம்!</p>
         <p class="hello-sub" data-i18n="helloSub">Tap the mic and tell me what you need.</p>
         <div class="tiles" id="tiles"></div>
+        <div class="farm-row">
+          <button id="weekBtn" class="quiet-btn"></button>
+          <button id="farmBtn" class="quiet-btn"></button>
+        </div>
       </div>
 
       <div id="talk" class="talk" hidden>
@@ -112,6 +116,7 @@
         <button id="modeChip" class="mode-chip" hidden></button>
       </div>
       <div class="sheet-actions">
+        <button id="myFarmBtn2" class="btn ghost" data-i18n="myFarm">My farm</button>
         <button id="myAppsBtn" class="btn ghost" data-i18n="myApps">My applications</button>
         <button id="newChat" class="btn ghost" data-i18n="newChat">Start again</button>
       </div>
@@ -127,6 +132,54 @@
       <ul id="fieldList" class="field-list"></ul>
       <p class="docs-title" data-i18n="docs">Keep these documents ready</p>
       <ul id="docList" class="doc-list"></ul>
+    </div>
+  </aside>
+
+  <aside id="weekSheet" class="sheet" hidden aria-labelledby="weekTitle">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="weekTitle" data-i18n="thisWeek">This week</h2>
+        <button class="close" data-close="weekSheet" aria-label="Close">✕</button>
+      </div>
+      <p class="sheet-note" data-i18n="weekNote">Suggestions only. You know your field: mark, move or turn off anything.</p>
+      <div id="weekList" class="plan-list"></div>
+      <details class="own">
+        <summary data-i18n="addOwn">+ Add my own reminder</summary>
+        <form id="ownForm" class="row-form">
+          <input id="ownText" required maxlength="200" data-i18n-ph="ownPh" placeholder="What to remember">
+          <input id="ownDate" type="date" required>
+          <button class="btn" type="submit" data-i18n="add">Add</button>
+        </form>
+      </details>
+      <details id="weekDone" class="own" hidden>
+        <summary id="weekDoneTitle"></summary>
+        <div id="weekDoneList" class="plan-list"></div>
+      </details>
+    </div>
+  </aside>
+
+  <aside id="farmSheet" class="sheet" hidden aria-labelledby="farmTitle">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 id="farmTitle" data-i18n="myFarm">My farm</h2>
+        <button class="close" data-close="farmSheet" aria-label="Close">✕</button>
+      </div>
+      <p class="sheet-note" data-i18n="farmNote">Only what you save here is used. Velan never changes it on its own.</p>
+      <div id="farmSuggest"></div>
+      <form id="farmForm" class="farm-fields"></form>
+      <h3 class="sub-head" data-i18n="crops">My crops</h3>
+      <div id="cropList" class="plan-list"></div>
+      <details class="own">
+        <summary data-i18n="addCrop">+ Add a crop</summary>
+        <form id="cropForm" class="row-form">
+          <select id="cropPick"></select>
+          <label class="mini-label"><span id="cropStartLabel"></span><input id="cropStart" type="date"></label>
+          <input id="cropAcres" type="number" min="0" step="0.1" data-i18n-ph="acres" placeholder="Acres">
+          <button class="btn" type="submit" data-i18n="add">Add</button>
+        </form>
+      </details>
+      <h3 class="sub-head" data-i18n="adviceStyle">How should I give farming advice?</h3>
+      <div id="styleRow" class="seg" role="group"></div>
     </div>
   </aside>
 

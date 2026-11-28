@@ -70,7 +70,39 @@ S = {
     "verify": {
         "en": "(Please verify current rules at the office.)", "ta": "(தற்போதைய விதிகளை அலுவலகத்தில் உறுதி செய்யுங்கள்.)", "hi": "(मौजूदा नियम कार्यालय में ज़रूर जाँचें।)",
     },
+    "plan_none": {
+        "en": "Nothing is planned yet. Add your crops and their dates in My farm, and I'll suggest what is coming up. You can change or turn off anything.",
+        "ta": "இன்னும் திட்டம் இல்லை. 'என் பண்ணை'யில் உங்கள் பயிர்களையும் தேதிகளையும் சேர்த்தால், வரவிருக்கும் வேலைகளைப் பரிந்துரைக்கிறேன். எதையும் நீங்கள் மாற்றலாம் அல்லது நிறுத்தலாம்.",
+        "hi": "अभी कोई योजना नहीं है। 'मेरा खेत' में अपनी फसलें और तारीखें जोड़िए, मैं आने वाले काम सुझाऊँगा। आप कुछ भी बदल या बंद कर सकते हैं।",
+    },
+    "plan_empty": {
+        "en": "Nothing due in the next three weeks. You can add your own reminder in This week.",
+        "ta": "அடுத்த மூன்று வாரத்தில் எதுவும் இல்லை. 'இந்த வாரம்' பகுதியில் உங்கள் சொந்த நினைவூட்டலைச் சேர்க்கலாம்.",
+        "hi": "अगले तीन हफ़्ते में कुछ नहीं है। 'इस हफ़्ते' में अपना याद-पत्र जोड़ सकते हैं।",
+    },
+    "plan_head": {
+        "en": "Coming up: {n} suggestions. First, {crop}{text}",
+        "ta": "வரவிருப்பவை: {n} பரிந்துரைகள். முதலில், {crop}{text}",
+        "hi": "आगे: {n} सुझाव। पहला, {crop}{text}",
+    },
+    "plan_call": {
+        "en": "That one is your call: {options}. I'll note whatever you choose.",
+        "ta": "இது உங்கள் முடிவு: {options}. நீங்கள் எதைத் தேர்ந்தாலும் குறித்துக்கொள்கிறேன்.",
+        "hi": "यह आपका फ़ैसला है: {options}। आप जो चुनेंगे, मैं नोट कर लूँगा।",
+    },
+    "plan_tail": {
+        "en": "These are only suggestions. Mark each one done, later, or not for me.",
+        "ta": "இவை பரிந்துரைகள் மட்டுமே. ஒவ்வொன்றையும் முடிந்தது, பிறகு, அல்லது எனக்கு வேண்டாம் எனக் குறியுங்கள்.",
+        "hi": "ये बस सुझाव हैं। हर एक को हो गया, बाद में, या मेरे लिए नहीं चुनिए।",
+    },
 }
+
+PLAN_WORDS = {
+    "week", "plan", "reminder", "reminders", "todo", "upcoming",
+    "வாரம்", "வாரத்", "நினைவூட்டல்", "நினைவூட்டல்கள்", "வேலைகள்",
+    "हफ्ते", "हफ़्ते", "सप्ताह", "रिमाइंडर",
+}
+OR = {"en": " or ", "ta": " அல்லது ", "hi": " या "}
 
 ELIGIBILITY_WORDS = {
     "eligible", "eligibility", "schemes", "scheme", "benefits", "benefit", "entitled", "claim",
@@ -115,6 +147,8 @@ class OfflineAgent:
             s.pending_service = None  # they moved on; treat as a new request
 
         toks = set(tokens(text))
+        if (toks & PLAN_WORDS or any(w.startswith("வாரத்") for w in toks)) and not self.a.reg.match_service(text):
+            return self._plan(s)
         if toks & TRACK_WORDS and not self.a.reg.match_service(text):
             return self._applications(s)
 
@@ -276,6 +310,19 @@ class OfflineAgent:
             out.append(s_("elig_maybe", lang, maybe=", ".join(maybe)))
         if yes:
             out.append(s_("elig_next", lang))
+        return " ".join(out)
+
+    def _plan(self, s: Session) -> str:
+        plan = self.a.get_plan(s)
+        if not plan["has_crops"] and not plan["items"]:
+            return s_("plan_none", s.lang)
+        if not plan["items"]:
+            return s_("plan_empty", s.lang)
+        first = plan["items"][0]
+        out = [s_("plan_head", s.lang, n=len(plan["items"]), crop=f"{first['crop']}: " if first["crop"] else "", text=first["text"])]
+        if first["kind"] == "decision" and first["options"]:
+            out.append(s_("plan_call", s.lang, options=OR[s.lang].join(o["label"] for o in first["options"])))
+        out.append(s_("plan_tail", s.lang))
         return " ".join(out)
 
     def _applications(self, s: Session) -> str:

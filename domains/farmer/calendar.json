@@ -1,0 +1,100 @@
+{
+  "_note": "Suggested crop calendar. Every item is a suggestion the farmer can mark done, move, or turn off. Items of kind 'decision' are the farmer's call: Velan explains the options and records the choice, it never picks. 'days' count from the date the farmer gives for the crop (sowing, transplanting, planting or pruning); 'months' (1-12) are for perennial crops with no single start date.",
+  "crops": {
+    "paddy": {
+      "name": {"en": "Paddy", "ta": "நெல்", "hi": "धान"},
+      "start_label": {"en": "Transplanting date", "ta": "நடவு தேதி", "hi": "रोपाई की तारीख"},
+      "items": [
+        {"id": "paddy_insurance", "days": [-10, 15], "kind": "decision", "doc": "pmfby",
+         "text": {"en": "Crop insurance for this season?", "ta": "இந்தப் பருவத்துக்கு பயிர் காப்பீடு?", "hi": "इस मौसम के लिए फसल बीमा?"},
+         "why": {"en": "Enrolment closes on a notified date each season; the premium is small.", "ta": "ஒவ்வொரு பருவமும் அறிவிக்கப்பட்ட தேதியில் பதிவு முடியும்; பிரீமியம் குறைவு.", "hi": "हर मौसम तय तारीख को नामांकन बंद होता है; प्रीमियम कम है।"},
+         "options": [{"id": "enrol", "en": "Enrol", "ta": "பதிவு செய்", "hi": "नामांकन करें"}, {"id": "skip", "en": "Not this season", "ta": "இந்தப் பருவம் வேண்டாம்", "hi": "इस बार नहीं"}]},
+        {"id": "paddy_weed1", "days": [10, 20], "kind": "task", "doc": "paddy_sri",
+         "text": {"en": "First weeding", "ta": "முதல் களையெடுப்பு", "hi": "पहली निराई"},
+         "why": {"en": "Weeds compete most in the first month.", "ta": "முதல் மாதத்தில் களைகள் அதிகம் போட்டியிடும்.", "hi": "पहले महीने में खरपतवार सबसे ज़्यादा नुकसान करते हैं।"}},
+        {"id": "paddy_topdress", "days": [20, 30], "kind": "decision", "doc": "compare_soil_nutrition",
+         "text": {"en": "Top dressing: how will you feed the crop?", "ta": "மேலுரம்: பயிருக்கு எப்படி ஊட்டம் கொடுப்பீர்கள்?", "hi": "ऊपरी खाद: फसल को कैसे खिलाएँगे?"},
+         "why": {"en": "Look at the leaf colour; pale yellow leaves need feeding, dark green don't.", "ta": "இலையின் நிறத்தைப் பாருங்கள்; வெளிர் மஞ்சள் என்றால் ஊட்டம் தேவை, கரும்பச்சை என்றால் தேவையில்லை.", "hi": "पत्तों का रंग देखें; पीले हों तो खाद चाहिए, गहरे हरे हों तो नहीं।"},
+         "options": [{"id": "chemical", "en": "Fertiliser (soil-test dose)", "ta": "ரசாயன உரம் (மண் பரிசோதனை அளவு)", "hi": "रासायनिक खाद (जाँच के अनुसार)"}, {"id": "organic", "en": "Jeevamirtham / organic", "ta": "ஜீவாமிர்தம் / இயற்கை", "hi": "जीवामृत / जैविक"}, {"id": "skip", "en": "Not needed", "ta": "தேவையில்லை", "hi": "ज़रूरत नहीं"}]},
+        {"id": "paddy_pestwatch", "days": [30, 70], "kind": "decision", "doc": "compare_pest_control",
+         "text": {"en": "Walk the field for pests: act only if you see damage", "ta": "பூச்சிக்காக வயலைச் சுற்றிப் பாருங்கள்: சேதம் தெரிந்தால் மட்டும் நடவடிக்கை", "hi": "कीटों के लिए खेत देखें: नुकसान दिखे तभी कदम उठाएँ"},
+         "why": {"en": "You know your field; spraying without damage wastes money and kills friendly insects.", "ta": "உங்கள் வயல் உங்களுக்குத் தெரியும்; சேதம் இல்லாமல் தெளித்தால் பணம் வீணாகும், நன்மை செய்யும் பூச்சிகள் சாகும்.", "hi": "आप अपना खेत जानते हैं; बिना नुकसान छिड़काव से पैसा और मित्र कीट दोनों जाते हैं।"},
+         "options": [{"id": "fine", "en": "Field looks fine", "ta": "வயல் நன்றாக உள்ளது", "hi": "खेत ठीक है"}, {"id": "organic", "en": "Organic control", "ta": "இயற்கை முறை", "hi": "जैविक उपाय"}, {"id": "chemical", "en": "Recommended spray", "ta": "பரிந்துரைத்த மருந்து", "hi": "सिफ़ारिश वाली दवा"}]},
+        {"id": "paddy_harvest_sell", "days": [100, 125], "kind": "decision", "doc": "selling_produce",
+         "text": {"en": "Harvest: sell now or store?", "ta": "அறுவடை: இப்போது விற்பதா, சேமிப்பதா?", "hi": "कटाई: अभी बेचें या रखें?"},
+         "why": {"en": "Prices are often lowest right at harvest; storage and pledge loans let you wait.", "ta": "அறுவடை நேரத்தில் விலை குறைவாக இருக்கும்; சேமிப்பும் அடமானக் கடனும் காத்திருக்க உதவும்.", "hi": "कटाई के समय भाव अक्सर सबसे कम होते हैं; भंडारण और गिरवी ऋण से इंतज़ार कर सकते हैं।"},
+         "options": [{"id": "dpc", "en": "Sell at procurement centre", "ta": "கொள்முதல் நிலையத்தில் விற்பனை", "hi": "खरीद केंद्र पर बेचें"}, {"id": "store", "en": "Store and wait", "ta": "சேமித்து காத்திருப்பு", "hi": "रखकर इंतज़ार"}, {"id": "market", "en": "Sell in the market", "ta": "சந்தையில் விற்பனை", "hi": "मंडी में बेचें"}]}
+      ]
+    },
+    "banana": {
+      "name": {"en": "Banana", "ta": "வாழை", "hi": "केला"},
+      "start_label": {"en": "Planting date", "ta": "நடவு தேதி", "hi": "रोपण की तारीख"},
+      "items": [
+        {"id": "banana_fertigation", "days": [30, 40], "kind": "decision", "doc": "banana_cultivation",
+         "text": {"en": "Start feeding through drip?", "ta": "சொட்டு நீர் வழியாக உரம் தொடங்கலாமா?", "hi": "ड्रिप से खाद शुरू करें?"},
+         "why": {"en": "Small weekly doses suit banana better than one big dose.", "ta": "ஒரே முறை அதிகம் கொடுப்பதைவிட வாரம் சிறிது கொடுப்பது வாழைக்கு நல்லது.", "hi": "एक बार ज़्यादा देने से बेहतर हर हफ्ते थोड़ा देना है।"},
+         "options": [{"id": "chemical", "en": "Fertigation", "ta": "உரப்பாசனம்", "hi": "फर्टिगेशन"}, {"id": "organic", "en": "Organic (jeevamirtham)", "ta": "இயற்கை (ஜீவாமிர்தம்)", "hi": "जैविक (जीवामृत)"}, {"id": "later", "en": "Later", "ta": "பிறகு", "hi": "बाद में"}]},
+        {"id": "banana_desucker", "days": [75, 95], "kind": "task", "doc": "banana_cultivation",
+         "text": {"en": "Remove extra suckers", "ta": "கூடுதல் பக்கக் கன்றுகளை நீக்குதல்", "hi": "फालतू सकर हटाएँ"},
+         "why": {"en": "Extra suckers take food from the main plant.", "ta": "கூடுதல் கன்றுகள் தாய் மரத்தின் உணவை எடுக்கும்.", "hi": "फालतू सकर मुख्य पौधे का भोजन लेते हैं।"}},
+        {"id": "banana_prop", "days": [180, 220], "kind": "task", "doc": "banana_cultivation",
+         "text": {"en": "Prop plants as bunches appear", "ta": "தார் வரும்போது முட்டுக் கொடுத்தல்", "hi": "घौद आने पर सहारा दें"},
+         "why": {"en": "Wind can topple a plant with a heavy bunch.", "ta": "கனமான தாருடன் காற்றில் மரம் சாயலாம்.", "hi": "भारी घौद वाला पौधा हवा में गिर सकता है।"}}
+      ]
+    },
+    "coconut": {
+      "name": {"en": "Coconut", "ta": "தென்னை", "hi": "नारियल"},
+      "start_label": null,
+      "items": [
+        {"id": "coconut_feed_monsoon", "months": [6, 7], "kind": "decision", "doc": "coconut_cultivation",
+         "text": {"en": "First feeding round for the palms", "ta": "தென்னைக்கு முதல் உரச் சுற்று", "hi": "पेड़ों के लिए पहली खाद"},
+         "why": {"en": "Feeding is split into two rounds a year, with farmyard manure.", "ta": "ஆண்டுக்கு இரண்டு சுற்றாக தொழு உரத்துடன் உரமிடுவது நல்லது.", "hi": "साल में दो बार गोबर खाद के साथ खाद देना अच्छा है।"},
+         "options": [{"id": "chemical", "en": "Fertiliser + manure", "ta": "உரம் + தொழு உரம்", "hi": "खाद + गोबर"}, {"id": "organic", "en": "Organic only", "ta": "இயற்கை மட்டும்", "hi": "केवल जैविक"}, {"id": "skip", "en": "Skip this round", "ta": "இந்தச் சுற்று வேண்டாம்", "hi": "इस बार नहीं"}]},
+        {"id": "coconut_feed_winter", "months": [12, 1], "kind": "decision", "doc": "coconut_cultivation",
+         "text": {"en": "Second feeding round for the palms", "ta": "தென்னைக்கு இரண்டாம் உரச் சுற்று", "hi": "पेड़ों के लिए दूसरी खाद"},
+         "why": {"en": "The second half of the year's feeding.", "ta": "ஆண்டின் இரண்டாம் பாதி உரம்.", "hi": "साल की दूसरी खाद।"},
+         "options": [{"id": "chemical", "en": "Fertiliser + manure", "ta": "உரம் + தொழு உரம்", "hi": "खाद + गोबर"}, {"id": "organic", "en": "Organic only", "ta": "இயற்கை மட்டும்", "hi": "केवल जैविक"}, {"id": "skip", "en": "Skip this round", "ta": "இந்தச் சுற்று வேண்டாம்", "hi": "इस बार नहीं"}]},
+        {"id": "coconut_mulch", "months": [2, 3], "kind": "task", "doc": "coconut_cultivation",
+         "text": {"en": "Mulch the basins before summer", "ta": "கோடைக்கு முன் பாத்தியில் மூடாக்கு", "hi": "गर्मी से पहले थाले में मल्चिंग"},
+         "why": {"en": "Mulch holds moisture and cuts button shedding in summer.", "ta": "மூடாக்கு ஈரத்தைத் தக்கவைத்து கோடையில் குரும்பை உதிர்வைக் குறைக்கும்.", "hi": "मल्च नमी रखता है और गर्मी में फल झड़ना कम करता है।"}},
+        {"id": "coconut_crown", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "kind": "task", "doc": "coconut_cultivation",
+         "text": {"en": "Monthly check of the crowns for beetles", "ta": "மாதாந்திர குருத்துப் பரிசோதனை", "hi": "हर महीने ऊपरी हिस्से की जाँच"},
+         "why": {"en": "Catching rhinoceros beetle and red palm weevil early saves the palm.", "ta": "வண்டுகளை முன்பே கண்டால் மரம் தப்பும்.", "hi": "भृंग जल्दी पकड़ें तो पेड़ बचता है।"}}
+      ]
+    },
+    "grapes": {
+      "name": {"en": "Grapes", "ta": "திராட்சை", "hi": "अंगूर"},
+      "start_label": {"en": "Pruning date", "ta": "கவாத்து தேதி", "hi": "छँटाई की तारीख"},
+      "items": [
+        {"id": "grapes_thin", "days": [15, 25], "kind": "task", "doc": "grapes_cumbum",
+         "text": {"en": "Thin the shoots", "ta": "தளிர்களைக் கலைத்தல்", "hi": "टहनियाँ छाँटें"},
+         "why": {"en": "An open canopy gets less mildew.", "ta": "திறந்த பந்தலில் நோய் குறைவு.", "hi": "खुली बेल में फफूँद कम लगती है।"}},
+        {"id": "grapes_mildew", "days": [25, 60], "kind": "decision", "doc": "grapes_cumbum",
+         "text": {"en": "Mildew watch: spray only if you see it", "ta": "நோய்க் கண்காணிப்பு: தெரிந்தால் மட்டும் தெளிப்பு", "hi": "फफूँद पर नज़र: दिखे तभी छिड़काव"},
+         "why": {"en": "Humid, cloudy weeks raise the risk; you know your vines.", "ta": "ஈரமான, மேகமூட்டமான வாரங்களில் ஆபத்து அதிகம்; உங்கள் கொடி உங்களுக்குத் தெரியும்.", "hi": "नम, बादल वाले हफ्तों में खतरा बढ़ता है; आप अपनी बेल जानते हैं।"},
+         "options": [{"id": "fine", "en": "Vines look fine", "ta": "கொடி நன்றாக உள்ளது", "hi": "बेल ठीक है"}, {"id": "organic", "en": "Organic spray", "ta": "இயற்கைத் தெளிப்பு", "hi": "जैविक छिड़काव"}, {"id": "chemical", "en": "Recommended fungicide", "ta": "பரிந்துரைத்த மருந்து", "hi": "सिफ़ारिश वाली दवा"}]},
+        {"id": "grapes_harvest", "days": [110, 135], "kind": "decision", "doc": "selling_produce",
+         "text": {"en": "Harvest and selling plan", "ta": "அறுவடை, விற்பனைத் திட்டம்", "hi": "कटाई और बिक्री योजना"},
+         "why": {"en": "Check prices and rain before fixing the harvest day.", "ta": "அறுவடை நாளை முடிவு செய்யும் முன் விலையையும் மழையையும் பாருங்கள்.", "hi": "कटाई का दिन तय करने से पहले भाव और बारिश देखें।"},
+         "options": [{"id": "trader", "en": "Trader / contract", "ta": "வியாபாரி / ஒப்பந்தம்", "hi": "व्यापारी / अनुबंध"}, {"id": "fpo", "en": "Through FPO", "ta": "உழவர் நிறுவனம் வழியாக", "hi": "एफपीओ के ज़रिए"}, {"id": "market", "en": "Market myself", "ta": "நானே சந்தையில்", "hi": "खुद मंडी में"}]}
+      ]
+    },
+    "vegetables": {
+      "name": {"en": "Tomato / brinjal", "ta": "தக்காளி / கத்தரி", "hi": "टमाटर / बैंगन"},
+      "start_label": {"en": "Transplanting date", "ta": "நடவு தேதி", "hi": "रोपाई की तारीख"},
+      "items": [
+        {"id": "veg_stake", "days": [15, 25], "kind": "task", "doc": "vegetables_tomato_brinjal",
+         "text": {"en": "Stake the plants", "ta": "செடிகளுக்குக் குச்சி கட்டுதல்", "hi": "पौधों को सहारा दें"},
+         "why": {"en": "Staked plants give cleaner fruit and less rot.", "ta": "குச்சி கட்டினால் காய் சுத்தமாக, அழுகல் குறைவாக இருக்கும்.", "hi": "सहारे से फल साफ़ और सड़न कम होती है।"}},
+        {"id": "veg_traps", "days": [20, 30], "kind": "decision", "doc": "vegetables_tomato_brinjal",
+         "text": {"en": "Put up pest traps?", "ta": "பூச்சிப் பொறி வைக்கலாமா?", "hi": "कीट ट्रैप लगाएँ?"},
+         "why": {"en": "Traps show you when borers arrive, before damage spreads.", "ta": "சேதம் பரவும் முன் துளைப்பான் வருவதைப் பொறிகள் காட்டும்.", "hi": "ट्रैप नुकसान फैलने से पहले छेदक का आना दिखाते हैं।"},
+         "options": [{"id": "yes", "en": "Yes, put traps", "ta": "ஆம், பொறி வை", "hi": "हाँ, लगाएँ"}, {"id": "no", "en": "Not needed", "ta": "தேவையில்லை", "hi": "ज़रूरत नहीं"}]},
+        {"id": "veg_sell", "days": [55, 70], "kind": "decision", "doc": "selling_produce",
+         "text": {"en": "Where will you sell the first picking?", "ta": "முதல் பறிப்பை எங்கே விற்பீர்கள்?", "hi": "पहली तुड़ाई कहाँ बेचेंगे?"},
+         "why": {"en": "Uzhavar Sandhai has no commission; traders save travel.", "ta": "உழவர் சந்தையில் கமிஷன் இல்லை; வியாபாரி என்றால் பயணம் மிச்சம்.", "hi": "उझवर संधै में कमीशन नहीं; व्यापारी से सफ़र बचता है।"},
+         "options": [{"id": "sandhai", "en": "Uzhavar Sandhai", "ta": "உழவர் சந்தை", "hi": "उझवर संधै"}, {"id": "trader", "en": "Trader", "ta": "வியாபாரி", "hi": "व्यापारी"}, {"id": "market", "en": "Market", "ta": "சந்தை", "hi": "मंडी"}]}
+      ]
+    }
+  }
+}

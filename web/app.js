@@ -54,16 +54,58 @@ const UI = {
   less: { en: "Show less", ta: "குறைவாகக் காட்டு", hi: "कम दिखाएँ" },
   keyNotSet: { en: "AI key not set: the main services work fully; free-form questions are understood better with the key.", ta: "AI சாவி அமைக்கப்படவில்லை: முக்கிய சேவைகள் முழுமையாக வேலை செய்யும்; சாவியுடன் இயல்பான பேச்சை இன்னும் நன்றாகப் புரிந்துகொள்ளும்.", hi: "AI कुंजी सेट नहीं है: मुख्य सेवाएँ पूरी तरह काम करती हैं; कुंजी के साथ खुली बातचीत बेहतर समझी जाती है।" },
   speechKeyNotSet: { en: "Speech key not set: using this phone's own voice recognition.", ta: "பேச்சு சாவி அமைக்கப்படவில்லை: இந்த போனின் குரல் அறிதல் பயன்படுத்தப்படுகிறது.", hi: "स्पीच कुंजी सेट नहीं है: फ़ोन की अपनी आवाज़ पहचान इस्तेमाल हो रही है।" },
+  myFarm: { en: "My farm", ta: "என் பண்ணை", hi: "मेरा खेत" },
+  thisWeek: { en: "This week", ta: "இந்த வாரம்", hi: "इस हफ़्ते" },
+  weekNote: { en: "Suggestions only. You know your field: mark, move or turn off anything.", ta: "இவை பரிந்துரைகள் மட்டுமே. உங்கள் வயல் உங்களுக்குத் தெரியும்: எதையும் குறிக்கலாம், தள்ளிவைக்கலாம், நிறுத்தலாம்.", hi: "ये बस सुझाव हैं। अपना खेत आप जानते हैं: कुछ भी चिह्नित करें, आगे करें या बंद करें।" },
+  farmNote: { en: "Only what you save here is used. Velan never changes it on its own.", ta: "நீங்கள் இங்கே சேமிப்பது மட்டுமே பயன்படும். வேலன் தானாக எதையும் மாற்றாது.", hi: "सिर्फ़ वही इस्तेमाल होगा जो आप यहाँ सहेजें। वेलन खुद कुछ नहीं बदलता।" },
+  suggestions: { en: "suggestions", ta: "பரிந்துரைகள்", hi: "सुझाव" },
+  nothingYet: { en: "Add your crops", ta: "பயிர்களைச் சேர்க்கவும்", hi: "फसलें जोड़ें" },
+  nothingDue: { en: "Nothing due", ta: "எதுவும் இல்லை", hi: "कुछ नहीं" },
+  noPlan: { en: "Add your crops and their dates in My farm. I'll suggest what's coming up.", ta: "'என் பண்ணை'யில் பயிர்களையும் தேதிகளையும் சேர்த்தால் வரவிருப்பதைப் பரிந்துரைக்கிறேன்.", hi: "'मेरा खेत' में फसलें और तारीखें जोड़िए, मैं आने वाले काम सुझाऊँगा।" },
+  yourCall: { en: "Your call", ta: "உங்கள் முடிவு", hi: "आपका फ़ैसला" },
+  why: { en: "Why?", ta: "ஏன்?", hi: "क्यों?" },
+  readArticle: { en: "Explain the options", ta: "வழிகளை விளக்கு", hi: "विकल्प समझाएँ" },
+  doneBtn: { en: "Done", ta: "முடிந்தது", hi: "हो गया" },
+  laterBtn: { en: "Later", ta: "பிறகு", hi: "बाद में" },
+  notForMe: { en: "Not for me", ta: "எனக்கு வேண்டாம்", hi: "मेरे लिए नहीं" },
+  moveTo: { en: "Move to", ta: "தேதி மாற்று", hi: "तारीख बदलें" },
+  undo: { en: "Undo", ta: "மீண்டும் திற", hi: "वापस लें" },
+  youChose: { en: "You chose", ta: "நீங்கள் தேர்ந்தது", hi: "आपने चुना" },
+  marked: { en: "Marked by you", ta: "நீங்கள் குறித்தவை", hi: "आपने चिह्नित किए" },
+  turnedOff: { en: "turned off", ta: "நிறுத்தியவை", hi: "बंद किए" },
+  addOwn: { en: "+ Add my own reminder", ta: "+ என் சொந்த நினைவூட்டல்", hi: "+ अपना रिमाइंडर जोड़ें" },
+  ownPh: { en: "What to remember", ta: "எதை நினைவூட்ட வேண்டும்", hi: "क्या याद रखना है" },
+  add: { en: "Add", ta: "சேர்", hi: "जोड़ें" },
+  save: { en: "Save", ta: "சேமி", hi: "सहेजें" },
+  saved: { en: "Saved", ta: "சேமிக்கப்பட்டது", hi: "सहेजा गया" },
+  remove: { en: "Remove", ta: "நீக்கு", hi: "हटाएँ" },
+  mine: { en: "My reminder", ta: "என் நினைவூட்டல்", hi: "मेरा रिमाइंडर" },
+  youSet: { en: "you set", ta: "நீங்கள் அமைத்தது", hi: "आपने रखा" },
+  noticed: { en: "I noticed these. Save them to My farm?", ta: "இவற்றைக் கவனித்தேன். 'என் பண்ணை'யில் சேமிக்கவா?", hi: "मैंने ये देखा। 'मेरा खेत' में सहेजूँ?" },
+  from: { en: "from", ta: "இதிலிருந்து", hi: "यहाँ से" },
+  yesSave: { en: "Yes, save", ta: "ஆம், சேமி", hi: "हाँ, सहेजें" },
+  noThanks: { en: "No", ta: "வேண்டாம்", hi: "नहीं" },
+  crops: { en: "My crops", ta: "என் பயிர்கள்", hi: "मेरी फसलें" },
+  addCrop: { en: "+ Add a crop", ta: "+ பயிர் சேர்", hi: "+ फसल जोड़ें" },
+  acres: { en: "Acres", ta: "ஏக்கர்", hi: "एकड़" },
+  everyYear: { en: "follows the months", ta: "மாதங்களின்படி", hi: "महीनों के अनुसार" },
+  adviceStyle: { en: "How should I give farming advice?", ta: "விவசாய ஆலோசனையை எப்படிச் சொல்லட்டும்?", hi: "खेती की सलाह कैसे दूँ?" },
+  styleOrganic: { en: "Organic first", ta: "இயற்கை முதலில்", hi: "जैविक पहले" },
+  styleBoth: { en: "Both, side by side", ta: "இரண்டும் அருகருகே", hi: "दोनों साथ-साथ" },
+  styleConventional: { en: "Conventional first", ta: "ரசாயனம் முதலில்", hi: "रासायनिक पहले" },
+  styleNote: { en: "I always show both ways; this only changes which comes first.", ta: "இரண்டு வழிகளையும் எப்போதும் காட்டுவேன்; எது முதலில் என்பது மட்டும் மாறும்.", hi: "मैं हमेशा दोनों तरीके दिखाऊँगा; बस क्रम बदलेगा।" },
+  openWeek: { en: "Open this week", ta: "இந்த வாரத்தைத் திற", hi: "इस हफ़्ते खोलें" },
+  today: { en: "today", ta: "இன்று", hi: "आज" },
 };
 
 /* the home tiles: a short label to read, and a sentence that starts the request */
 const TILES = [
-  { ico: "🌾", label: { ta: "பயிர் சேதம்", en: "Crop damage", hi: "फसल नुकसान" }, say: { ta: "நேற்று மழையில் என் நெல் சேதமானது", en: "Rain destroyed my paddy yesterday", hi: "कल बारिश से मेरी फसल खराब हो गई" } },
   { ico: "💧", label: { ta: "சொட்டு நீர்", en: "Drip irrigation", hi: "ड्रिप सिंचाई" }, say: { ta: "சொட்டு நீர் பாசனம் வேண்டும்", en: "I want drip irrigation", hi: "मुझे ड्रिप सिंचाई चाहिए" } },
   { ico: "☀️", label: { ta: "சோலார் பம்ப்", en: "Solar pump", hi: "सोलर पंप" }, say: { ta: "சோலார் பம்ப் வேண்டும்", en: "I want a solar pump", hi: "मुझे सोलर पंप चाहिए" } },
   { ico: "🪙", label: { ta: "பிஎம்-கிசான்", en: "PM-KISAN", hi: "पीएम-किसान" }, say: { ta: "பிஎம் கிசான்", en: "PM Kisan", hi: "पीएम किसान" } },
   { ico: "🌿", label: { ta: "இயற்கை / ரசாயனம்", en: "Organic or chemical", hi: "जैविक या रासायनिक" }, say: { ta: "ரசாயன உரமா இயற்கை உரமா, எது நல்லது?", en: "Chemical or organic fertiliser, which is better?", hi: "रासायनिक या जैविक खाद, कौन सा बेहतर है?" } },
   { ico: "🪔", label: { ta: "நம்மாழ்வார் முறை", en: "Nammalvar’s way", hi: "नम्मालवार विधि" }, say: { ta: "நம்மாழ்வார் இயற்கை வேளாண்மை", en: "Nammalvar natural farming", hi: "नम्मालवार प्राकृतिक खेती" } },
+  { ico: "🌾", label: { ta: "பயிர் சேதம்", en: "Crop damage", hi: "फसल नुकसान" }, say: { ta: "நேற்று மழையில் என் நெல் சேதமானது", en: "Rain destroyed my paddy yesterday", hi: "कल बारिश से मेरी फसल खराब हो गई" } },
   { ico: "🙏", label: { ta: "ஓய்வூதியம்", en: "Pension", hi: "पेंशन" }, say: { ta: "முதியோர் ஓய்வூதியம்", en: "Old age pension", hi: "वृद्धावस्था पेंशन" } },
   { ico: "📣", label: { ta: "புகார்", en: "Complaint", hi: "शिकायत" }, say: { ta: "புகார் கொடுக்க வேண்டும்", en: "I want to file a complaint", hi: "मुझे शिकायत करनी है" } },
 ];
@@ -105,8 +147,8 @@ function el(tag, attrs = {}, ...kids) {
   return n;
 }
 
-async function api(path, body) {
-  const res = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+async function api(path, body, method) {
+  const res = await fetch(path, body || method ? { method: method || "POST", headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined } : {});
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
   return res.json();
 }
@@ -120,6 +162,7 @@ function applyLang() {
   document.querySelectorAll("[data-i18n-aria]").forEach((n) => { n.setAttribute("aria-label", tr(n.dataset.i18nAria)); });
   renderSpeakToggle();
   renderModeChip();
+  refreshFarmRow();
 }
 
 document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", async () => {
@@ -273,6 +316,178 @@ function applicationsCard(apps) {
       el("a", { href: `/api/applications/${a.id}/print`, target: "_blank", rel: "noopener" }, `${a.id}${a.overdue ? " ⚠️" : ""}`)))));
 }
 
+/* ---------------- My farm and This week: the farmer decides, Velan suggests ---------------- */
+const USER = "demo-user";
+const q = () => `user_id=${USER}&lang=${state.lang}`;
+const isoIn = (days) => { const d = new Date(); d.setDate(d.getDate() + days); return d.toLocaleDateString("en-CA"); };
+function niceDate(iso) {
+  if (iso === isoIn(0)) return tr("today");
+  try { return new Date(iso + "T00:00").toLocaleDateString(bcp47(), { day: "numeric", month: "short" }); } catch { return iso; }
+}
+
+async function refreshFarmRow() {
+  try {
+    const [plan, farm] = await Promise.all([api(`/api/plan?${q()}`), api(`/api/farm?${q()}`)]);
+    state.plan = plan; state.farm = farm;
+  } catch { return; }
+  const n = state.plan.items.length;
+  $("#weekBtn").textContent = `📅 ${tr("thisWeek")} · ` + (n ? `${n} ${tr("suggestions")}` : (state.plan.has_crops ? tr("nothingDue") : tr("nothingYet")));
+  const waiting = state.farm.suggestions.length;
+  $("#farmBtn").replaceChildren("🏡 " + tr("myFarm"), waiting ? el("span", { class: "dot-badge", "aria-label": String(waiting) }, String(waiting)) : "");
+  if (!$("#weekSheet").hidden) renderWeek();
+  if (!$("#farmSheet").hidden) renderFarm();
+}
+
+async function markItem(key, status, extra = {}) {
+  state.plan = await api(`/api/plan/items/${encodeURIComponent(key)}?lang=${state.lang}`, { user_id: USER, status, ...extra });
+  renderWeek(); refreshFarmRow();
+}
+
+function planItem(it, { compact = false } = {}) {
+  const head = el("div", { class: "pi-head" },
+    it.kind === "decision" ? el("span", { class: "tag call" }, tr("yourCall")) : null,
+    it.kind === "own" ? el("span", { class: "tag own" }, tr("mine")) : null,
+    it.crop ? el("span", { class: "pi-crop" }, it.crop) : null,
+    el("span", { class: "pi-date" }, niceDate(it.due)));
+  const body = [head, el("p", { class: "pi-text" }, it.text)];
+  if (compact) return el("li", { class: "pi" }, ...body);
+  if (it.why) body.push(el("details", { class: "pi-why" }, el("summary", {}, tr("why")), el("p", {}, it.why),
+    it.doc ? el("button", { class: "linkish", onclick: () => { $("#weekSheet").hidden = true; sendText(it.text); } }, tr("readArticle")) : null));
+  if (it.state && ["done", "chosen"].includes(it.state.status)) {
+    const chosen = it.options.find((o) => o.id === it.state.choice);
+    body.push(el("div", { class: "pi-acts" },
+      el("span", { class: "pi-state" }, chosen ? `${tr("youChose")}: ${chosen.label}` : "✓ " + tr("doneBtn")),
+      el("button", { class: "mini ghost", onclick: () => markItem(it.key, "open") }, tr("undo"))));
+    return el("div", { class: "pi" }, ...body);
+  }
+  if (it.kind === "decision" && it.options.length) {
+    // the farmer picks; nothing is pre-selected
+    body.push(el("div", { class: "opt-row", role: "group", "aria-label": tr("yourCall") },
+      it.options.map((o) => el("button", { class: "opt", onclick: () => markItem(it.key, "chosen", { choice: o.id }) }, o.label))));
+  }
+  const move = el("input", { type: "date", class: "pi-move", value: isoIn(3), "aria-label": tr("moveTo"), hidden: "" });
+  move.onchange = () => move.value && markItem(it.key, "later", { moved_to: move.value });
+  body.push(el("div", { class: "pi-acts" },
+    it.kind !== "decision" ? el("button", { class: "mini", onclick: () => markItem(it.key, "done") }, "✓ " + tr("doneBtn")) : null,
+    el("button", { class: "mini ghost", onclick: () => { move.hidden = false; move.showPicker?.(); } }, tr("laterBtn")),
+    move,
+    it.kind === "own"
+      ? el("button", { class: "mini ghost", onclick: async () => { state.plan = await api(`/api/plan/own/${it.own_id}?${q()}`, null, "DELETE"); renderWeek(); refreshFarmRow(); } }, tr("remove"))
+      : el("button", { class: "mini ghost", onclick: () => markItem(it.key, "not_for_me") }, tr("notForMe"))));
+  return el("div", { class: "pi" }, ...body);
+}
+
+function renderWeek() {
+  const plan = state.plan;
+  if (!plan) return;
+  const list = $("#weekList");
+  list.replaceChildren(...(plan.items.length ? plan.items.map((it) => planItem(it))
+    : [el("p", { class: "empty-note" }, plan.has_crops ? tr("nothingDue") : tr("noPlan"),
+        plan.has_crops ? null : el("button", { class: "linkish", onclick: () => { $("#weekSheet").hidden = true; openFarm(); } }, " " + tr("myFarm") + " →"))]));
+  const done = $("#weekDone");
+  done.hidden = !plan.done.length && !plan.hidden;
+  $("#weekDoneTitle").textContent = `${tr("marked")} (${plan.done.length})` + (plan.hidden ? ` · ${plan.hidden} ${tr("turnedOff")}` : "");
+  $("#weekDoneList").replaceChildren(...plan.done.map((it) => planItem(it)));
+}
+async function openWeek() { await refreshFarmRow(); renderWeek(); $("#ownDate").value = isoIn(1); $("#weekSheet").hidden = false; }
+
+$("#ownForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  state.plan = await api(`/api/plan/own?lang=${state.lang}`, { user_id: USER, text: $("#ownText").value, date: $("#ownDate").value });
+  $("#ownText").value = "";
+  renderWeek(); refreshFarmRow();
+});
+
+function planCard(plan) {
+  const items = plan.items.slice(0, 3);
+  return el("div", { class: "card light" }, el("h3", {}, "📅 " + tr("thisWeek")),
+    items.length ? el("ul", { class: "plan-mini" }, items.map((it) => planItem(it, { compact: true }))) : el("p", {}, plan.has_crops ? tr("nothingDue") : tr("noPlan")),
+    el("button", { class: "btn ghost wide", onclick: plan.has_crops ? openWeek : openFarm }, plan.has_crops ? tr("openWeek") : tr("myFarm")));
+}
+
+function suggestionRow(sg) {
+  const label = state.farm?.field_labels?.[sg.field] || sg.field;
+  const answer = async (accept) => {
+    state.farm = await api(`/api/farm/suggestions/${sg.id}?lang=${state.lang}`, { user_id: USER, accept });
+    renderFarm(); refreshFarmRow();
+    row.replaceChildren(el("span", { class: "pi-state" }, accept ? `✓ ${tr("saved")}: ${label}` : "—"));
+  };
+  const row = el("li", { class: "sg" },
+    el("span", {}, el("b", {}, label + ": "), String(sg.value), sg.said ? el("small", {}, ` · ${tr("from")} ${sg.said}`) : null),
+    el("span", { class: "sg-acts" },
+      el("button", { class: "mini", onclick: () => answer(true) }, tr("yesSave")),
+      el("button", { class: "mini ghost", onclick: () => answer(false) }, tr("noThanks"))));
+  return row;
+}
+function suggestionCard(list) {
+  if (!state.farm) state.farm = { field_labels: {} };
+  return el("div", { class: "card light" }, el("h3", {}, "🏡 " + tr("noticed")), el("ul", { class: "sg-list" }, list.map(suggestionRow)));
+}
+
+function renderFarm() {
+  const f = state.farm;
+  if (!f) return;
+  $("#farmSuggest").replaceChildren(...(f.suggestions.length
+    ? [el("div", { class: "card light" }, el("h3", {}, tr("noticed")), el("ul", { class: "sg-list" }, f.suggestions.map(suggestionRow)))] : []));
+  const form = $("#farmForm");
+  form.replaceChildren(
+    ...Object.entries(f.field_labels).map(([k, label]) => {
+      const cur = f.fields[k];
+      return el("label", { class: "ff" },
+        el("span", {}, label, cur ? el("small", { class: "badge-set" }, " · " + tr("youSet")) : null),
+        el("input", { name: k, value: cur?.value ?? "", inputmode: ["land_acres", "phone"].includes(k) ? "decimal" : null, autocomplete: "off" }));
+    }),
+    el("button", { class: "btn", type: "submit" }, tr("save")));
+  $("#cropList").replaceChildren(...f.crops.map((c) => {
+    const opt = f.crop_options.find((o) => o.id === c.crop);
+    const start = el("input", { type: "date", value: c.start || "", "aria-label": opt?.start_label || "" });
+    const acres = el("input", { type: "number", min: 0, step: 0.1, value: c.acres ?? "", placeholder: tr("acres"), class: "narrow" });
+    const save = () => api(`/api/farm/crops/${c.id}?lang=${state.lang}`, { user_id: USER, crop: c.crop, label: c.label || "", start: start.value || null, acres: acres.value === "" ? null : Number(acres.value) }, "PUT")
+      .then((r) => { state.farm = r; refreshFarmRow(); });
+    start.onchange = save; acres.onchange = save;
+    return el("div", { class: "pi crop" },
+      el("div", { class: "pi-head" }, el("b", {}, c.label || opt?.name || c.crop)),
+      el("div", { class: "pi-acts" },
+        opt?.start_label ? el("label", { class: "mini-label" }, el("span", {}, opt.start_label), start) : el("span", { class: "pi-date" }, tr("everyYear")),
+        acres,
+        el("button", { class: "mini ghost", onclick: async () => { state.farm = await api(`/api/farm/crops/${c.id}?${q()}`, null, "DELETE"); renderFarm(); refreshFarmRow(); } }, tr("remove"))));
+  }));
+  const pick = $("#cropPick");
+  if (!pick.options.length || pick.dataset.lang !== state.lang) {
+    pick.replaceChildren(...f.crop_options.map((o) => el("option", { value: o.id }, o.name)));
+    pick.dataset.lang = state.lang;
+  }
+  syncStartLabel();
+  const styles = [["organic", "styleOrganic"], ["both", "styleBoth"], ["conventional", "styleConventional"]];
+  $("#styleRow").replaceChildren(...styles.map(([id, key]) => el("button", { type: "button", "aria-pressed": String(f.prefs.style === id),
+    onclick: async () => { state.farm = await api(`/api/farm?lang=${state.lang}`, { user_id: USER, prefs: { style: id } }, "PUT"); renderFarm(); } }, tr(key))),
+    el("small", { class: "seg-note" }, tr("styleNote")));
+}
+function syncStartLabel() {
+  const o = state.farm?.crop_options.find((x) => x.id === $("#cropPick").value);
+  $("#cropStartLabel").textContent = o?.start_label || tr("everyYear");
+  $("#cropStart").hidden = !o?.start_label;
+}
+$("#cropPick").addEventListener("change", syncStartLabel);
+$("#cropForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const acres = $("#cropAcres").value;
+  state.farm = await api(`/api/farm/crops?lang=${state.lang}`, { user_id: USER, crop: $("#cropPick").value, start: $("#cropStart").hidden ? null : ($("#cropStart").value || null), acres: acres === "" ? null : Number(acres) });
+  $("#cropAcres").value = ""; $("#cropStart").value = "";
+  e.target.closest("details").open = false;
+  renderFarm(); refreshFarmRow();
+});
+$("#farmForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const fields = Object.fromEntries(new FormData(e.target).entries());
+  state.farm = await api(`/api/farm?lang=${state.lang}`, { user_id: USER, fields }, "PUT");
+  renderFarm(); refreshFarmRow();
+  const b = e.target.querySelector("button[type=submit]"); b.textContent = "✓ " + tr("saved"); setTimeout(() => { b.textContent = tr("save"); }, 1500);
+});
+async function openFarm() { await refreshFarmRow(); renderFarm(); $("#farmSheet").hidden = false; }
+$("#weekBtn").addEventListener("click", openWeek);
+$("#farmBtn").addEventListener("click", openFarm);
+
 /* ---------------- history ---------------- */
 function remember(who, text) { state.history.push({ who, text }); }
 function renderHistory() {
@@ -294,6 +509,7 @@ async function newSession() {
   renderSources(null);
   showHome(true);
   setLive("tap");
+  refreshFarmRow();
 }
 
 async function sendText(text) {
@@ -332,6 +548,8 @@ async function sendText(text) {
       if (ev.type === "application") { card = applicationCard(ev.data); remember("bot", `✅ ${ev.data.id} · ${ev.data.title}`); }
       else if (ev.type === "eligibility") card = eligibilityCard(ev.data);
       else if (ev.type === "applications") card = applicationsCard(ev.data);
+      else if (ev.type === "plan") { $("#after").append(planCard(ev.data)); continue; }
+      else if (ev.type === "farm_suggestions") { $("#after").append(suggestionCard(ev.data)); continue; }
       else if (ev.type === "documents") { $("#after").append(documentsCard(ev.data.items)); continue; }
       if (card) cards.append(card);
     }
@@ -505,6 +723,7 @@ $("#textForm").addEventListener("submit", (e) => {
   inp.value = "";
 });
 $("#historyBtn").addEventListener("click", () => { renderHistory(); $("#history").hidden = false; });
+$("#myFarmBtn2").addEventListener("click", () => { $("#history").hidden = true; openFarm(); });
 $("#myAppsBtn").addEventListener("click", () => { $("#history").hidden = true; sendText(tr("myApps")); });
 $("#newChat").addEventListener("click", async () => { $("#history").hidden = true; stopSpeaking(); await newSession(); });
 document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => { $("#" + b.dataset.close).hidden = true; }));
