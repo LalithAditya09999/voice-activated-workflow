@@ -1,0 +1,478 @@
+{
+ "_note": "How people actually say things, mapped to the words the articles use. 'say' variants are matched as whole words (English letters) or as text (Tamil/Hindi script); 'means' is added to the search. Add a line whenever a real farmer's question misses. Romanised Tamil (Tanglish) and Hinglish spellings vary a lot: list several.",
+ "groups": [
+  {
+   "say": [
+    "sotu neer",
+    "sottu neer",
+    "sotuneer",
+    "sottuneer",
+    "drip",
+    "drippu",
+    "sprinkler",
+    "thelippu"
+   ],
+   "means": "drip irrigation micro irrigation சொட்டு நீர் பாசனம்"
+  },
+  {
+   "say": [
+    "maanyam",
+    "maniyam",
+    "maaniyam",
+    "subsidi",
+    "subcidy",
+    "anudan",
+    "sabsidi"
+   ],
+   "means": "subsidy மானியம்"
+  },
+  {
+   "say": [
+    "payir kaapeedu",
+    "payir kapeedu",
+    "kaapeedu",
+    "kapeedu",
+    "kaappeedu",
+    "fasal bima",
+    "bima",
+    "crop insurance"
+   ],
+   "means": "crop insurance pmfby பயிர் காப்பீடு"
+  },
+  {
+   "say": [
+    "azhinjiduchu",
+    "azhinjathu",
+    "sethamaanathu",
+    "nashtam",
+    "barbaad",
+    "kharab",
+    "destroyed",
+    "damaged",
+    "crop loss"
+   ],
+   "means": "crop loss damage claim insurance"
+  },
+  {
+   "say": [
+    "nel",
+    "nellu",
+    "dhaan",
+    "dhan"
+   ],
+   "means": "paddy நெல்"
+  },
+  {
+   "say": [
+    "thennai",
+    "thenna",
+    "nariyal",
+    "coconut tree",
+    "coconut maram"
+   ],
+   "means": "coconut தென்னை"
+  },
+  {
+   "say": [
+    "vazhai",
+    "vaazhai",
+    "vazha",
+    "kela",
+    "bananas"
+   ],
+   "means": "banana வாழை"
+  },
+  {
+   "say": [
+    "thratchai",
+    "dhraatchai",
+    "thirakshai",
+    "angoor"
+   ],
+   "means": "grapes திராட்சை"
+  },
+  {
+   "say": [
+    "kaikari",
+    "kaaikari",
+    "sabzi",
+    "sabji"
+   ],
+   "means": "vegetables காய்கறி"
+  },
+  {
+   "say": [
+    "uram",
+    "urakkalavai",
+    "khaad",
+    "khad",
+    "fertilizer",
+    "fertiliser",
+    "manure"
+   ],
+   "means": "fertiliser manure nutrition உரம்"
+  },
+  {
+   "say": [
+    "poochi",
+    "puchi",
+    "poochigal",
+    "keeda",
+    "keede",
+    "insects",
+    "insect",
+    "worms",
+    "worm",
+    "bugs",
+    "caterpillar",
+    "pest attack"
+   ],
+   "means": "pest insect control பூச்சி"
+  },
+  {
+   "say": [
+    "vandu",
+    "vandugal"
+   ],
+   "means": "beetle pest வண்டு"
+  },
+  {
+   "say": [
+    "noi",
+    "rog",
+    "fungus",
+    "pooshanam"
+   ],
+   "means": "disease"
+  },
+  {
+   "say": [
+    "muthiyor",
+    "mudhiyor",
+    "muthiyavar",
+    "budhapa",
+    "budhape",
+    "budhapa pension",
+    "old people"
+   ],
+   "means": "old age elderly முதியோர்"
+  },
+  {
+   "say": [
+    "ooyvoothiyam",
+    "oyvuthiyam",
+    "ooivoothiyam",
+    "pensan",
+    "pinchan"
+   ],
+   "means": "pension ஓய்வூதியம்"
+  },
+  {
+   "say": [
+    "vidhavai",
+    "vidhva"
+   ],
+   "means": "widow pension"
+  },
+  {
+   "say": [
+    "varumanam",
+    "varumana",
+    "aay",
+    "aay praman patra"
+   ],
+   "means": "income வருமானம்"
+  },
+  {
+   "say": [
+    "sandrithal",
+    "saanridhal",
+    "sanrithal",
+    "certificate",
+    "praman patra"
+   ],
+   "means": "certificate சான்றிதழ்"
+  },
+  {
+   "say": [
+    "jaathi",
+    "jathi",
+    "caste"
+   ],
+   "means": "community certificate caste சாதிச் சான்றிதழ்"
+  },
+  {
+   "say": [
+    "vaarisu",
+    "varisu",
+    "legal heir"
+   ],
+   "means": "legal heir certificate வாரிசு சான்றிதழ்"
+  },
+  {
+   "say": [
+    "kudumba attai",
+    "kudumba card",
+    "ration attai",
+    "family card",
+    "rashan card",
+    "smart card"
+   ],
+   "means": "ration card family card குடும்ப அட்டை"
+  },
+  {
+   "say": [
+    "per maatram",
+    "peyar maatram",
+    "name change",
+    "name transfer",
+    "naam badalna"
+   ],
+   "means": "transfer name change"
+  },
+  {
+   "say": [
+    "naatu maadu",
+    "nattu maadu",
+    "desi gaay",
+    "desi cow",
+    "native cow"
+   ],
+   "means": "native cattle breed நாட்டு மாடு"
+  },
+  {
+   "say": [
+    "maadu",
+    "pasu",
+    "gaay",
+    "gai",
+    "cow"
+   ],
+   "means": "cattle cow மாடு"
+  },
+  {
+   "say": [
+    "aadu",
+    "bakri"
+   ],
+   "means": "goat ஆடு"
+  },
+  {
+   "say": [
+    "kozhi",
+    "naatu kozhi",
+    "murgi"
+   ],
+   "means": "chicken poultry கோழி"
+  },
+  {
+   "say": [
+    "solar motor",
+    "solar pambu",
+    "solar pumpset",
+    "suriya pump",
+    "soorya sakthi",
+    "kusum"
+   ],
+   "means": "solar pump pm kusum சூரிய பம்ப்"
+  },
+  {
+   "say": [
+    "current connection",
+    "karent",
+    "eb connection",
+    "min inaippu",
+    "bijli",
+    "motor connection",
+    "free current"
+   ],
+   "means": "electricity farm power connection மின் இணைப்பு"
+  },
+  {
+   "say": [
+    "vikka",
+    "vikkanum",
+    "vilai",
+    "rate",
+    "bechna",
+    "mandi",
+    "sell",
+    "selling",
+    "buyer",
+    "good price"
+   ],
+   "means": "sell market price selling produce விற்பனை"
+  },
+  {
+   "say": [
+    "kadan",
+    "vatti",
+    "karz",
+    "karza",
+    "byaj",
+    "loan",
+    "kcc"
+   ],
+   "means": "loan credit interest kisan credit card கடன்"
+  },
+  {
+   "say": [
+    "panam varala",
+    "paisa nahi aaya",
+    "kist nahi aayi",
+    "money not received",
+    "not credited",
+    "installment not came"
+   ],
+   "means": "instalment not received payment status"
+  },
+  {
+   "say": [
+    "mann parisodhanai",
+    "man parisothanai",
+    "soil test",
+    "mitti jaanch",
+    "mann vala attai",
+    "soil card"
+   ],
+   "means": "soil health card மண் வள அட்டை"
+  },
+  {
+   "say": [
+    "tractor",
+    "tiller",
+    "power tiller",
+    "harvester",
+    "machine",
+    "machinery",
+    "iyanthiram"
+   ],
+   "means": "farm machinery subsidy இயந்திரம்"
+  },
+  {
+   "say": [
+    "jeevamirtham",
+    "jeevamrutham",
+    "jeevamrit",
+    "panchagavya",
+    "panchakavya",
+    "karaisal",
+    "கரைசல்",
+    "ஜீவாமிர்தம்",
+    "பஞ்சகவ்யா",
+    "thayaarippathu",
+    "thayaripu",
+    "banana ka tarika",
+    "recipe"
+   ],
+   "means": "jeevamirtham panchagavya preparation recipe கரைசல் தயாரிப்பு"
+  },
+  {
+   "say": [
+    "patta",
+    "chitta",
+    "adangal"
+   ],
+   "means": "patta land record பட்டா"
+  },
+  {
+   "say": [
+    "pugaar",
+    "pukar",
+    "shikayat",
+    "complaint"
+   ],
+   "means": "grievance complaint புகார்"
+  },
+  {
+   "say": [
+    "vithai",
+    "vidhai",
+    "beej",
+    "seeds"
+   ],
+   "means": "seed விதை"
+  },
+  {
+   "say": [
+    "pattam",
+    "paruvam",
+    "season",
+    "mausam"
+   ],
+   "means": "season sowing பருவம்"
+  },
+  {
+   "say": [
+    "pirappu",
+    "janm",
+    "janam",
+    "birth"
+   ],
+   "means": "birth certificate பிறப்பு"
+  },
+  {
+   "say": [
+    "irappu",
+    "maranam",
+    "mrityu",
+    "death"
+   ],
+   "means": "death certificate இறப்பு"
+  },
+  {
+   "say": [
+    "thakkali",
+    "tamatar"
+   ],
+   "means": "tomato தக்காளி"
+  },
+  {
+   "say": [
+    "kathirikai",
+    "kathiri",
+    "baingan"
+   ],
+   "means": "brinjal கத்தரி"
+  },
+  {
+   "say": [
+    "kavaathu",
+    "kavathu",
+    "kanthu",
+    "pruning",
+    "katai",
+    "chhantai"
+   ],
+   "means": "pruning கவாத்து"
+  },
+  {
+   "say": [
+    "thiratchai kodi",
+    "angoor bel"
+   ],
+   "means": "grape vine grapes"
+  },
+  {
+   "say": [
+    "godown",
+    "kidangu",
+    "gudaam",
+    "godam",
+    "warehouse",
+    "store panna",
+    "rakhkar"
+   ],
+   "means": "warehouse storage pledge loan கிடங்கு"
+  },
+  {
+   "say": [
+    "naatu vithai",
+    "nattu vithai",
+    "desi beej",
+    "paarambariya vithai"
+   ],
+   "means": "native traditional seed saving நாட்டு விதை"
+  }
+ ]
+}

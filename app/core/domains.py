@@ -90,6 +90,8 @@ class Registry:
     _idf: dict[str, float] = field(default_factory=dict)
     _doc_tf: dict[str, Counter] = field(default_factory=dict)
     _ml: CharNgramIndex | None = None
+    synonyms: list[dict] = field(default_factory=list)   # how people say it -> what the articles say
+    _sections: dict[str, list[tuple[str, Counter]]] = field(default_factory=dict)
 
     # ---------- knowledge search (BM25-lite, works across scripts) ----------
     def _index(self) -> None:
@@ -104,19 +106,93 @@ class Registry:
         n = max(len(self.knowledge), 1)
         self._idf = {t: math.log(1 + (n - c + 0.5) / (c + 0.5)) for t, c in df.items()}
         self._ml = CharNgramIndex().fit({d.id: d.text_for_ml() for d in self.knowledge.values()})
+        # section-level index: each paragraph (with its heading) is searched on its own, so a
+        # question like "how much is the pension" can land on the line that answers it
+        for doc in self.knowledge.values():
+            secs, heading = [], ""
+            for para in re.split(r"\n\s*\n", doc.body):
+                para = para.strip()
+                if not para:
+                    continue
+                if para.startswith("#") and "\n" not in para:
+                    heading = para.lstrip("# ")
+                    continue
+                text = (heading + "\n" + para) if heading else para
+                secs.append((text, Counter(search_tokens(text))))
+            self._sections[doc.id] = secs
 
-    def search(self, query: str, k: int = 3) -> list[tuple[KnowledgeDoc, float]]:
+    # ---------- understanding how people actually ask ----------
+    def expand_query(self, query: str) -> str:
+        """Add the article words for everyday / Tanglish / Hinglish phrasings, and split
+        joined Tamil words (மண்வளஅட்டை -> மண்வள அட்டை) that speech-to-text often produces."""
+        low = " " + normalize(query).lower() + " "
+        extra = []
+        for g in self.synonyms:
+            for say in g["say"]:
+                say_l = say.lower()
+                hit = (f" {say_l} " in re.sub(r"[^\w\s]", " ", low)) if say_l.isascii() else (say_l in low)
+                if hit:
+                    extra.append(g["means"])
+                    break
+        for tok in tokens(query):
+            if tok.isascii() or len(tok) < 6 or stem(tok) in self._idf:
+                continue
+            split = self._split_compound(tok)
+            if split:
+                extra.extend(split)
+        return query if not extra else query + " " + " ".join(extra)
+
+    def _split_compound(self, tok: str) -> list[str] | None:
+        """Fewest known pieces that make up the word (dynamic programming over split points)."""
+        n = len(tok)
+        best: list[list[str] | None] = [None] * (n + 1)
+        best[0] = []
+        for end in range(2, n + 1):
+            for start in range(0, end - 1):
+                if best[start] is None:
+                    continue
+                piece = tok[start:end]
+                if "\u0BBE" <= piece[0] <= "\u0BCD" or len(piece) < 2:   # never start on a vowel sign
+                    continue
+                if stem(piece) in self._idf:
+                    cand = best[start] + [piece]
+                    if best[end] is None or len(cand) < len(best[end]):
+                        best[end] = cand
+        return best[n] if best[n] and len(best[n]) > 1 else None
+
+    def best_passage(self, doc_id: str, query: str) -> str:
+        """The paragraph of an article that best answers the question (for reading out)."""
+        q = [t for t in search_tokens(self.expand_query(query)) if len(t) > 1]
+        best, best_score = "", 0.0
+        for text, tf in self._sections.get(doc_id, []):
+            score = sum(self._idf.get(t, 0) * min(tf.get(t, 0), 2) for t in q) / (1 + 0.002 * len(text))
+            if score > best_score:
+                best, best_score = text, score
+        return best
+
+    def search(self, query: str, k: int = 3, prefer: list[str] | None = None) -> list[tuple[KnowledgeDoc, float]]:
         """Hybrid retrieval: keyword (BM25-style) + character n-gram ML, each scaled to its best
         hit and averaged. Keyword wins on exact terms; the ML half catches misspellings,
-        romanised Tamil/Hindi, joined words and inflections. See tests/search_eval.json."""
-        kw = {d.id: s for d, s in self.keyword_search(query, k=len(self.knowledge))}
+        romanised Tamil/Hindi, joined words and inflections. The query is first expanded with
+        everyday phrasings (domains/_common/synonyms.json). `prefer` (the farmer's own crops)
+        nudges close results up; it never hides anything. See tests/search_eval.json."""
+        query = self.expand_query(query)
+        kw = {d.id: s for d, s in self.keyword_search(query, k=len(self.knowledge), expand=False)}
         ml = self._ml.query(query) if self._ml else {}
         top_kw, top_ml = max(kw.values(), default=0) or 1, max(ml.values(), default=0) or 1
         scores = {i: 0.5 * kw.get(i, 0) / top_kw + 0.5 * ml.get(i, 0) / top_ml for i in set(kw) | set(ml)}
+        for p in prefer or []:
+            p = p.lower().rstrip("s")
+            for i in scores:
+                doc = self.knowledge[i]
+                if p and (p in doc.id or any(p in tag.lower() for tag in doc.tags)):
+                    scores[i] *= 1.15
         ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
         return [(self.knowledge[i], sc) for i, sc in ranked[:k] if sc > 0.05]
 
-    def keyword_search(self, query: str, k: int = 3) -> list[tuple[KnowledgeDoc, float]]:
+    def keyword_search(self, query: str, k: int = 3, expand: bool = True) -> list[tuple[KnowledgeDoc, float]]:
+        if expand:
+            query = self.expand_query(query)
         q = [t for t in search_tokens(query) if len(t) > 1]
         scored = []
         for doc_id, tf in self._doc_tf.items():
@@ -137,6 +213,14 @@ class Registry:
         return scored[:k]
 
     def match_service(self, text: str) -> Service | None:
+        found = self._match_service(text)
+        if found:
+            return found
+        # nothing matched the words as said: try everyday / Tanglish phrasings ("sotu neer venum")
+        expanded = self.expand_query(text)
+        return self._match_service(expanded) if expanded != text else None
+
+    def _match_service(self, text: str) -> Service | None:
         low = normalize(text).lower()
         toks = set(tokens(text))
         scores: dict[str, int] = {}
@@ -245,5 +329,8 @@ def load_registry(domains_dir: Path, enabled: list[str]) -> Registry:
         for k in svc.knowledge:
             if k not in reg.knowledge:
                 raise ValueError(f"Service {svc.id} references missing knowledge doc {k}")
+    syn = domains_dir / "_common" / "synonyms.json"
+    if syn.exists():
+        reg.synonyms = json.loads(syn.read_text(encoding="utf-8")).get("groups", [])
     reg._index()
     return reg

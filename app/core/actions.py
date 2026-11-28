@@ -44,11 +44,14 @@ class Actions:
 
     # ---------------- knowledge ----------------
     def search_knowledge(self, s: Session, query: str, k: int = 3) -> dict:
-        hits = self.reg.search(query, k)
+        # the farmer's own crops (from My farm) nudge close results up; nothing is hidden
+        crops = [c["crop"] for c in self.farm.get(s.user_id)["crops"]]
+        hits = self.reg.search(query, k, prefer=crops)
         s.emit("sources", [{"id": d.id, "title": d.title, "source": d.source, "verified": d.verified} for d, _ in hits])
         return {
             "results": [
                 {"id": d.id, "title": d.title, "summary": t(d.summary, s.lang) if d.summary else "",
+                 "best_passage": self.reg.best_passage(d.id, query),
                  "content": d.body, "source": d.source, "verified": d.verified,
                  "last_checked": d.last_checked or "not yet checked against the official source"}
                 for d, _ in hits

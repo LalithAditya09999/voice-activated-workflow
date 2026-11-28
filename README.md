@@ -206,3 +206,29 @@ goats, poultry and native breeds; selling produce and farm machinery; and citize
 community, birth and death, legal heir certificates, patta transfer, ration card, pensions,
 grievances and RTI). Every article is marked `verified: false` until someone checks it against its
 official source.
+
+### How search understands people
+
+Search runs offline with no downloads (`app/core/domains.py`, `app/core/semantic.py`):
+
+1. **Everyday words, Tanglish and Hinglish** (`domains/_common/synonyms.json`): "sotu neer", "solar motor",
+   "kudumba attai", "budhape ki pension" are mapped to the words the articles use. The same list lets a
+   Tanglish request start the right application. Add a line whenever a real question misses.
+2. **Joined words** from speech-to-text are split into known words: சொட்டுநீர்மானியம் → சொட்டு நீர் மானியம்.
+3. **Hybrid ranking:** keyword (BM25-style) plus a character n-gram TF-IDF model that handles
+   inflections, misspellings and mixed scripts.
+4. **Best paragraph:** each article is also indexed paragraph by paragraph, so "how much is the pension"
+   is answered from the line with the amount.
+5. **The farmer's crops** from My farm nudge close results up. Nothing is hidden.
+
+Measured on `tests/search_eval.json` (top result correct):
+
+| Question set | Before | Now |
+|---|---|---|
+| Clear questions (65) | 64 | 65 |
+| Hard: misspelt, romanised, joined (22) | 21 | 22 |
+| Spoken style: Tanglish, Hinglish, code-mixed (50) | — | 49 |
+| 20 of those, scored before any tuning on them | 11 | 14 |
+
+The last row is the honest number: tuning on a question set makes its score look better than real use
+will be. The next unseen test should be questions recorded from farmers in Theni and Madurai.

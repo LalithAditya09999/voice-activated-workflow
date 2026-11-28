@@ -127,7 +127,10 @@
  {
   "q": "worms eating my brinjal what to spray",
   "expect": "crop_protection_ipm",
-  "set": "clear"
+  "set": "clear",
+  "also": [
+   "vegetables_tomato_brinjal"
+  ]
  },
  {
   "q": "naatu kozhi valarpu laabam",
@@ -433,5 +436,285 @@
   "q": "varisu certificate",
   "expect": "legal_heir_certificate",
   "set": "hard"
+ },
+ {
+  "q": "sotu neer pasanam ku subsidy evlo kidaikum",
+  "expect": "pmksy_micro_irrigation",
+  "set": "spoken"
+ },
+ {
+  "q": "pm kisan panam varala",
+  "expect": "pm_kisan",
+  "set": "spoken"
+ },
+ {
+  "q": "payir kaapeedu eppadi pannanum",
+  "expect": "pmfby",
+  "set": "spoken"
+ },
+ {
+  "q": "mazhaiyila nel azhinjiduchu insurance claim",
+  "expect": "pmfby",
+  "set": "spoken"
+ },
+ {
+  "q": "thennai maram vandu prachanai",
+  "expect": "coconut_cultivation",
+  "set": "spoken"
+ },
+ {
+  "q": "vazhai ku uram eppo podanum",
+  "expect": "banana_cultivation",
+  "set": "spoken"
+ },
+ {
+  "q": "muthiyor ooyvoothiyam apply",
+  "expect": "social_security_pension",
+  "set": "spoken"
+ },
+ {
+  "q": "varumana sandrithal vaanganum",
+  "expect": "income_certificate",
+  "set": "spoken"
+ },
+ {
+  "q": "patta per maatram",
+  "expect": "patta_transfer",
+  "set": "spoken"
+ },
+ {
+  "q": "kudumba attai la per serkanum",
+  "expect": "ration_card",
+  "set": "spoken"
+ },
+ {
+  "q": "jeevamirtham eppadi seiyanum",
+  "expect": "nammalvar_preparations",
+  "set": "spoken",
+  "also": [
+   "organic_inputs"
+  ]
+ },
+ {
+  "q": "naatu maadu enna inam nallathu",
+  "expect": "tn_native_breeds",
+  "set": "spoken"
+ },
+ {
+  "q": "drip lagwane ke liye kitna paisa milega",
+  "expect": "pmksy_micro_irrigation",
+  "set": "spoken"
+ },
+ {
+  "q": "kisan credit card pe byaj kitna hai",
+  "expect": "kcc",
+  "set": "spoken"
+ },
+ {
+  "q": "budhape ki pension kaise milegi",
+  "expect": "social_security_pension",
+  "set": "spoken"
+ },
+ {
+  "q": "solar motor for borewell how much govt gives",
+  "expect": "pm_kusum",
+  "set": "spoken"
+ },
+ {
+  "q": "insects eating my tomato leaves",
+  "expect": "crop_protection_ipm",
+  "set": "spoken",
+  "also": [
+   "vegetables_tomato_brinjal",
+   "compare_pest_control"
+  ]
+ },
+ {
+  "q": "bank loan for crops at low interest",
+  "expect": "kcc",
+  "set": "spoken"
+ },
+ {
+  "q": "where to sell my bananas for good rate",
+  "expect": "selling_produce",
+  "set": "spoken"
+ },
+ {
+  "q": "free current connection for motor",
+  "expect": "farm_power_connection",
+  "set": "spoken"
+ },
+ {
+  "q": "tractor buying subsidy",
+  "expect": "farm_machinery_subsidy",
+  "set": "spoken"
+ },
+ {
+  "q": "soil test card",
+  "expect": "soil_health_card",
+  "set": "spoken"
+ },
+ {
+  "q": "drip irigation subsidi",
+  "expect": "pmksy_micro_irrigation",
+  "set": "spoken"
+ },
+ {
+  "q": "pm kisaan e kyc",
+  "expect": "pm_kisan",
+  "set": "spoken"
+ },
+ {
+  "q": "சொட்டுநீர்மானியம்",
+  "expect": "pmksy_micro_irrigation",
+  "set": "spoken"
+ },
+ {
+  "q": "பயிர்காப்பீடு",
+  "expect": "pmfby",
+  "set": "spoken"
+ },
+ {
+  "q": "முதியோர்ஓய்வூதியம்",
+  "expect": "social_security_pension",
+  "set": "spoken"
+ },
+ {
+  "q": "என் coconut tree க்கு fertilizer என்ன போடணும்",
+  "expect": "coconut_cultivation",
+  "set": "spoken"
+ },
+ {
+  "q": "paddy க்கு insurance last date என்ன",
+  "expect": "pmfby",
+  "set": "spoken"
+ },
+ {
+  "q": "solar pump க்கு எவ்வளவு subsidy",
+  "expect": "pm_kusum",
+  "set": "spoken"
+ },
+ {
+  "q": "nel payir ku kaapeedu kadaisi thethi",
+  "expect": "pmfby",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "thennai ku sottu neer podalama subsidy undu",
+  "expect": "pmksy_micro_irrigation",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "ennoda appa irandhutaaru vaarisu sandrithal",
+  "expect": "legal_heir_certificate",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "jaathi sandrithal online la apply",
+  "expect": "community_certificate",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "pirappu sandrithal eppadi vaanguvathu",
+  "expect": "birth_death_certificate",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "kozhi valarpu laabam undaa",
+  "expect": "poultry_country_chicken",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "aadu valarka enna inam",
+  "expect": "goat_farming",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "maadu paal kammiya tharuthu",
+  "expect": "dairy_cattle_care",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "panchakavya eppadi thayaarippathu",
+  "expect": "nammalvar_preparations",
+  "set": "spoken",
+  "first_unseen": true,
+  "also": [
+   "organic_inputs"
+  ]
+ },
+ {
+  "q": "naatu vithai engu kidaikum",
+  "expect": "seed_saving",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "thakkali la poochi adikuthu",
+  "expect": "vegetables_tomato_brinjal",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "thiratchai kodi kavaathu eppo",
+  "expect": "grapes_cumbum",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "kambu cholam mazhai illama valarkalama",
+  "expect": "millets_rainfed",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "kudumba attai la en manaivi peyar illa",
+  "expect": "ration_card",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "VAO kitta pugaar kuduthum velai aagala",
+  "expect": "grievance_rti",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "PM kisan kist kab aayegi",
+  "expect": "pm_kisan",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "ghar ke paas mandi mein dhaan bechna hai",
+  "expect": "selling_produce",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "bijli connection khet ke motor ke liye",
+  "expect": "farm_power_connection",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "harvester vaadagaiku kidaikuma",
+  "expect": "farm_machinery_subsidy",
+  "set": "spoken",
+  "first_unseen": true
+ },
+ {
+  "q": "anaaj godown mein rakhkar loan",
+  "expect": "grain_storage_pledge",
+  "set": "spoken",
+  "first_unseen": true
  }
 ]

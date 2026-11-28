@@ -1,6 +1,6 @@
 ---
 {"id": "soil_health_card", "title": "Soil Health Card and fertiliser use",
- "tags": ["soil test", "soil health card", "fertiliser", "fertilizer", "urea", "dap", "potash", "மண் பரிசோதனை", "உரம்", "யூரியா", "मिट्टी जाँच", "खाद", "यूरिया"],
+ "tags": ["soil test", "soil health card", "fertiliser", "fertilizer", "urea", "dap", "potash", "மண் பரிசோதனை", "மண் வள அட்டை", "மண் ஆரோக்கிய அட்டை", "உரம்", "யூரியா", "मिट्टी जाँच", "मृदा स्वास्थ्य कार्ड", "खाद", "यूरिया"],
  "source": "Soil Health Card scheme; TNAU fertiliser recommendations",
  "verified": false,
  "summary": {

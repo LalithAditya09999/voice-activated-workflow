@@ -114,6 +114,15 @@ TRACK_WORDS = {
     "स्थिति", "आवेदन", "ஸ்டேட்டஸ்", "நிலை", "விண்ணப்பம்", "விண்ணப்பங்கள்",
 }
 SEP = {"en": "; ", "ta": "; ", "hi": "; "}
+DETAIL_WORDS = {"much", "amount", "documents", "document", "papers", "when", "where", "how", "rate", "fee", "limit", "deadline"}
+
+
+def plain(md: str) -> str:
+    """Markdown paragraph -> one spoken line."""
+    import re
+    md = re.sub(r"[*_#`|]+", "", md)
+    md = re.sub(r"^\s*[-•]\s*", "", md, flags=re.M)
+    return " ".join(md.split())
 
 
 def s_(key: str, lang: str, **kw) -> str:
@@ -168,6 +177,9 @@ class OfflineAgent:
         if hits:
             h = hits[0]
             answer = h["summary"] or h["content"][:400]
+            # a pointed English question ("how much", "which documents") gets the paragraph that answers it
+            if s.lang == "en" and toks & DETAIL_WORDS and h["best_passage"]:
+                answer = plain(h["best_passage"])[:400]
             return f"{h['title']}: {answer} {s_('verify', lang) if not h['verified'] else ''}".strip()
         return s_("not_found", lang)
 
