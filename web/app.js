@@ -317,7 +317,8 @@ function applicationsCard(apps) {
 }
 
 /* ---------------- My farm and This week: the farmer decides, Velan suggests ---------------- */
-const USER = "demo-user";
+// each browser gets its own private id, so visitors to a public demo never see each other's farm
+const USER = localGet("velan.user") || (() => { const id = "u-" + Math.random().toString(36).slice(2, 12); localSet("velan.user", id); return id; })();
 const q = () => `user_id=${USER}&lang=${state.lang}`;
 const isoIn = (days) => { const d = new Date(); d.setDate(d.getDate() + days); return d.toLocaleDateString("en-CA"); };
 function niceDate(iso) {
@@ -496,7 +497,7 @@ function renderHistory() {
 
 /* ---------------- conversation ---------------- */
 async function newSession() {
-  const res = await api("/api/session", { lang: state.lang });
+  const res = await api("/api/session", { lang: state.lang, user_id: USER });
   state.sessionId = res.session_id;
   state.history = [{ who: "bot", text: res.greeting }];
   state.lastReply = res.greeting;

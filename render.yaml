@@ -1,0 +1,11 @@
+# One-click deploy on Render (free plan): Dashboard -> New -> Blueprint -> pick this repo.
+# Runs in offline mode with no keys. Data is not kept across restarts on the free plan.
+services:
+  - type: web
+    name: velan
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/config
+    envVars:
+      - key: VELAN_DOMAINS
+        value: farmer,citizen

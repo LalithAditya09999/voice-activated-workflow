@@ -19,4 +19,5 @@ RUN mkdir -p /app/data
 ENV VELAN_DATA_DIR=/app/data
 
 EXPOSE 3000
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "3000"]
+# hosts such as Render set $PORT; locally it is 3000
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-3000}"]

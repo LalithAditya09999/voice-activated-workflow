@@ -42,6 +42,16 @@ prepares it with a reference number and a printable form.
 python -m pytest -q
 ```
 
+### Live demo (free hosting on Render)
+
+1. Sign in at render.com with GitHub.
+2. **New → Blueprint**, pick this repository. Render reads `render.yaml` and builds the Dockerfile.
+3. Wait for the build (a few minutes), then open the `https://velan-….onrender.com` link.
+
+It runs in offline mode with no keys. Each browser gets its own private farm and applications.
+The free plan sleeps when idle (the first visit takes about a minute to wake) and doesn't keep data across
+restarts, which is fine for a demo. Voice input needs HTTPS, which Render provides.
+
 ### Modes
 
 | Setting | What you get |
