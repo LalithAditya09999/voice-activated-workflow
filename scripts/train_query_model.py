@@ -74,8 +74,12 @@ def predict(model: dict, text: str) -> dict:
 def main():
     rows = []
     for p in sorted((ROOT / "data" / "collected").glob("*.json")):
+        if p.name == "kcc_questions.json":
+            continue
         for r in json.loads(p.read_text(encoding="utf-8")):
-            if r.get("topic") in TOPIC_TO_ARTICLE:
+            if r.get("article"):                       # KCC questions labelled by crop / query type
+                rows.append((r["text"], r["article"]))
+            elif r.get("topic") in TOPIC_TO_ARTICLE:   # YouTube comments labelled by search topic
                 rows.append((r["text"], TOPIC_TO_ARTICLE[r["topic"]]))
     held = {e["q"] for e in json.loads((ROOT / "tests" / "search_eval.json").read_text(encoding="utf-8"))}
     rows = [r for r in rows if r[0] not in held]           # never train on the test questions
