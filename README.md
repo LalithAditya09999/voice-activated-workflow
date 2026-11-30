@@ -55,6 +55,9 @@ phone's own recognition, so the app always works. Wispr Flow's API is exclusive 
 https://platform.wisprflow.ai. Tested against a fake server that checks the documented request format
 (`tests/test_wispr.py`) and end to end in Chromium with a fake microphone.
 
+**Status:** built to Wispr Flow's official API docs and tested against a mock server. It switches on
+with an API key (requested from Wispr Flow). Until then the live demo uses the phone's own speech recognition.
+
 ### Live demo (free hosting on Render)
 
 1. Sign in at render.com with GitHub.
