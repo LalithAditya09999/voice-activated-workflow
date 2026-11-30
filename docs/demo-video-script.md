@@ -40,7 +40,7 @@ Tamil on camera. Add English captions for every Tamil line.
 | 2:05–2:15 | "Are these details correct?" with the list | "Everything is read back. Nothing goes ahead without a spoken yes." | **ஆமாம்** |
 | 2:15–2:25 | Reference number card, then tap the print button and show the form | "A reference number, a printable form in English for the office, and a follow-up date." | |
 | 2:25–2:35 | Go home and tap **🌿 Organic or chemical**; show the one-line reply | "Ask about farming and Velan gives both paths, chemical and organic, with their side effects. The farmer chooses." | |
-| 2:35–2:43 | Quick cut: terminal running `docker compose up`, then the app switched to EN | "It runs with one command and no API keys, even offline. Built hands-free with Wispr Flow." | |
+| 2:35–2:43 | Quick cut: terminal running `docker compose up`, then the app switched to EN | "It runs with one command and no API keys, even offline. Assisted by Wispr Flow." | |
 | 2:43–2:50 | End card: **Velan · வேலன் — speak, and it gets done.** "Pilot: 2,000 farm families in Theni and Madurai." Repo link. | "Velan. Speak, and it gets done." | |
 
 **Time saving:** the answers between 1:15 and 2:05 are the slowest part. Cut out the pauses and
@@ -69,4 +69,4 @@ show each answer for about 3 seconds. If you're over 3:00, drop the organic-or-c
 
 YouTube, set to **Unlisted**, length **3:00 or less**. Title:
 *Velan — voice-first government benefits for farmers (Tamil)*. In the description, put one line
-about the problem, the GitHub link and "Built with Wispr Flow".
+about the problem, the GitHub link and "Assisted by Wispr Flow".

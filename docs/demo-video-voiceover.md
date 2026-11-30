@@ -28,7 +28,7 @@ stays under 3:00.
 | 2:04 | "Chemical or organic? Velan gives both paths, with side effects, and he chooses." |
 | 2:15 | "It helps the family too: a pension for his mother." |
 | 2:25 | "Tamil, Hindi or English." |
-| 2:32 | "One command, no API keys, works offline. Built hands-free with Wispr Flow." |
+| 2:32 | "One command, no API keys, works offline. Assisted by Wispr Flow." |
 | 2:38 | "Velan. Speak, and it gets done." |
 
 ## 3. Your own footage (optional, for the first 15 seconds)
