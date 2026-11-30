@@ -120,7 +120,13 @@ def main():
     if best[3] <= base_val:
         best = (0.0, 1.0, 1.0, base_val)
     print(f"chosen: weight {best[0]}, gate {best[1]}, margin {best[2]} -> validation {best[3]}/{len(val_rows)} (without model {base_val})")
+    chosen_model = reg.query_model
     final = train(rows)   # retrain on train + validation for the saved model
+    # re-check the model that is actually saved; fall back to the checked one if it isn't as safe
+    reg.query_model, reg.query_model_weight, reg.query_model_gate, reg.query_model_margin = final, *best[:3]
+    if best[0] and not all(v >= floor[k] for k, v in clean_score().items()):
+        print("the retrained model lowered a hand-labelled set; saving the checked (train-split) model instead")
+        final = chosen_model
     out = {"_note": "Learned from real farmer questions (weak labels). Feature weights only; no question text. "
                     "Rebuild with scripts/train_query_model.py.",
            "trained_on": len(rows), "weight": best[0], "gate": best[1], "margin": best[2], "articles": final}
