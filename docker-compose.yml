@@ -9,6 +9,7 @@ services:
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       VELAN_MODEL: ${VELAN_MODEL:-claude-opus-5-5}
+      WISPR_API_KEY: ${WISPR_API_KEY:-}
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
       VELAN_DOMAINS: ${VELAN_DOMAINS:-farmer,citizen}
     volumes:

@@ -45,6 +45,16 @@ prepares it with a reference number and a printable form.
 python -m pytest -q
 ```
 
+### Voice: Wispr Flow first
+
+Velan listens through **Wispr Flow** when `WISPR_API_KEY` is set (`app/core/speech.py`). The phone records,
+converts to 16 kHz mono WAV, and the server sends it to Wispr Flow's REST API with the language forced to
+the one the farmer picked and a dictionary of words general speech models miss (PM-KISAN, patta, adangal,
+e-Sevai, Theni, Cumbum, jeevamirtham…). If Wispr Flow is unavailable it falls back to Sarvam AI, then to the
+phone's own recognition, so the app always works. Wispr Flow's API is exclusive access: apply at
+https://platform.wisprflow.ai. Tested against a fake server that checks the documented request format
+(`tests/test_wispr.py`) and end to end in Chromium with a fake microphone.
+
 ### Live demo (free hosting on Render)
 
 1. Sign in at render.com with GitHub.

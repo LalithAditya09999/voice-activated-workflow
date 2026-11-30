@@ -9,3 +9,6 @@ services:
     envVars:
       - key: VELAN_DOMAINS
         value: farmer,citizen
+      # paste your Wispr Flow API key in the Render dashboard (Environment); leave empty to use browser speech
+      - key: WISPR_API_KEY
+        sync: false

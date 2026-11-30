@@ -38,6 +38,9 @@ MODEL = os.environ.get("VELAN_MODEL", "claude-opus-5-5")
 AGENT_MODE = os.environ.get("VELAN_AGENT", "auto")
 
 SARVAM_API_KEY = _secret("SARVAM_API_KEY")
+# Wispr Flow API (exclusive access: https://platform.wisprflow.ai). First choice for speech-to-text.
+WISPR_API_KEY = _secret("WISPR_API_KEY")
+WISPR_API_URL = os.environ.get("WISPR_API_URL", "https://platform-api.wisprflow.ai/api/v1/dash/api")
 
 ENABLED_DOMAINS = [
     d.strip() for d in os.environ.get("VELAN_DOMAINS", "farmer,citizen").split(",") if d.strip()

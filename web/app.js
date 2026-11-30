@@ -54,6 +54,8 @@ const UI = {
   less: { en: "Show less", ta: "குறைவாகக் காட்டு", hi: "कम दिखाएँ" },
   keyNotSet: { en: "AI key not set: the main services work fully; free-form questions are understood better with the key.", ta: "AI சாவி அமைக்கப்படவில்லை: முக்கிய சேவைகள் முழுமையாக வேலை செய்யும்; சாவியுடன் இயல்பான பேச்சை இன்னும் நன்றாகப் புரிந்துகொள்ளும்.", hi: "AI कुंजी सेट नहीं है: मुख्य सेवाएँ पूरी तरह काम करती हैं; कुंजी के साथ खुली बातचीत बेहतर समझी जाती है।" },
   speechKeyNotSet: { en: "Speech key not set: using this phone's own voice recognition.", ta: "பேச்சு சாவி அமைக்கப்படவில்லை: இந்த போனின் குரல் அறிதல் பயன்படுத்தப்படுகிறது.", hi: "स्पीच कुंजी सेट नहीं है: फ़ोन की अपनी आवाज़ पहचान इस्तेमाल हो रही है।" },
+  wisprOn: { en: "Listening by Wispr Flow.", ta: "குரலைக் கேட்பது: Wispr Flow.", hi: "आवाज़ सुनना: Wispr Flow." },
+  voiceBy: { en: "Voice by Wispr Flow", ta: "குரல்: Wispr Flow", hi: "आवाज़: Wispr Flow" },
   myFarm: { en: "My farm", ta: "என் பண்ணை", hi: "मेरा खेत" },
   thisWeek: { en: "This week", ta: "இந்த வாரம்", hi: "इस हफ़्ते" },
   weekNote: { en: "Suggestions only. You know your field: mark, move or turn off anything.", ta: "இவை பரிந்துரைகள் மட்டுமே. உங்கள் வயல் உங்களுக்குத் தெரியும்: எதையும் குறிக்கலாம், தள்ளிவைக்கலாம், நிறுத்தலாம்.", hi: "ये बस सुझाव हैं। अपना खेत आप जानते हैं: कुछ भी चिह्नित करें, आगे करें या बंद करें।" },
@@ -583,7 +585,7 @@ async function speak(text) {
   if (!state.speakReplies || !text) { setLive("tap"); return; }
   stopSpeaking();
   setLive("speaking");
-  if (state.config?.server_speech) {
+  if (state.config?.server_tts) {
     try {
       const res = await fetch("/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, lang: state.lang }) });
       if (res.ok) {
@@ -658,17 +660,50 @@ async function startServerRecording() {
   recorder.onstop = async () => {
     stream.getTracks().forEach((t) => t.stop());
     stopListening();
-    const fd = new FormData();
-    fd.append("audio", new Blob(chunks, { type: recorder.mimeType }), "speech.webm");
-    fd.append("lang", state.lang);
     setLive("thinking");
     try {
+      // Wispr Flow (and Sarvam) take 16 kHz mono WAV; the phone records WebM, so convert here
+      const wav = await toWav16k(new Blob(chunks, { type: recorder.mimeType }));
+      const fd = new FormData();
+      fd.append("audio", wav, "speech.wav");
+      fd.append("lang", state.lang);
       const res = await fetch("/api/stt", { method: "POST", body: fd });
+      if (!res.ok) throw new Error(String(res.status));
       const { text } = await res.json();
       if (text) sendText(text); else didNotCatch();
-    } catch { didNotCatch(); }
+    } catch {
+      // the speech service is unreachable: use the phone's own recognition from the next tap
+      if (Recognition) state.config.server_stt = false;
+      didNotCatch();
+    }
   };
   recorder.start();
+}
+
+/* WebM/Opus from MediaRecorder -> 16 kHz mono 16-bit PCM WAV (the format Wispr Flow's API documents) */
+async function toWav16k(blob) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+  ctx.close?.();
+  const rate = 16000;
+  const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(decoded.duration * rate)), rate);
+  const src = offline.createBufferSource();
+  src.buffer = decoded;
+  src.connect(offline.destination);
+  src.start(0);
+  const pcm = (await offline.startRendering()).getChannelData(0);
+  const buf = new ArrayBuffer(44 + pcm.length * 2);
+  const v = new DataView(buf);
+  const str = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  str(0, "RIFF"); v.setUint32(4, 36 + pcm.length * 2, true); str(8, "WAVE");
+  str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  str(36, "data"); v.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) {
+    const x = Math.max(-1, Math.min(1, pcm[i]));
+    v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7fff, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
 }
 
 function didNotCatch() {
@@ -692,7 +727,7 @@ micBtn.addEventListener("click", async () => {
     if (recorder && recorder.state === "recording") recorder.stop();
     return;
   }
-  const canServer = state.config?.server_speech && navigator.mediaDevices && window.MediaRecorder;
+  const canServer = state.config?.server_stt && navigator.mediaDevices && window.MediaRecorder;
   if (!Recognition && !canServer) {
     setLive("noMic");
     $("#textForm").hidden = false;
@@ -736,9 +771,11 @@ function renderModeChip() {
   if (!state.config) return;
   const lines = [];
   if (state.config.agent === "offline") lines.push(tr("keyNotSet"));
-  if (!state.config.server_speech) lines.push(tr("speechKeyNotSet"));
+  if (!state.config.server_stt) lines.push(tr("speechKeyNotSet"));
+  if (state.config.stt_provider === "wispr") lines.push(tr("wisprOn"));
   chip.hidden = !lines.length;
-  chip.textContent = chip.classList.contains("open") ? lines.join(" ") : "ⓘ " + tr("basicMode");
+  const wispr = state.config.stt_provider === "wispr";
+  chip.textContent = chip.classList.contains("open") ? lines.join(" ") : "ⓘ " + tr(wispr ? "voiceBy" : "basicMode");
   chip.onclick = () => { chip.classList.toggle("open"); renderModeChip(); };
 }
 

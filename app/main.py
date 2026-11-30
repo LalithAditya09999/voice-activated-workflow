@@ -69,6 +69,9 @@ def get_config():
         "agent": "claude" if claude_agent else "offline",
         "model": config.MODEL if claude_agent else None,
         "server_speech": speech.enabled(),
+        "server_stt": speech.stt_enabled(),
+        "server_tts": speech.tts_enabled(),
+        "stt_provider": speech.stt_provider(),
         "languages": config.LANGUAGES,
         "default_lang": config.DEFAULT_LANG,
         "domains": {k: {"name": v.get("name"), "description": v.get("description")} for k, v in registry.domains.items()},
@@ -123,15 +126,19 @@ def chat(body: ChatIn):
 
 @app.post("/api/stt")
 async def stt(audio: UploadFile = File(...), lang: str = Form(config.DEFAULT_LANG)):
-    if not speech.enabled():
+    if not speech.stt_enabled():
         raise HTTPException(501, "server speech-to-text not configured; use browser recognition")
     data = await audio.read()
-    return await speech.transcribe(data, audio.filename or "audio.webm", audio.content_type or "audio/webm", lang)
+    try:
+        return await speech.transcribe(data, audio.filename or "speech.wav", audio.content_type or "audio/wav", lang)
+    except Exception as e:   # the browser falls back to its own recognition
+        log.warning("speech-to-text failed (%s)", type(e).__name__)
+        raise HTTPException(502, "speech-to-text provider failed") from e
 
 
 @app.post("/api/tts")
 async def tts(body: TTSIn):
-    if not speech.enabled():
+    if not speech.tts_enabled():
         raise HTTPException(501, "server text-to-speech not configured; use browser voices")
     audio = await speech.synthesize(body.text, body.lang)
     return Response(content=audio, media_type="audio/wav")
