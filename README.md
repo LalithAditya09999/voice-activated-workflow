@@ -4,6 +4,9 @@ Speak in Tamil, Hindi or English. Velan explains the scheme, tells you which doc
 fills the application with you one question at a time, reads it back, and gives you a printable
 form, a reference number and a follow-up date.
 
+**Try it live: https://velan-gyfs.onrender.com** (free hosting: the first visit may take up to a minute to wake up;
+use Chrome on Android or desktop for voice input).
+
 Built for the Scaler × Wispr Flow voice-first hackathon. The **core is domain-agnostic**: everything
 specific to a problem lives in `domains/` as data, so the Round 2 problem statement becomes a new
 domain pack, not a rewrite.
