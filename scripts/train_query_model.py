@@ -98,20 +98,29 @@ def main():
     reg.query_model_weight = 0.0
     floor = clean_score()
     print(f"hand-labelled questions without the model: {floor}/{len(ev)}")
-    best = (0.0, -1)
-    for w in (0.0, 0.1, 0.2, 0.3, 0.4, 0.5):
-        reg.query_model_weight = w
-        ok = sum((h := reg.search(q, 1)) and h[0][0].id == lab for q, lab in val_rows)
-        clean = clean_score()
-        print(f"  weight {w:.1f}: validation {ok}/{len(val_rows)}, hand-labelled {clean}/{len(ev)}")
-        if clean >= floor and ok > best[1]:
-            best = (w, ok)
+    print("weight / gate (model steps in only when the search's top two are within <gate> of each other):")
+    best = (0.0, 1.0, 1.0, -1)
+    for margin in (1.0, 1.5, 2.0, 3.0):
+      for gate in (1.0, 0.5, 0.3, 0.2, 0.1):
+        for w in (0.2, 0.3, 0.5, 0.7):
+            reg.query_model_weight, reg.query_model_gate, reg.query_model_margin = w, gate, margin
+            ok = sum(bool(h := reg.search(q, 1)) and h[0][0].id == lab for q, lab in val_rows)
+            clean = clean_score()
+            flag = "" if clean >= floor else "  (rejected: hurts hand-labelled)"
+            print(f"  weight {w:.1f} gate {gate:<4} margin {margin}: validation {ok}/{len(val_rows)}, hand-labelled {clean}/{len(ev)}{flag}")
+            if clean >= floor and ok > best[3]:
+                best = (w, gate, margin, ok)
+    reg.query_model_weight = 0.0
+    base_val = sum(bool(h := reg.search(q, 1)) and h[0][0].id == lab for q, lab in val_rows)
+    if best[3] <= base_val:
+        best = (0.0, 1.0, 1.0, base_val)
+    print(f"chosen: weight {best[0]}, gate {best[1]}, margin {best[2]} -> validation {best[3]}/{len(val_rows)} (without model {base_val})")
     final = train(rows)   # retrain on train + validation for the saved model
     out = {"_note": "Learned from real farmer questions (weak labels). Feature weights only; no question text. "
                     "Rebuild with scripts/train_query_model.py.",
-           "trained_on": len(rows), "weight": best[0], "articles": final}
+           "trained_on": len(rows), "weight": best[0], "gate": best[1], "margin": best[2], "articles": final}
     (ROOT / "domains" / "_common" / "query_model.json").write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    print(f"saved: blend weight {best[0]}, {sum(len(v) for v in final.values())} features")
+    print(f"saved: weight {best[0]}, gate {best[1]}, margin {best[2]}, {sum(len(v) for v in final.values())} features")
 
 
 if __name__ == "__main__":

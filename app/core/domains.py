@@ -94,6 +94,8 @@ class Registry:
     _sections: dict[str, list[tuple[str, Counter]]] = field(default_factory=dict)
     query_model: dict = field(default_factory=dict)   # learned from real farmer questions (scripts/train_query_model.py)
     query_model_weight: float = 0.0
+    query_model_gate: float = 1.0   # step in when (top1 - top2) / top1 is below this; 1.0 = always
+    query_model_margin: float = 1.0  # ...and the model's own best is this many times its second best
 
     # ---------- knowledge search (BM25-lite, works across scripts) ----------
     def _index(self) -> None:
@@ -189,9 +191,15 @@ class Registry:
         top_kw, top_ml = max(kw.values(), default=0) or 1, max(ml.values(), default=0) or 1
         scores = {i: 0.5 * kw.get(i, 0) / top_kw + 0.5 * ml.get(i, 0) / top_ml for i in set(kw) | set(ml)}
         if self.query_model and self.query_model_weight:
-            learned = self._learned_scores(query)
-            top_l = max(learned.values(), default=0)
-            if top_l > 0:
+            # the learned model only steps in when the search itself is unsure (its top two results
+            # are close); confident answers are never changed by it
+            ranked_now = sorted(scores.values(), reverse=True) + [0, 0]
+            unsure = (ranked_now[0] - ranked_now[1]) < self.query_model_gate * (ranked_now[0] or 1)
+            learned = self._learned_scores(query) if unsure else {}
+            ranked_l = sorted(learned.values(), reverse=True) + [0, 0]
+            top_l = ranked_l[0]
+            sure = top_l > 0 and ranked_l[1] < top_l / self.query_model_margin   # and the model is clearly sure
+            if sure:
                 w = self.query_model_weight
                 scores = {i: (1 - w) * scores.get(i, 0) + w * max(learned.get(i, 0), 0) / top_l
                           for i in set(scores) | {j for j, v in learned.items() if v > 0 and j in self.knowledge}}
@@ -348,6 +356,8 @@ def load_registry(domains_dir: Path, enabled: list[str]) -> Registry:
         data = json.loads(qm.read_text(encoding="utf-8"))
         reg.query_model = {k: v for k, v in data.get("articles", {}).items() if k in reg.knowledge}
         reg.query_model_weight = float(data.get("weight", 0))
+        reg.query_model_gate = float(data.get("gate", 1.0))
+        reg.query_model_margin = float(data.get("margin", 1.0))
     syn = domains_dir / "_common" / "synonyms.json"
     if syn.exists():
         reg.synonyms = json.loads(syn.read_text(encoding="utf-8")).get("groups", [])
