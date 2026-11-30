@@ -105,6 +105,7 @@ const TILES = [
   { ico: "💧", label: { ta: "சொட்டு நீர்", en: "Drip irrigation", hi: "ड्रिप सिंचाई" }, say: { ta: "சொட்டு நீர் பாசனம் வேண்டும்", en: "I want drip irrigation", hi: "मुझे ड्रिप सिंचाई चाहिए" } },
   { ico: "☀️", label: { ta: "சோலார் பம்ப்", en: "Solar pump", hi: "सोलर पंप" }, say: { ta: "சோலார் பம்ப் வேண்டும்", en: "I want a solar pump", hi: "मुझे सोलर पंप चाहिए" } },
   { ico: "🪙", label: { ta: "பிஎம்-கிசான்", en: "PM-KISAN", hi: "पीएम-किसान" }, say: { ta: "பிஎம் கிசான்", en: "PM Kisan", hi: "पीएम किसान" } },
+  { ico: "🪪", label: { ta: "விவசாயி அடையாள எண்", en: "Farmer ID", hi: "फार्मर आईडी" }, say: { ta: "விவசாயி அடையாள எண் எப்படி பெறுவது", en: "How do I get a Farmer ID?", hi: "फार्मर आईडी कैसे बनवाएँ" } },
   { ico: "🌿", label: { ta: "இயற்கை / ரசாயனம்", en: "Organic or chemical", hi: "जैविक या रासायनिक" }, say: { ta: "ரசாயன உரமா இயற்கை உரமா, எது நல்லது?", en: "Chemical or organic fertiliser, which is better?", hi: "रासायनिक या जैविक खाद, कौन सा बेहतर है?" } },
   { ico: "🪔", label: { ta: "நம்மாழ்வார் முறை", en: "Nammalvar’s way", hi: "नम्मालवार विधि" }, say: { ta: "நம்மாழ்வார் இயற்கை வேளாண்மை", en: "Nammalvar natural farming", hi: "नम्मालवार प्राकृतिक खेती" } },
   { ico: "🌾", label: { ta: "பயிர் சேதம்", en: "Crop damage", hi: "फसल नुकसान" }, say: { ta: "நேற்று மழையில் என் நெல் சேதமானது", en: "Rain destroyed my paddy yesterday", hi: "कल बारिश से मेरी फसल खराब हो गई" } },
