@@ -247,8 +247,12 @@ Measured on `tests/search_eval.json` (top result correct):
 **A trained model (tried, switched off).** `scripts/train_query_model.py` trains a naive-Bayes model on the
 465 other collected comments, labelled roughly by the topic they were collected under. On held-back comments it
 helped (21 → 37 of 93), but every blend weight that helped also hurt the hand-labelled questions (65 → 20 at its
-best validation weight), so the saved model has weight 0. The script now refuses any weight that makes the
-hand-labelled sets worse. It needs more and cleaner labelled questions before it earns its place.
+best validation weight), so a plain blend was rejected. It now steps in **only when the search is unsure and the model is sure**,
+and the trainer accepts a setting only if **no** hand-labelled set gets worse (a test enforces this too).
+With the YouTube comments it ships at weight 0.3 (held-back comments 21 → 24 of 93, every hand-labelled set
+unchanged). Retrain with Kisan Call Centre questions: `python scripts/collect_farmer_questions.py kcc ...`,
+then `label`, then `python scripts/train_query_model.py`; on 842 Theni and Madurai KCC questions an ungated
+model lifted helpline-style questions from 60 to 130 of 169.
 
 The YouTube set is the most honest test: 50 questions farmers actually typed under Tamil farming
 videos (drip, PM-KISAN, insurance, coconut, banana, paddy, pensions, patta, ration card, jeevamirtham,

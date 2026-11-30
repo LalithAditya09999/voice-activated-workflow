@@ -71,3 +71,15 @@ def test_tanglish_requests_start_the_right_service():
              "Netru mazhaiyil en nel sedham aachu": "crop_insurance"}
     for q, want in cases.items():
         assert reg.match_service(q).id == want, q
+
+
+def test_learned_model_never_makes_a_question_set_worse():
+    """The shipped query model must not lower any hand-labelled set compared with search alone."""
+    with_model = load_registry(ROOT / "domains", ["farmer", "citizen"])
+    without = load_registry(ROOT / "domains", ["farmer", "citizen"])
+    without.query_model_weight = 0.0
+    for name in sorted({e["set"] for e in EVAL}):
+        subset = [e for e in EVAL if e["set"] == name]
+        a = score(lambda q: [d.id for d, _ in with_model.search(q, 3)], subset)
+        b = score(lambda q: [d.id for d, _ in without.search(q, 3)], subset)
+        assert a >= b, f"{name}: {a} with the model < {b} without"

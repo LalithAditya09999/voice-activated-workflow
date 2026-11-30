@@ -93,11 +93,15 @@ def main():
     # A weight is only accepted if it also keeps the hand-labelled sets at least as good as without
     # the model: weak labels alone once picked a weight that broke clean questions (65 -> 20).
     ev = json.loads((ROOT / "tests" / "search_eval.json").read_text(encoding="utf-8"))
+    sets = sorted({e["set"] for e in ev})
+    def per_set():
+        return {name: sum(bool(h := reg.search(e["q"], 1)) and h[0][0].id in [e["expect"], *e.get("also", [])]
+                          for e in ev if e["set"] == name) for name in sets}
     def clean_score():
-        return sum(bool(h := reg.search(e["q"], 1)) and h[0][0].id in [e["expect"], *e.get("also", [])] for e in ev)
+        return per_set()
     reg.query_model_weight = 0.0
     floor = clean_score()
-    print(f"hand-labelled questions without the model: {floor}/{len(ev)}")
+    print(f"hand-labelled questions without the model: {floor} (every set must stay at least this good)")
     print("weight / gate (model steps in only when the search's top two are within <gate> of each other):")
     best = (0.0, 1.0, 1.0, -1)
     for margin in (1.0, 1.5, 2.0, 3.0):
@@ -106,9 +110,10 @@ def main():
             reg.query_model_weight, reg.query_model_gate, reg.query_model_margin = w, gate, margin
             ok = sum(bool(h := reg.search(q, 1)) and h[0][0].id == lab for q, lab in val_rows)
             clean = clean_score()
-            flag = "" if clean >= floor else "  (rejected: hurts hand-labelled)"
-            print(f"  weight {w:.1f} gate {gate:<4} margin {margin}: validation {ok}/{len(val_rows)}, hand-labelled {clean}/{len(ev)}{flag}")
-            if clean >= floor and ok > best[3]:
+            safe = all(clean[k] >= floor[k] for k in floor)
+            flag = "" if safe else "  (rejected: a hand-labelled set got worse)"
+            print(f"  weight {w:.1f} gate {gate:<4} margin {margin}: validation {ok}/{len(val_rows)}, hand-labelled {clean}{flag}")
+            if safe and ok > best[3]:
                 best = (w, gate, margin, ok)
     reg.query_model_weight = 0.0
     base_val = sum(bool(h := reg.search(q, 1)) and h[0][0].id == lab for q, lab in val_rows)
