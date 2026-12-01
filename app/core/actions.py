@@ -22,6 +22,7 @@ class Session:
     pending_service: str | None = None   # service we offered to start, awaiting yes/no
     request_text: str = ""                # the sentence that started the current request (for prefilling)
     farming_style: str = "both"           # "organic" | "conventional" | "both" — what advice to lead with
+    topic: dict | None = None             # what the conversation is about, for follow-up questions
     messages: list = field(default_factory=list)  # Claude conversation history
     events: list = field(default_factory=list)    # UI events for the current turn
 

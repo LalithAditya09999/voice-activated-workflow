@@ -56,6 +56,9 @@ const UI = {
   speechKeyNotSet: { en: "Speech key not set: using this phone's own voice recognition.", ta: "பேச்சு சாவி அமைக்கப்படவில்லை: இந்த போனின் குரல் அறிதல் பயன்படுத்தப்படுகிறது.", hi: "स्पीच कुंजी सेट नहीं है: फ़ोन की अपनी आवाज़ पहचान इस्तेमाल हो रही है।" },
   wisprOn: { en: "Listening by Wispr Flow.", ta: "குரலைக் கேட்பது: Wispr Flow.", hi: "आवाज़ सुनना: Wispr Flow." },
   voiceBy: { en: "Voice by Wispr Flow", ta: "குரல்: Wispr Flow", hi: "आवाज़: Wispr Flow" },
+  talkingAbout: { en: "Talking about", ta: "பேசுவது", hi: "विषय" },
+  newTopic: { en: "New topic", ta: "புதிய கேள்வி", hi: "नया विषय" },
+  askNext: { en: "You can also ask", ta: "இதையும் கேட்கலாம்", hi: "यह भी पूछ सकते हैं" },
   myFarm: { en: "My farm", ta: "என் பண்ணை", hi: "मेरा खेत" },
   thisWeek: { en: "This week", ta: "இந்த வாரம்", hi: "इस हफ़्ते" },
   weekNote: { en: "Suggestions only. You know your field: mark, move or turn off anything.", ta: "இவை பரிந்துரைகள் மட்டுமே. உங்கள் வயல் உங்களுக்குத் தெரியும்: எதையும் குறிக்கலாம், தள்ளிவைக்கலாம், நிறுத்தலாம்.", hi: "ये बस सुझाव हैं। अपना खेत आप जानते हैं: कुछ भी चिह्नित करें, आगे करें या बंद करें।" },
@@ -200,7 +203,9 @@ function showHome(on) {
 
 /* ---------------- the stage ---------------- */
 function sentences(text) {
-  return text.match(/[^.!?।]+[.!?।]+["”’)]*\s*|[^.!?।]+$/g)?.map((x) => x.trim()).filter(Boolean) || [text];
+  // a sentence ends at . ! ? । followed by a space, so "G.O." or "Rs.5" don't cut a sentence short
+  const parts = text.split(/(?<=[.!?।]["”’)]?)\s+/).map((x) => x.trim()).filter(Boolean);
+  return parts.length ? parts : [text];
 }
 
 function showReply(text, { thinking = false, full = null } = {}) {
@@ -492,6 +497,26 @@ async function openFarm() { await refreshFarmRow(); renderFarm(); $("#farmSheet"
 $("#weekBtn").addEventListener("click", openWeek);
 $("#farmBtn").addEventListener("click", openFarm);
 
+/* ---------------- the topic of the conversation (for follow-up questions) ---------------- */
+function renderTopic(title) {
+  const box = $("#topic");
+  box.hidden = !title;
+  if (!title) { box.replaceChildren(); return; }
+  box.replaceChildren(
+    el("span", {}, `${tr("talkingAbout")}: `, el("b", {}, title)),
+    el("button", { class: "topic-x", "aria-label": tr("newTopic"), title: tr("newTopic"), onclick: async () => {
+      try { await api(`/api/session/${state.sessionId}/forget-topic`, {}); } catch { /* the next question starts fresh anyway */ }
+      renderTopic(null);
+      $("#after").querySelectorAll(".follow-row").forEach((n) => n.remove());
+    } }, "✕"));
+}
+
+function suggestionsRow(items) {
+  return el("div", { class: "follow-row" },
+    el("span", { class: "follow-label" }, tr("askNext")),
+    items.map((it) => el("button", { class: "opt", onclick: () => sendText(it.say) }, it.label)));
+}
+
 /* ---------------- history ---------------- */
 function remember(who, text) { state.history.push({ who, text }); }
 function renderHistory() {
@@ -508,6 +533,7 @@ async function newSession() {
   renderConfirm(null);
   $("#cards").replaceChildren();
   $("#after").replaceChildren();
+  renderTopic(null);
   showSaid("");
   showReply(res.greeting);
   renderSources(null);
@@ -534,10 +560,12 @@ async function sendText(text) {
   setLive("thinking");
   try {
     const res = await api("/api/chat", { session_id: state.sessionId, text, lang: state.lang });
+    if (!res.events.some((ev) => ev.type === "topic")) renderTopic(null);
     renderTask(res.form);
     const evs = (type) => res.events.filter((ev) => ev.type === type);
     let display = res.reply;
     for (const d of evs("documents")) display = display.replace(d.data.sentence, "").replace(/\s{2,}/g, " ").trim();
+    display = display.replace(/[:：]\s*$/, "");   // "About Drip subsidy:" + the checklist card below
     if (evs("application").length) display = tr("doneShort");
     else if (res.form?.awaiting_confirmation) display = tr("checkDetails");
     else if (evs("eligibility").length) display = tr("schemesFound");
@@ -552,6 +580,8 @@ async function sendText(text) {
       if (ev.type === "application") { card = applicationCard(ev.data); remember("bot", `✅ ${ev.data.id} · ${ev.data.title}`); }
       else if (ev.type === "eligibility") card = eligibilityCard(ev.data);
       else if (ev.type === "applications") card = applicationsCard(ev.data);
+      else if (ev.type === "topic") { renderTopic(ev.data.title); continue; }
+      else if (ev.type === "suggestions") { $("#after").append(suggestionsRow(ev.data)); continue; }
       else if (ev.type === "plan") { $("#after").append(planCard(ev.data)); continue; }
       else if (ev.type === "farm_suggestions") { $("#after").append(suggestionCard(ev.data)); continue; }
       else if (ev.type === "documents") { $("#after").append(documentsCard(ev.data.items)); continue; }

@@ -124,6 +124,15 @@ def chat(body: ChatIn):
     }
 
 
+@app.post("/api/session/{session_id}/forget-topic")
+def forget_topic(session_id: str):
+    """The farmer tapped ✕ on "Talking about …": the next question starts fresh."""
+    s = _session(session_id)
+    s.topic = None
+    s.pending_service = None
+    return {"ok": True}
+
+
 @app.post("/api/stt")
 async def stt(audio: UploadFile = File(...), lang: str = Form(config.DEFAULT_LANG)):
     if not speech.stt_enabled():

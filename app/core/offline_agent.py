@@ -8,6 +8,8 @@ from __future__ import annotations
 from .actions import Actions, Session
 from .forms import FieldError, coerce, display_value, t
 from .actions import spoken_digits
+from .followup import FollowUps
+from .followup import s_ as fs_
 from .text import first_number, is_cancel, is_no, is_yes, normalize, tokens
 
 S = {
@@ -134,6 +136,7 @@ class OfflineAgent:
 
     def __init__(self, actions: Actions):
         self.a = actions
+        self.f = FollowUps(actions.reg)
 
     def respond(self, s: Session, text: str) -> str:
         lang = s.lang
@@ -152,8 +155,14 @@ class OfflineAgent:
                 return self._begin_form(s, svc.form)
             if is_no(text):
                 s.pending_service = None
-                return s_("cancelled", lang)
+                # "no" means "not the form", not "forget what we were talking about"
+                return fs_("kept", lang, title=s.topic["title"]) if s.topic else s_("cancelled", lang)
             s.pending_service = None  # they moved on; treat as a new request
+
+        # "how much?", "what documents?", "and for coconut?": answer from the current topic
+        follow = self.f.wants(s, text)
+        if follow:
+            return self.f.answer(s, *follow, self.a)
 
         toks = set(tokens(text))
         if (toks & PLAN_WORDS or any(w.startswith("வாரத்") for w in toks)) and not self.a.reg.match_service(text):
@@ -176,6 +185,7 @@ class OfflineAgent:
         hits = self.a.search_knowledge(s, text, k=1)["results"]
         if hits:
             h = hits[0]
+            self.f.set_topic(s, h["title"], [h["id"]])
             answer = h["summary"] or h["content"][:400]
             # a pointed English question ("how much", "which documents") gets the paragraph that answers it
             if s.lang == "en" and toks & DETAIL_WORDS and h["best_passage"]:
@@ -196,6 +206,7 @@ class OfflineAgent:
             parts.append(sentence)
             # the screen shows the list as a checklist card instead of a long sentence
             s.emit("documents", {"sentence": sentence, "items": info["documents"]})
+        self.f.set_topic(s, info["title"], self.a.reg.services[service_id].knowledge, service_id)
         if info["form_id"]:
             n = len([f for f in self.a.reg.forms[info["form_id"]]["fields"] if not f.get("ask_if")])
             parts.append(s_("offer_form", s.lang, n=n))
@@ -207,6 +218,7 @@ class OfflineAgent:
         ranked = {d.id: score for d, score in self.a.reg.search(text, k=len(self.a.reg.knowledge))}
         docs = sorted((self.a.reg.knowledge[k] for k in svc.knowledge), key=lambda d: -ranked.get(d.id, 0))
         best, others = docs[0], docs[1:]
+        self.f.set_topic(s, t(svc.title, s.lang), [d.id for d in docs], svc.id)
         s.emit("sources", [{"id": best.id, "title": best.title, "source": best.source, "verified": best.verified}])
         answer = t(best.summary, s.lang) if best.summary else best.body[:400]
         out = f"{answer} {s_('verify', s.lang) if not best.verified else ''}".strip()

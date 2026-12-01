@@ -45,6 +45,16 @@ prepares it with a reference number and a printable form.
 python -m pytest -q
 ```
 
+### Follow-up questions
+
+Velan keeps the topic of the conversation (`app/core/followup.py`). After "tell me about the drip subsidy",
+short follow-ups such as "how much?", "what documents?", "where do I apply?", "tell me more",
+"what about pests?", "எவ்வளவு கிடைக்கும்?" or "कितना मिलेगा?" are answered from that topic: the amount, the
+form's document list, where to apply, or the matching paragraph of the article. Naming a new scheme
+changes the topic. The screen shows "Talking about: …" with ✕ to clear it, and suggested next questions.
+"No" to "shall I fill the form?" keeps the topic; "yes" later still starts the application.
+Whole conversations are tested in `tests/test_conversation.py`.
+
 ### Voice: Wispr Flow first
 
 Velan listens through **Wispr Flow** when `WISPR_API_KEY` is set (`app/core/speech.py`). The phone records,
