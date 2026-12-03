@@ -92,6 +92,7 @@ class Registry:
     _ml: CharNgramIndex | None = None
     synonyms: list[dict] = field(default_factory=list)   # how people say it -> what the articles say
     _sections: dict[str, list[tuple[str, Counter]]] = field(default_factory=dict)
+    facts: dict = field(default_factory=dict)          # article id -> intent -> {en, ta, hi} short answers (facts.json)
     query_model: dict = field(default_factory=dict)   # learned from real farmer questions (scripts/train_query_model.py)
     query_model_weight: float = 0.0
     query_model_gate: float = 1.0   # step in when (top1 - top2) / top1 is below this; 1.0 = always
@@ -340,6 +341,9 @@ def load_registry(domains_dir: Path, enabled: list[str]) -> Registry:
             for s in json.loads(schemes.read_text(encoding="utf-8")):
                 s["domain"] = name
                 reg.schemes.append(s)
+        facts = pack / "facts.json"
+        if facts.exists():
+            reg.facts.update({k: v for k, v in json.loads(facts.read_text(encoding="utf-8")).items() if not k.startswith("_")})
         cal = pack / "calendar.json"
         if cal.exists():
             reg.calendar["crops"].update(json.loads(cal.read_text(encoding="utf-8")).get("crops", {}))
@@ -361,5 +365,8 @@ def load_registry(domains_dir: Path, enabled: list[str]) -> Registry:
     syn = domains_dir / "_common" / "synonyms.json"
     if syn.exists():
         reg.synonyms = json.loads(syn.read_text(encoding="utf-8")).get("groups", [])
+    for doc_id in reg.facts:
+        if doc_id not in reg.knowledge:
+            raise ValueError(f"facts.json refers to missing article {doc_id}")
     reg._index()
     return reg

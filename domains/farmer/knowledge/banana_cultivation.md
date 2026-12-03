@@ -34,7 +34,7 @@
 ---
 ## Conventional practice
 - Spacing about 1.8 m × 1.8 m; tissue-culture plants (e.g. Grand Naine) give uniform bunches.
-- Fertigation: split N and K into weekly doses through drip; follow the soil test.
+- Fertiliser through drip (fertigation): split nitrogen (N) and potash (K) into small weekly doses; follow the soil test.
 - Desucker regularly, prop with bamboo or ropes at bunching, cover bunches to protect from sunscald and pests.
 
 ## Organic / natural practice

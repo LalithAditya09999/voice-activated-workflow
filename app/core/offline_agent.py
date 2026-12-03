@@ -8,6 +8,7 @@ from __future__ import annotations
 from .actions import Actions, Session
 from .forms import FieldError, coerce, display_value, t
 from .actions import spoken_digits
+from . import clarify
 from .followup import FollowUps
 from .followup import s_ as fs_
 from .text import first_number, is_cancel, is_no, is_yes, normalize, tokens
@@ -160,9 +161,53 @@ class OfflineAgent:
             s.pending_service = None  # they moved on; treat as a new request
 
         # "how much?", "what documents?", "and for coconut?": answer from the current topic
-        follow = self.f.wants(s, text)
+        follow = self.f.wants(s, text) if not s.pending_crop_question else None
         if follow:
             return self.f.answer(s, *follow, self.a)
+
+        # a crop-specific question that names no crop: use the topic's or the farmer's crop, or ask
+        if s.pending_crop_question:
+            original, s.pending_crop_question = s.pending_crop_question, ""
+            crop = clarify.crop_named(text)
+            if crop and crop != "other":
+                return self._crop_answer(s, crop, original)
+            if crop or len(tokens(text)) <= 3:
+                text = f"{original} {text}"
+        elif clarify.needs_crop(text):
+            crop = clarify.topic_crop(s.topic) or self._only_farm_crop(s)
+            if crop:
+                return self._crop_answer(s, crop, text)
+            s.pending_crop_question = text
+            s.emit("suggestions", self._crop_choices(s))
+            return clarify.s_("which_crop", lang)
+        return self._route(s, text)
+
+    def _crop_answer(self, s: Session, crop: str, question: str) -> str:
+        """Answer a crop question from that crop's own guide: the matching paragraph, or the guide's summary."""
+        docs = [d for d, c in clarify.DOC_CROP.items() if c == crop and d in self.a.reg.knowledge]
+        label = clarify.crop_label(self.a.reg.calendar, crop, s.lang)
+        if not docs:
+            return self._route(s, f"{question} {crop}")
+        self.f.set_topic(s, label, docs)
+        subject = self.f._subject(question)
+        if s.lang == "en" and self.f._section(s, subject, require_match=True):
+            return self.f.answer(s, "about", subject, self.a).replace(f"About {label}: ", clarify.s_("for_crop", "en", crop=label), 1)
+        doc = self.a.reg.knowledge[docs[0]]
+        summary = t(doc.summary, s.lang) if doc.summary else plain(doc.body)[:300]
+        return clarify.s_("for_crop", s.lang, crop=label) + summary + (" " + s_("verify", s.lang) if not doc.verified else "")
+
+    def _only_farm_crop(self, s: Session) -> str | None:
+        crops = {c["crop"] for c in self.a.farm.get(s.user_id)["crops"] if c["crop"] in self.a.reg.calendar["crops"]}
+        return crops.pop() if len(crops) == 1 else None
+
+    def _crop_choices(self, s: Session) -> list[dict]:
+        mine = [c["crop"] for c in self.a.farm.get(s.user_id)["crops"] if c["crop"] in self.a.reg.calendar["crops"]]
+        choices = list(dict.fromkeys(mine)) or clarify.DEFAULT_CHOICES
+        labels = [clarify.crop_label(self.a.reg.calendar, c, s.lang) for c in choices]
+        return [{"label": lab, "say": lab} for lab in labels]
+
+    def _route(self, s: Session, text: str) -> str:
+        lang = s.lang
 
         toks = set(tokens(text))
         if (toks & PLAN_WORDS or any(w.startswith("வாரத்") for w in toks)) and not self.a.reg.match_service(text):

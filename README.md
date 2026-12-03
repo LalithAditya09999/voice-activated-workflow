@@ -55,6 +55,18 @@ changes the topic. The screen shows "Talking about: …" with ✕ to clear it, a
 "No" to "shall I fill the form?" keeps the topic; "yes" later still starts the application.
 Whole conversations are tested in `tests/test_conversation.py`.
 
+### Answers in the farmer's language, and "which crop?"
+
+- **Short answers in Tamil, Hindi and English** (`domains/*/facts.json`): amount, who is eligible, when and where
+  for the main schemes (PM-KISAN, crop insurance, drip, solar pump, Kisan Credit Card, soil test, farm power,
+  machinery, Farmer ID, pensions). Follow-ups such as "வட்டி எவ்வளவு?" or "कौन पात्र है?" are answered in the
+  farmer's language, not from the English article text.
+- **"Which crop?" instead of guessing** (`app/core/clarify.py`): "what fertiliser should I give?" depends on the
+  crop. Velan uses the crop of the current topic, or the farmer's only crop in My farm; otherwise it asks, with
+  crop buttons, and answers from that crop's own guide. General questions ("chemical or organic?") are not asked.
+- **Weather**: Velan works offline, so it can't see the forecast; weather questions point to the IMD Meghdoot
+  and Damini apps and the Kisan Call Centre, and crop damage from rain still goes to crop insurance.
+
 ### Voice: Wispr Flow first
 
 Velan listens through **Wispr Flow** when `WISPR_API_KEY` is set (`app/core/speech.py`). The phone records,

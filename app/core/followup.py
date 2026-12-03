@@ -57,7 +57,8 @@ ORDER = ["documents", "amount", "when", "where", "eligible", "more", "how"]
 LINKS = ("and ", "what about", "how about", "also ", "then ", "so ", "athu", "adhu", "idhu", "அது", "இது", "அதுக்கு",
          "அப்போ", "அப்புறம்", "और ", "तो ", "इसमें", "उसमें", "isme", "usme")
 STOP = {"what", "about", "and", "the", "for", "how", "can", "get", "will", "need", "tell", "me", "more", "is", "it", "do", "does",
-        "of", "to", "a", "an", "in", "on", "my", "this", "that", "with", "also", "then", "so"}
+        "of", "to", "a", "an", "in", "on", "my", "this", "that", "with", "also", "then", "so", "give", "should", "which", "put",
+        "use", "want", "know", "much", "many", "i", "we", "you", "your", "our", "there", "any", "some", "when", "where", "why"}
 
 S = {
     "about": {"en": "About {title}: ", "ta": "{title} பற்றி: ", "hi": "{title} के बारे में: "},
@@ -171,6 +172,7 @@ class FollowUps:
     # ---------------- finding the right paragraph in the topic ----------------
     def _section(self, s, query: str, require_match: bool = False, skip_shown: bool = False, pattern: str | None = None):
         q = [w for w in search_tokens(self.reg.expand_query(query)) if len(w) > 1 and w not in STOP]
+        own = set(search_tokens(query))   # the farmer's own words count double over added synonyms
         best = None
         for doc_id in s.topic["docs"]:
             for i, (text, tf) in enumerate(self.reg._sections.get(doc_id, [])):
@@ -179,7 +181,7 @@ class FollowUps:
                     continue
                 hits = {w: self._hits(tf, w) for w in q}
                 matched = [w for w, h in hits.items() if h]
-                score = sum(self.reg._idf.get(w, 1.0) * min(hits[w], 2) for w in matched) / (1 + 0.002 * len(text))
+                score = sum(self.reg._idf.get(w, 1.0) * min(hits[w], 2) * (2 if w in own else 1) for w in matched) / (1 + 0.002 * len(text))
                 if pattern:   # e.g. amounts: a paragraph with ₹ or % answers "how much?"
                     score += min(len(re.findall(pattern, text)), 4) * 1.5
                 if require_match and not matched:
@@ -192,13 +194,15 @@ class FollowUps:
         """Long paragraphs: start at the first line or sentence that mentions what was asked."""
         if not focus:
             return text
-        want = {w for w in search_tokens(self.reg.expand_query(focus)) if len(w) > 2 and w not in STOP}
+        own = {w for w in search_tokens(focus) if len(w) > 2 and w not in STOP}
+        added = {w for w in search_tokens(self.reg.expand_query(focus)) if len(w) > 2 and w not in STOP}
         pieces = [p for p in re.split(r"\n+|(?<=[.;])\s+", text) if p.strip()]
-        for i, piece in enumerate(pieces):
-            words = set(search_tokens(piece))
-            if any(w in words or self._same_word(w, words) for w in want) \
-                    or re.search(r"₹|\d\s?%", piece) and "₹" in focus:
-                return " ".join(pieces[i:])
+        for want in (own, added):   # a line with the farmer's own word first, then one with a synonym
+            for i, piece in enumerate(pieces):
+                words = set(search_tokens(piece))
+                if any(w in words or self._same_word(w, words) for w in want) \
+                        or re.search(r"₹|\d\s?%", piece) and "₹" in focus:
+                    return " ".join(pieces[i:])
         return text
 
     @staticmethod
@@ -229,6 +233,14 @@ class FollowUps:
                     return key, text
         return None
 
+    def _fact(self, s, intent: str) -> str | None:
+        """A short checked answer in the farmer's language (domains/*/facts.json)."""
+        for doc_id in s.topic["docs"]:
+            entry = self.reg.facts.get(doc_id, {}).get(intent)
+            if entry:
+                return t(entry, s.lang)
+        return None
+
     def _localized_fact(self, s, pattern: str) -> str | None:
         """A summary sentence in the farmer's language that carries the fact (₹, %, a number)."""
         for doc_id in s.topic["docs"]:
@@ -248,7 +260,10 @@ class FollowUps:
         info = actions.explain_service(s, svc.id) if svc and svc.form else None
         s.events = [e for e in s.events if e["type"] != "documents"]   # explain_service's side effects aren't wanted here
         body = None
-        if intent == "documents" and info and info["documents"]:
+        fact = self._fact(s, intent)
+        if fact and not (intent in ("documents", "where") and info and info.get("documents" if intent == "documents" else "submit_to")):
+            body = fact
+        elif intent == "documents" and info and info["documents"]:
             body = ", ".join(info["documents"]) + "."
             s.emit("documents", {"sentence": body, "items": info["documents"]})
         elif intent == "where" and info and info["submit_to"]:

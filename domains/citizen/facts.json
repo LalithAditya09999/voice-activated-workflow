@@ -1,0 +1,20 @@
+{
+ "_note": "Short answers to follow-up questions, in the farmer's language. Keys: article id -> intent (amount, when, eligible, where, documents) -> en/ta/hi. Each line must match the article; check it against the official source with the article.",
+ "social_security_pension": {
+  "amount": {
+   "en": "₹1,200 a month in Tamil Nadu for most social security pensions (since August 2023). Disability pensions differ.",
+   "ta": "தமிழ்நாட்டில் பெரும்பாலான சமூகப் பாதுகாப்பு ஓய்வூதியங்களுக்கு மாதம் ₹1,200 (ஆகஸ்ட் 2023 முதல்). மாற்றுத்திறனாளி ஓய்வூதியம் வேறுபடும்.",
+   "hi": "तमिलनाडु में ज़्यादातर सामाजिक सुरक्षा पेंशन ₹1,200 महीना है (अगस्त 2023 से)। विकलांग पेंशन अलग है।"
+  },
+  "eligible": {
+   "en": "People aged 60 and over, widows and destitute people from poor families who have no substantial property and no earning family member to support them.",
+   "ta": "60 வயதும் அதற்கு மேலும் உள்ளவர்கள், விதவைகள், ஆதரவற்றோர் — சொத்தும் சம்பாதிக்கும் குடும்ப ஆதரவும் இல்லாத ஏழைக் குடும்பங்களைச் சேர்ந்தவர்கள்.",
+   "hi": "60 साल और उससे ज़्यादा उम्र के लोग, विधवाएँ और निराश्रित — गरीब परिवारों से, जिनके पास खास संपत्ति या कमाने वाला सहारा न हो।"
+  },
+  "where": {
+   "en": "Apply at an e-Sevai centre or the taluk office. The Social Security Tahsildar approves it after verification.",
+   "ta": "இ-சேவை மையம் அல்லது வட்டாட்சியர் அலுவலகத்தில் விண்ணப்பியுங்கள். சரிபார்ப்புக்குப் பிறகு சமூகப் பாதுகாப்புத் தனி வட்டாட்சியர் அனுமதிப்பார்.",
+   "hi": "ई-सेवा केंद्र या तहसील कार्यालय में आवेदन करें। जाँच के बाद सामाजिक सुरक्षा तहसीलदार इसे मंज़ूरी देते हैं।"
+  }
+ }
+}

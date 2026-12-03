@@ -755,6 +755,41 @@
    "knowledge": [
     "farmer_id_agristack"
    ]
+  },
+  {
+   "id": "weather",
+   "title": {
+    "en": "Weather and rain forecast",
+    "ta": "வானிலை, மழை முன்னறிவிப்பு",
+    "hi": "मौसम और बारिश का पूर्वानुमान"
+   },
+   "keywords": [
+    "weather",
+    "forecast",
+    "will it rain",
+    "rain tomorrow",
+    "rain today",
+    "rain this week",
+    "lightning",
+    "cyclone warning",
+    "வானிலை",
+    "மழை வருமா",
+    "மழை பெய்யுமா",
+    "மழை வரும்",
+    "முன்னறிவிப்பு",
+    "மின்னல்",
+    "मौसम",
+    "बारिश होगी",
+    "बारिश कब",
+    "पूर्वानुमान",
+    "mausam",
+    "barish hogi",
+    "mazhai varuma"
+   ],
+   "form": null,
+   "knowledge": [
+    "weather_forecast"
+   ]
   }
  ],
  "examples": {

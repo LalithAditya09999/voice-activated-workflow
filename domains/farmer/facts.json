@@ -1,0 +1,131 @@
+{
+ "_note": "Short answers to follow-up questions, in the farmer's language. Keys: article id -> intent (amount, when, eligible, where, documents) -> en/ta/hi. Each line must match the article; check it against the official source with the article.",
+ "pm_kisan": {
+  "amount": {
+   "en": "₹6,000 a year for each landholding farmer family, paid as three instalments of ₹2,000 into an Aadhaar-linked bank account.",
+   "ta": "நிலம் உள்ள விவசாயக் குடும்பத்துக்கு ஆண்டுக்கு ₹6,000; ₹2,000 வீதம் மூன்று தவணைகளாக ஆதார் இணைந்த வங்கிக் கணக்கில் வரும்.",
+   "hi": "ज़मीन वाले हर किसान परिवार को साल में ₹6,000, ₹2,000 की तीन किस्तों में आधार से जुड़े बैंक खाते में।"
+  },
+  "when": {
+   "en": "It comes in three instalments a year. If one stops, check your e-KYC, your bank account's Aadhaar link and your land record: use 'Know Your Status' on pmkisan.gov.in or call 155261.",
+   "ta": "ஆண்டுக்கு மூன்று தவணைகள் வரும். தவணை நின்றால் இ-கேஒய்சி, வங்கிக் கணக்கின் ஆதார் இணைப்பு, நில ஆவணம் ஆகியவற்றைச் சரிபாருங்கள்: pmkisan.gov.in-ல் 'Know Your Status' அல்லது 155261 என்ற எண்ணை அழையுங்கள்.",
+   "hi": "साल में तीन किस्तें आती हैं। किस्त रुके तो ई-केवाईसी, बैंक खाते का आधार लिंक और ज़मीन का रिकॉर्ड जाँचें: pmkisan.gov.in पर 'Know Your Status' देखें या 155261 पर फ़ोन करें।"
+  },
+  "eligible": {
+   "en": "Families who own farm land. Not for income-tax payers, government employees (except Group D), pensioners getting ₹10,000 or more a month, or professionals such as doctors and lawyers.",
+   "ta": "விவசாய நிலம் உள்ள குடும்பங்கள். வருமான வரி செலுத்துவோர், அரசு ஊழியர்கள் (குரூப் D தவிர), மாதம் ₹10,000 அல்லது அதற்கு மேல் ஓய்வூதியம் பெறுவோர், மருத்துவர், வழக்கறிஞர் போன்ற தொழில்முறையாளர்களுக்குக் கிடையாது.",
+   "hi": "जिन परिवारों के पास खेती की ज़मीन है। आयकर देने वाले, सरकारी कर्मचारी (ग्रुप D को छोड़कर), ₹10,000 या उससे ज़्यादा मासिक पेंशन वाले, और डॉक्टर-वकील जैसे पेशेवर पात्र नहीं।"
+  }
+ },
+ "pmfby": {
+  "amount": {
+   "en": "You pay only 2% of the sum insured for kharif crops, 1.5% for rabi crops and 5% for commercial and horticulture crops. The government pays the rest.",
+   "ta": "காப்பீட்டுத் தொகையில் காரீப் பயிருக்கு 2%, ராபி பயிருக்கு 1.5%, வணிக மற்றும் தோட்டக்கலைப் பயிருக்கு 5% மட்டும் நீங்கள் செலுத்தினால் போதும். மீதியை அரசு செலுத்தும்.",
+   "hi": "आप बीमा राशि का सिर्फ़ खरीफ़ फसल के लिए 2%, रबी के लिए 1.5% और व्यावसायिक व बागवानी फसलों के लिए 5% देते हैं। बाकी सरकार देती है।"
+  },
+  "when": {
+   "en": "Enrol before the season's last date (for Tamil Nadu samba paddy 2026-27 it was extended to 1 December 2026). If flood, hail or a similar event damages your crop, report it within 72 hours.",
+   "ta": "பருவத்தின் கடைசி தேதிக்கு முன் பதிவு செய்யுங்கள் (2026-27 சம்பா நெல்லுக்கு 1 டிசம்பர் 2026 வரை நீட்டிக்கப்பட்டது). வெள்ளம், ஆலங்கட்டி போன்றவற்றால் பயிர் சேதமானால் 72 மணி நேரத்துக்குள் தெரிவியுங்கள்.",
+   "hi": "मौसम की आखिरी तारीख से पहले नामांकन करें (तमिलनाडु में 2026-27 सांबा धान के लिए 1 दिसंबर 2026 तक बढ़ाई गई)। बाढ़, ओले जैसी घटना से फसल खराब हो तो 72 घंटे के भीतर सूचना दें।"
+  },
+  "eligible": {
+   "en": "All farmers growing a notified crop, tenant farmers included. It is voluntary; farmers with a crop loan can opt out.",
+   "ta": "அறிவிக்கப்பட்ட பயிர் வளர்க்கும் அனைத்து விவசாயிகளும், குத்தகை விவசாயிகள் உட்பட. இது விருப்பத்தின் பேரில்; பயிர்க் கடன் பெற்றவர்கள் விலகிக்கொள்ளலாம்.",
+   "hi": "अधिसूचित फसल उगाने वाले सभी किसान, बटाईदार किसान भी। यह स्वैच्छिक है; फसल ऋण वाले किसान इससे बाहर रह सकते हैं।"
+  }
+ },
+ "pmksy_micro_irrigation": {
+  "amount": {
+   "en": "In Tamil Nadu, small and marginal farmers get up to 100% subsidy for drip or sprinkler, and other farmers about 75%, within a cost limit per hectare.",
+   "ta": "தமிழ்நாட்டில் சிறு, குறு விவசாயிகளுக்கு சொட்டு அல்லது தெளிப்பு நீர் பாசனத்துக்கு 100% வரை மானியம், மற்ற விவசாயிகளுக்கு சுமார் 75%, ஹெக்டேருக்கான செலவு வரம்புக்குள்.",
+   "hi": "तमिलनाडु में छोटे और सीमांत किसानों को ड्रिप या स्प्रिंकलर पर 100% तक सब्सिडी, बाकी किसानों को लगभग 75%, प्रति हेक्टेयर लागत सीमा के भीतर।"
+  },
+  "eligible": {
+   "en": "Farmers with land and a water source. Small and marginal farmers (up to about 2 hectares) get the higher rate; other farmers can cover up to about 5 hectares.",
+   "ta": "நிலமும் நீர் ஆதாரமும் உள்ள விவசாயிகள். சிறு, குறு விவசாயிகளுக்கு (சுமார் 2 ஹெக்டேர் வரை) அதிக மானியம்; மற்றவர்கள் சுமார் 5 ஹெக்டேர் வரை பெறலாம்.",
+   "hi": "ज़मीन और पानी के स्रोत वाले किसान। छोटे और सीमांत किसानों (लगभग 2 हेक्टेयर तक) को ज़्यादा दर; बाकी किसान लगभग 5 हेक्टेयर तक ले सकते हैं।"
+  }
+ },
+ "pm_kusum": {
+  "amount": {
+   "en": "For a standalone solar pump the Centre gives about 30% and the state about 30%. The farmer pays about 40%, and a bank loan can cover part of that.",
+   "ta": "தனி சூரிய பம்புக்கு மத்திய அரசு சுமார் 30%, மாநில அரசு சுமார் 30% தரும். விவசாயி சுமார் 40% செலுத்த வேண்டும்; அதில் ஒரு பகுதியை வங்கிக் கடனாகப் பெறலாம்.",
+   "hi": "अलग सोलर पंप के लिए केंद्र लगभग 30% और राज्य लगभग 30% देता है। किसान लगभग 40% देता है, जिसका कुछ हिस्सा बैंक लोन से मिल सकता है।"
+  },
+  "where": {
+   "en": "Apply through the Agricultural Engineering Department (district office or the official Tamil Nadu portal). Avoid fake 'KUSUM registration' websites that ask for a fee.",
+   "ta": "வேளாண் பொறியியல் துறை மூலம் (மாவட்ட அலுவலகம் அல்லது அதிகாரப்பூர்வ தமிழ்நாடு இணையதளம்) விண்ணப்பியுங்கள். கட்டணம் கேட்கும் போலி 'குசும் பதிவு' இணையதளங்களைத் தவிருங்கள்.",
+   "hi": "कृषि अभियांत्रिकी विभाग (ज़िला कार्यालय या तमिलनाडु का आधिकारिक पोर्टल) से आवेदन करें। फ़ीस माँगने वाली नकली 'कुसुम रजिस्ट्रेशन' वेबसाइटों से बचें।"
+  },
+  "eligible": {
+   "en": "Farmers without an electricity connection or with unreliable power. The pump size must match how much water your well gives.",
+   "ta": "மின் இணைப்பு இல்லாத அல்லது மின்சாரம் சரியாக வராத விவசாயிகள். பம்ப் அளவு கிணற்றில் கிடைக்கும் நீருக்கு ஏற்றதாக இருக்க வேண்டும்.",
+   "hi": "जिन किसानों के पास बिजली कनेक्शन नहीं या बिजली भरोसेमंद नहीं। पंप का आकार कुएँ में मिलने वाले पानी के हिसाब से होना चाहिए।"
+  }
+ },
+ "kcc": {
+  "amount": {
+   "en": "Crop loans at 7% interest. Repay on time and you get 3% back, so about 4%, on loans up to ₹3 lakh. No collateral is needed up to ₹2 lakh.",
+   "ta": "பயிர்க் கடனுக்கு 7% வட்டி. சரியான நேரத்தில் திருப்பிச் செலுத்தினால் 3% திரும்பக் கிடைக்கும், அதனால் ₹3 லட்சம் வரை சுமார் 4% வட்டி. ₹2 லட்சம் வரை அடமானம் தேவையில்லை.",
+   "hi": "फसल ऋण पर 7% ब्याज। समय पर चुकाने पर 3% वापस मिलता है, यानी ₹3 लाख तक लगभग 4%। ₹2 लाख तक कोई गिरवी नहीं।"
+  },
+  "where": {
+   "en": "At commercial banks, regional rural banks, or your Primary Agricultural Cooperative Credit Society (PACCS).",
+   "ta": "வணிக வங்கிகள், மண்டல ஊரக வங்கிகள், அல்லது உங்கள் தொடக்க வேளாண்மைக் கூட்டுறவுக் கடன் சங்கத்தில் (PACCS).",
+   "hi": "व्यावसायिक बैंक, क्षेत्रीय ग्रामीण बैंक, या आपकी प्राथमिक कृषि सहकारी ऋण समिति (PACCS) में।"
+  }
+ },
+ "soil_health_card": {
+  "where": {
+   "en": "Give a soil sample to the agriculture office or a soil testing lab. The test is free.",
+   "ta": "மண் மாதிரியை வேளாண் அலுவலகம் அல்லது மண் பரிசோதனை நிலையத்தில் கொடுங்கள். பரிசோதனை இலவசம்.",
+   "hi": "मिट्टी का नमूना कृषि कार्यालय या मिट्टी जाँच प्रयोगशाला में दें। जाँच मुफ़्त है।"
+  },
+  "when": {
+   "en": "Take the sample after harvest and before ploughing, when the field is dry enough to walk on.",
+   "ta": "அறுவடைக்குப் பிறகு, உழவுக்கு முன், வயலில் நடக்கும் அளவுக்குக் காய்ந்திருக்கும் போது மாதிரி எடுங்கள்.",
+   "hi": "कटाई के बाद और जुताई से पहले, जब खेत चलने लायक सूखा हो, नमूना लें।"
+  },
+  "amount": {
+   "en": "The soil test is free.",
+   "ta": "மண் பரிசோதனை இலவசம்.",
+   "hi": "मिट्टी की जाँच मुफ़्त है।"
+  }
+ },
+ "farm_power_connection": {
+  "where": {
+   "en": "Apply at your electricity section office (TNPDCL) or online, and keep your registration number. Connections are given in order of seniority.",
+   "ta": "உங்கள் மின்வாரியப் பிரிவு அலுவலகத்தில் (TNPDCL) அல்லது ஆன்லைனில் விண்ணப்பித்து, பதிவு எண்ணை வைத்துக்கொள்ளுங்கள். மூப்பு வரிசைப்படி இணைப்பு வழங்கப்படும்.",
+   "hi": "अपने बिजली सेक्शन कार्यालय (TNPDCL) में या ऑनलाइन आवेदन करें और पंजीकरण नंबर रखें। कनेक्शन वरिष्ठता के क्रम में मिलते हैं।"
+  },
+  "amount": {
+   "en": "Electricity for farm pumps is free in Tamil Nadu. Pay only the official estimate, and ask for a receipt.",
+   "ta": "தமிழ்நாட்டில் விவசாயப் பம்புகளுக்கு மின்சாரம் இலவசம். அதிகாரப்பூர்வ மதிப்பீட்டுத் தொகையை மட்டும் செலுத்தி, ரசீது கேளுங்கள்.",
+   "hi": "तमिलनाडु में खेत के पंप की बिजली मुफ़्त है। सिर्फ़ आधिकारिक अनुमान की राशि दें और रसीद माँगें।"
+  }
+ },
+ "farm_machinery_subsidy": {
+  "amount": {
+   "en": "50% subsidy for SC, ST, small, marginal and women farmers, and 40% for others, up to a limit per machine (about ₹85,000 for a power tiller).",
+   "ta": "ஆதிதிராவிடர், பழங்குடியினர், சிறு, குறு, பெண் விவசாயிகளுக்கு 50% மானியம், மற்றவர்களுக்கு 40%, ஒவ்வொரு இயந்திரத்துக்கும் உச்சவரம்புக்குள் (பவர் டில்லருக்கு சுமார் ₹85,000).",
+   "hi": "SC, ST, छोटे, सीमांत और महिला किसानों को 50% सब्सिडी, बाकी को 40%, हर मशीन की सीमा तक (पावर टिलर के लिए लगभग ₹85,000)।"
+  },
+  "where": {
+   "en": "Apply at the district Agricultural Engineering office, and buy only from a dealer on the department's list.",
+   "ta": "மாவட்ட வேளாண் பொறியியல் அலுவலகத்தில் விண்ணப்பித்து, துறையின் பட்டியலில் உள்ள விற்பனையாளரிடம் மட்டும் வாங்குங்கள்.",
+   "hi": "ज़िला कृषि अभियांत्रिकी कार्यालय में आवेदन करें, और सिर्फ़ विभाग की सूची वाले डीलर से खरीदें।"
+  }
+ },
+ "farmer_id_agristack": {
+  "amount": {
+   "en": "Registration for the Farmer ID is free.",
+   "ta": "விவசாயி அடையாள எண் பதிவு இலவசம்.",
+   "hi": "फार्मर आईडी का पंजीकरण मुफ़्त है।"
+  },
+  "where": {
+   "en": "On the Farmer Registry TN app or portal, at a registration camp, an e-Sevai centre or the block agriculture office.",
+   "ta": "Farmer Registry TN செயலி அல்லது இணையதளம், பதிவு முகாம், இ-சேவை மையம் அல்லது வட்டார வேளாண் அலுவலகத்தில்.",
+   "hi": "Farmer Registry TN ऐप या पोर्टल पर, पंजीकरण शिविर, ई-सेवा केंद्र या ब्लॉक कृषि कार्यालय में।"
+  }
+ }
+}
