@@ -1,0 +1,349 @@
+{
+ "_note": "Practical answers to common problems: one plain sentence, 2-4 steps, and where to get help, in en/ta/hi. 'when' lists groups of trigger words; a question matches when every group has at least one word in it. Every step must come from the linked article ('doc'); no doses that aren't in it.",
+ "cards": [
+  {
+   "id": "pmkisan_not_received",
+   "doc": "pm_kisan",
+   "when": [
+    [
+     "pm kisan",
+     "pm-kisan",
+     "pmkisan",
+     "kisan samman",
+     "பிஎம் கிசான்",
+     "பி.எம். கிசான்",
+     "கிசான் பணம்",
+     "किसान सम्मान",
+     "पीएम किसान",
+     "पीएम-किसान"
+    ],
+    [
+     "not come",
+     "not came",
+     "not received",
+     "not credited",
+     "didn't get",
+     "did not get",
+     "stopped",
+     "not coming",
+     "pending",
+     "varala",
+     "varavillai",
+     "nikkuthu",
+     "வரவில்லை",
+     "வரல",
+     "வரலை",
+     "நின்று",
+     "நின்னு",
+     "நிறுத்த",
+     "கிடைக்கவில்லை",
+     "नहीं आया",
+     "नहीं आई",
+     "नहीं आए",
+     "रुक गई",
+     "रुका",
+     "nahi aaya",
+     "nahi aayi"
+    ]
+   ],
+   "answer": {
+    "en": "When a PM-KISAN instalment stops, it is almost always one of three things. Check them in this order:",
+    "ta": "பிஎம்-கிசான் தவணை நின்றால், பெரும்பாலும் இந்த மூன்றில் ஒன்றுதான் காரணம். இந்த வரிசையில் சரிபாருங்கள்:",
+    "hi": "पीएम-किसान की किस्त रुके तो ज़्यादातर इन तीन में से कोई एक वजह होती है। इसी क्रम में जाँचें:"
+   },
+   "steps": {
+    "en": [
+     "e-KYC: finish it on pmkisan.gov.in with an OTP, or at an e-Sevai / CSC centre with your fingerprint.",
+     "Bank: ask your bank to link your account to Aadhaar for government payments (NPCI mapping).",
+     "Land record: on pmkisan.gov.in, 'Know Your Status' must show land seeding 'Yes'. If not, see the VAO or agriculture office.",
+     "Still stuck? Call the PM-KISAN helpline 155261."
+    ],
+    "ta": [
+     "இ-கேஒய்சி: pmkisan.gov.in-ல் OTP மூலம், அல்லது இ-சேவை / பொது சேவை மையத்தில் கைரேகை மூலம் முடியுங்கள்.",
+     "வங்கி: அரசுப் பணம் வர உங்கள் கணக்கை ஆதாருடன் இணைக்கச் சொல்லுங்கள் (NPCI இணைப்பு).",
+     "நில ஆவணம்: pmkisan.gov.in-ல் 'Know Your Status'-ல் நில இணைப்பு 'Yes' என்று இருக்க வேண்டும். இல்லையெனில் கிராம நிர்வாக அலுவலர் அல்லது வேளாண் அலுவலகத்தை அணுகுங்கள்.",
+     "இன்னும் சரியாகவில்லையா? பிஎம்-கிசான் உதவி எண் 155261-ஐ அழையுங்கள்."
+    ],
+    "hi": [
+     "ई-केवाईसी: pmkisan.gov.in पर OTP से, या ई-सेवा / CSC केंद्र पर अंगूठा लगाकर पूरा करें।",
+     "बैंक: सरकारी भुगतान के लिए अपने खाते को आधार से जोड़ने (NPCI मैपिंग) को कहें।",
+     "ज़मीन का रिकॉर्ड: pmkisan.gov.in पर 'Know Your Status' में land seeding 'Yes' होना चाहिए। नहीं तो पटवारी/VAO या कृषि कार्यालय जाएँ।",
+     "फिर भी नहीं? पीएम-किसान हेल्पलाइन 155261 पर फ़ोन करें।"
+    ]
+   }
+  },
+  {
+   "id": "red_palm_weevil",
+   "doc": "coconut_cultivation",
+   "when": [
+    [
+     "red palm weevil",
+     "weevil",
+     "கூன் வண்டு",
+     "சிவப்பு கூன்",
+     "koon vandu",
+     "लाल घुन",
+     "घुन"
+    ]
+   ],
+   "answer": {
+    "en": "Red palm weevil grubs eat the inside of the trunk, so act quickly:",
+    "ta": "சிவப்பு கூன் வண்டின் புழுக்கள் மரத்தின் உள்ளே தின்னும். உடனே இதைச் செய்யுங்கள்:",
+    "hi": "लाल घुन के कीड़े तने के अंदर खाते हैं, इसलिए जल्दी कदम उठाएँ:"
+   },
+   "steps": {
+    "en": [
+     "Look for holes in the trunk with brown fluid or chewed fibre coming out.",
+     "Set pheromone traps for red palm weevil in the grove.",
+     "Plug the holes, and treat only as the agriculture officer recommends.",
+     "Avoid cutting or injuring the trunk: wounds attract the weevil."
+    ],
+    "ta": [
+     "தண்டில் பழுப்பு நிற திரவம் அல்லது மென்ற நார் வெளியே வரும் துளைகள் உள்ளனவா என்று பாருங்கள்.",
+     "தோப்பில் சிவப்பு கூன் வண்டுக்கான இனக்கவர்ச்சிப் பொறிகளை (pheromone trap) வையுங்கள்.",
+     "துளைகளை அடையுங்கள்; வேளாண் அலுவலர் பரிந்துரைப்படி மட்டும் மருந்து இடுங்கள்.",
+     "தண்டை வெட்டவோ காயப்படுத்தவோ வேண்டாம்: காயம் வண்டை ஈர்க்கும்."
+    ],
+    "hi": [
+     "तने में छेद देखें जिनसे भूरा रस या चबाया हुआ रेशा निकल रहा हो।",
+     "बाग़ में लाल घुन के लिए फेरोमोन ट्रैप लगाएँ।",
+     "छेद बंद करें, और दवा सिर्फ़ कृषि अधिकारी की सलाह से डालें।",
+     "तने को काटें या चोट न पहुँचाएँ: घाव घुन को खींचता है।"
+    ]
+   }
+  },
+  {
+   "id": "rhinoceros_beetle",
+   "doc": "coconut_cultivation",
+   "when": [
+    [
+     "rhinoceros beetle",
+     "rhino beetle",
+     "kandamiruga",
+     "காண்டாமிருக வண்டு",
+     "காண்டாமிருக",
+     "गैंडा भृंग"
+    ]
+   ],
+   "answer": {
+    "en": "Rhinoceros beetle bores into the crown and cuts the young leaves. To control it:",
+    "ta": "காண்டாமிருக வண்டு குருத்தைத் துளைத்து இளம் ஓலைகளை வெட்டும். கட்டுப்படுத்த:",
+    "hi": "गैंडा भृंग शिखर में घुसकर नई पत्तियाँ काटता है। रोकने के लिए:"
+   },
+   "steps": {
+    "en": [
+     "Check the crown every month; hook the beetle out with an iron hook.",
+     "Treat its breeding places (manure pits) with the green muscardine fungus (Metarhizium) from the agriculture depot.",
+     "Use traps before sprays."
+    ],
+    "ta": [
+     "மாதம் ஒருமுறை குருத்தைப் பாருங்கள்; இரும்புக் கொக்கியால் வண்டை வெளியே எடுங்கள்.",
+     "வண்டு பெருகும் இடங்களை (எருக் குழிகள்) வேளாண் கிடங்கில் கிடைக்கும் பச்சை மஸ்கார்டைன் பூஞ்சை (மெட்டாரைசியம்) கொண்டு சுத்திகரியுங்கள்.",
+     "மருந்து தெளிப்பதற்கு முன் பொறிகளைப் பயன்படுத்துங்கள்."
+    ],
+    "hi": [
+     "हर महीने शिखर जाँचें; लोहे के हुक से भृंग निकालें।",
+     "उसके पनपने की जगह (खाद के गड्ढे) में कृषि डिपो से मिलने वाला हरा मस्कार्डीन फफूँद (मेटाराइज़ियम) डालें।",
+     "दवा छिड़कने से पहले ट्रैप इस्तेमाल करें।"
+    ]
+   }
+  },
+  {
+   "id": "jeevamirtham_recipe",
+   "doc": "organic_inputs",
+   "when": [
+    [
+     "jeevamirtham",
+     "jeevamrutham",
+     "jeevamrit",
+     "jiwamirtham",
+     "ஜீவாமிர்தம்",
+     "ஜிவாமிர்தம்",
+     "ஜீவாமிர்த",
+     "जीवामृत"
+    ]
+   ],
+   "answer": {
+    "en": "Jeevamirtham for one acre:",
+    "ta": "ஒரு ஏக்கருக்கு ஜீவாமிர்தம்:",
+    "hi": "एक एकड़ के लिए जीवामृत:"
+   },
+   "steps": {
+    "en": [
+     "Mix 200 litres of water, 10 kg fresh native cow dung, 5 to 10 litres of cow urine, 2 kg jaggery, 2 kg pulse flour and a handful of soil from the bund.",
+     "Keep it in the shade for 2 to 3 days, stirring twice a day.",
+     "Use it within about a week, with irrigation water."
+    ],
+    "ta": [
+     "200 லிட்டர் தண்ணீர், 10 கிலோ புதிய நாட்டுப் பசுஞ்சாணம், 5 முதல் 10 லிட்டர் கோமியம், 2 கிலோ வெல்லம், 2 கிலோ பயறு மாவு, ஒரு கைப்பிடி வரப்பு மண் ஆகியவற்றைக் கலக்குங்கள்.",
+     "நிழலில் 2 முதல் 3 நாட்கள் வைத்து, தினமும் இருமுறை கலக்குங்கள்.",
+     "சுமார் ஒரு வாரத்துக்குள், பாசன நீருடன் பயன்படுத்துங்கள்."
+    ],
+    "hi": [
+     "200 लीटर पानी, 10 किलो ताज़ा देसी गाय का गोबर, 5 से 10 लीटर गोमूत्र, 2 किलो गुड़, 2 किलो दाल का आटा और मेड़ की एक मुट्ठी मिट्टी मिलाएँ।",
+     "छाँव में 2 से 3 दिन रखें, दिन में दो बार हिलाएँ।",
+     "लगभग एक हफ़्ते के अंदर, सिंचाई के पानी के साथ डालें।"
+    ]
+   }
+  },
+  {
+   "id": "banana_yellow_leaves",
+   "doc": "banana_cultivation",
+   "when": [
+    [
+     "banana",
+     "vazhai",
+     "வாழை",
+     "केला",
+     "kela"
+    ],
+    [
+     "yellow",
+     "yellowing",
+     "மஞ்சள்",
+     "மஞ்சளா",
+     "manjal",
+     "पीला",
+     "पीली",
+     "पीले",
+     "peela"
+    ]
+   ],
+   "answer": {
+    "en": "Yellow banana leaves usually mean a water, feeding or wilt problem. Check in this order:",
+    "ta": "வாழை இலை மஞ்சளாவது பொதுவாக நீர், உரம் அல்லது வாடல் நோயால். இந்த வரிசையில் பாருங்கள்:",
+    "hi": "केले की पत्तियाँ पीली होना आमतौर पर पानी, खाद या उकठा रोग की वजह से होता है। इस क्रम में जाँचें:"
+   },
+   "steps": {
+    "en": [
+     "Water: is the soil very dry, or is water standing around the plant? Fix that first.",
+     "Feeding: give fertiliser through drip in small weekly doses, as your soil test says.",
+     "If older leaves yellow from the edges and the plant wilts, it may be Panama wilt: remove that plant, and don't take suckers from that field.",
+     "Show a leaf to the agriculture officer or Krishi Vigyan Kendra, or call the Kisan Call Centre on 1800-180-1551."
+    ],
+    "ta": [
+     "நீர்: மண் மிகவும் காய்ந்திருக்கிறதா, அல்லது செடியைச் சுற்றி தண்ணீர் தேங்கியிருக்கிறதா? முதலில் அதைச் சரிசெய்யுங்கள்.",
+     "உரம்: மண் பரிசோதனைப்படி, சொட்டு நீர் வழியாக வாரந்தோறும் சிறு அளவில் உரம் கொடுங்கள்.",
+     "முதிர்ந்த இலைகள் ஓரத்திலிருந்து மஞ்சளாகி செடி வாடினால், அது பனாமா வாடல் நோயாக இருக்கலாம்: அந்தச் செடியை அகற்றுங்கள்; அந்த வயலில் இருந்து கன்று எடுக்காதீர்கள்.",
+     "ஒரு இலையை வேளாண் அலுவலர் அல்லது வேளாண் அறிவியல் நிலையத்தில் காட்டுங்கள், அல்லது கிசான் அழைப்பு மையம் 1800-180-1551-ஐ அழையுங்கள்."
+    ],
+    "hi": [
+     "पानी: क्या मिट्टी बहुत सूखी है, या पौधे के आसपास पानी भरा है? पहले उसे ठीक करें।",
+     "खाद: मिट्टी जाँच के हिसाब से ड्रिप से हर हफ़्ते थोड़ी-थोड़ी खाद दें।",
+     "अगर पुरानी पत्तियाँ किनारे से पीली हों और पौधा मुरझाए, तो यह पनामा उकठा हो सकता है: वह पौधा हटा दें, और उस खेत से पौध न लें।",
+     "एक पत्ती कृषि अधिकारी या कृषि विज्ञान केंद्र को दिखाएँ, या किसान कॉल सेंटर 1800-180-1551 पर फ़ोन करें।"
+    ]
+   }
+  },
+  {
+   "id": "paddy_fertiliser",
+   "doc": "paddy_sri",
+   "when": [
+    [
+     "paddy",
+     "rice",
+     "nel",
+     "நெல்",
+     "धान"
+    ],
+    [
+     "fertiliser",
+     "fertilizer",
+     "manure",
+     "urea",
+     "uram",
+     "உரம்",
+     "யூரியா",
+     "खाद",
+     "यूरिया",
+     "khad"
+    ]
+   ],
+   "answer": {
+    "en": "For paddy, feed by your soil, not by guesswork:",
+    "ta": "நெல்லுக்கு, ஊகத்தால் இல்லாமல் உங்கள் மண்ணுக்கு ஏற்றபடி உரம் இடுங்கள்:",
+    "hi": "धान में अंदाज़े से नहीं, अपनी मिट्टी के हिसाब से खाद दें:"
+   },
+   "steps": {
+    "en": [
+     "Get a free soil test at the agriculture office; it gives the right dose for your field.",
+     "Before transplanting, add compost or green manure.",
+     "Give nitrogen (urea) in 3 to 4 split doses, not all at once. Too much urea brings pests like leaf folder and brown planthopper.",
+     "Many Tamil Nadu paddy soils lack zinc: use zinc sulphate if your soil test says so. Ask the agriculture officer for the dose for your variety."
+    ],
+    "ta": [
+     "வேளாண் அலுவலகத்தில் இலவச மண் பரிசோதனை செய்யுங்கள்; உங்கள் வயலுக்கு ஏற்ற அளவை அது சொல்லும்.",
+     "நடவுக்கு முன் மட்கிய உரம் அல்லது பசுந்தாள் உரம் இடுங்கள்.",
+     "தழைச்சத்தை (யூரியா) ஒரே தடவையில் இல்லாமல் 3 முதல் 4 முறையாகப் பிரித்து இடுங்கள். அதிக யூரியா இலைச்சுருட்டுப் புழு, புகையான் போன்ற பூச்சிகளைக் கொண்டுவரும்.",
+     "தமிழ்நாட்டின் பல நெல் வயல்களில் துத்தநாகச் சத்து குறைவு: மண் பரிசோதனை சொன்னால் துத்தநாக சல்பேட் இடுங்கள். உங்கள் ரகத்துக்கான அளவை வேளாண் அலுவலரிடம் கேளுங்கள்."
+    ],
+    "hi": [
+     "कृषि कार्यालय में मुफ़्त मिट्टी जाँच कराएँ; उससे आपके खेत की सही मात्रा पता चलेगी।",
+     "रोपाई से पहले कम्पोस्ट या हरी खाद डालें।",
+     "नाइट्रोजन (यूरिया) एक बार में नहीं, 3 से 4 बार में बाँटकर दें। ज़्यादा यूरिया से पत्ती लपेटक और भूरा फुदका जैसे कीट आते हैं।",
+     "तमिलनाडु की कई धान की मिट्टियों में ज़िंक कम होता है: मिट्टी जाँच कहे तो ज़िंक सल्फेट डालें। अपनी किस्म की मात्रा कृषि अधिकारी से पूछें।"
+    ]
+   }
+  },
+  {
+   "id": "sell_vegetables",
+   "doc": "selling_produce",
+   "when": [
+    [
+     "sell",
+     "selling",
+     "vikka",
+     "vikkanum",
+     "விற்க",
+     "விற்பது",
+     "விற்பனை",
+     "बेच",
+     "bech"
+    ],
+    [
+     "vegetable",
+     "vegetables",
+     "tomato",
+     "brinjal",
+     "fruit",
+     "banana",
+     "காய்கறி",
+     "தக்காளி",
+     "கத்தரி",
+     "பழம்",
+     "வாழை",
+     "सब्ज़ी",
+     "सब्जी",
+     "टमाटर",
+     "फल",
+     "केला"
+    ]
+   ],
+   "answer": {
+    "en": "To get a fair price for vegetables and fruit:",
+    "ta": "காய்கறி, பழங்களுக்கு நியாயமான விலை பெற:",
+    "hi": "सब्ज़ी और फल का सही दाम पाने के लिए:"
+   },
+   "steps": {
+    "en": [
+     "Sell directly at the Uzhavar Sandhai (farmers' market): no commission. Get a farmer ID card from the market officer first.",
+     "Check the day's price on eNAM before you load the produce.",
+     "Grade and clean the produce, and keep the bill or receipt.",
+     "For bigger quantities, join a farmer producer organisation (FPO) to sell as a group."
+    ],
+    "ta": [
+     "உழவர் சந்தையில் நேரடியாக விற்கலாம்: கமிஷன் இல்லை. முதலில் சந்தை அலுவலரிடம் விவசாயி அடையாள அட்டை பெறுங்கள்.",
+     "சரக்கை ஏற்றும் முன் அன்றைய விலையை eNAM-இல் பாருங்கள்.",
+     "தரம் பிரித்து சுத்தம் செய்து விற்று, ரசீதை வைத்துக்கொள்ளுங்கள்.",
+     "அதிக அளவுக்கு, உழவர் உற்பத்தியாளர் நிறுவனத்தில் (FPO) சேர்ந்து குழுவாக விற்கலாம்."
+    ],
+    "hi": [
+     "उझवर संधै (किसान बाज़ार) में सीधे बेचें: कोई कमीशन नहीं। पहले बाज़ार अधिकारी से किसान पहचान पत्र लें।",
+     "माल लादने से पहले उस दिन का भाव eNAM पर देखें।",
+     "माल छाँटकर और साफ़ करके बेचें, और बिल या रसीद रखें।",
+     "ज़्यादा मात्रा हो तो किसान उत्पादक संगठन (FPO) से जुड़कर मिलकर बेचें।"
+    ]
+   }
+  }
+ ]
+}

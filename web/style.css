@@ -412,3 +412,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .topic-x:hover { background: var(--turmeric-soft); color: var(--ink); }
 .follow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .follow-label { width: 100%; font-size: 14px; color: var(--muted); }
+
+/* ---------- practical answers: numbered steps ---------- */
+.steps-list { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; color: var(--ink); line-height: 1.45; }
+.steps-list li::marker { color: var(--leaf); font-weight: 700; }

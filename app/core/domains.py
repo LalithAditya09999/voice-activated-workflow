@@ -58,6 +58,7 @@ class KnowledgeDoc:
     body: str
     source: str = ""
     verified: bool = False
+    approach: str = "info"   # "info" = a scheme or rule (may change); otherwise farming practice
 
     last_checked: str = ""
 
@@ -92,6 +93,7 @@ class Registry:
     _ml: CharNgramIndex | None = None
     synonyms: list[dict] = field(default_factory=list)   # how people say it -> what the articles say
     _sections: dict[str, list[tuple[str, Counter]]] = field(default_factory=dict)
+    howto: list = field(default_factory=list)          # practical answers to common problems (howto.json)
     facts: dict = field(default_factory=dict)          # article id -> intent -> {en, ta, hi} short answers (facts.json)
     query_model: dict = field(default_factory=dict)   # learned from real farmer questions (scripts/train_query_model.py)
     query_model_weight: float = 0.0
@@ -291,6 +293,7 @@ def _parse_md(path: Path, domain: str) -> KnowledgeDoc:
         body=body,
         source=meta.get("source", ""),
         verified=bool(meta.get("verified", False)),
+        approach=meta.get("approach", "info"),
         last_checked=meta.get("last_checked", ""),
     )
 
@@ -341,6 +344,9 @@ def load_registry(domains_dir: Path, enabled: list[str]) -> Registry:
             for s in json.loads(schemes.read_text(encoding="utf-8")):
                 s["domain"] = name
                 reg.schemes.append(s)
+        howto = pack / "howto.json"
+        if howto.exists():
+            reg.howto.extend(json.loads(howto.read_text(encoding="utf-8")).get("cards", []))
         facts = pack / "facts.json"
         if facts.exists():
             reg.facts.update({k: v for k, v in json.loads(facts.read_text(encoding="utf-8")).items() if not k.startswith("_")})
@@ -365,6 +371,9 @@ def load_registry(domains_dir: Path, enabled: list[str]) -> Registry:
     syn = domains_dir / "_common" / "synonyms.json"
     if syn.exists():
         reg.synonyms = json.loads(syn.read_text(encoding="utf-8")).get("groups", [])
+    for card in reg.howto:
+        if card["doc"] not in reg.knowledge:
+            raise ValueError(f"howto card {card['id']} refers to missing article {card['doc']}")
     for doc_id in reg.facts:
         if doc_id not in reg.knowledge:
             raise ValueError(f"facts.json refers to missing article {doc_id}")

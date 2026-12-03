@@ -67,6 +67,19 @@ Whole conversations are tested in `tests/test_conversation.py`.
 - **Weather**: Velan works offline, so it can't see the forecast; weather questions point to the IMD Meghdoot
   and Damini apps and the Kisan Call Centre, and crop damage from rain still goes to crop insurance.
 
+### Practical answers: what to do, step by step
+
+For the most common problems Velan answers with **one plain sentence and 2–4 numbered steps**, spoken aloud and
+shown as a checklist, in Tamil, Hindi and English (`domains/*/howto.json`, matched in `app/core/howto.py`):
+PM-KISAN money not arriving, pension stopped, red palm weevil, rhinoceros beetle, jeevamirtham recipe, yellow
+banana leaves, paddy fertiliser, and selling vegetables for a fair price. Each step comes from the linked
+article; where a dose depends on the farm, the answer says who to ask instead of guessing. "Which is better,
+chemical or organic?" never gets steps: it still gets both sides, and the farmer chooses. Farming advice no
+longer ends with "confirm the rules at the office"; scheme answers still do.
+
+To add one: copy a card in `howto.json`, set `doc` to the article it comes from, list the trigger words in
+`when` (one group per idea, e.g. the crop and the problem), and write the steps in all three languages.
+
 ### Voice: Wispr Flow first
 
 Velan listens through **Wispr Flow** when `WISPR_API_KEY` is set (`app/core/speech.py`). The phone records,

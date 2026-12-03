@@ -8,7 +8,7 @@ from __future__ import annotations
 from .actions import Actions, Session
 from .forms import FieldError, coerce, display_value, t
 from .actions import spoken_digits
-from . import clarify
+from . import clarify, howto
 from .followup import FollowUps
 from .followup import s_ as fs_
 from .text import first_number, is_cancel, is_no, is_yes, normalize, tokens
@@ -182,8 +182,22 @@ class OfflineAgent:
             return clarify.s_("which_crop", lang)
         return self._route(s, text)
 
+    def _howto(self, s: Session, card: dict) -> str:
+        """A practical answer: one sentence and numbered steps, shown as a checklist."""
+        lead, spoken, steps = howto.render(card, s.lang)
+        doc = self.a.reg.knowledge[card["doc"]]
+        svc = next((x for x in self.a.reg.services.values() if card["doc"] in x.knowledge), None)
+        title = t(svc.title, s.lang) if svc else doc.title
+        s.emit("steps", {"lead": lead, "spoken": spoken, "items": steps})   # steps first, then "you can also ask"
+        self.f.set_topic(s, title, [card["doc"]], None)
+        s.emit("sources", [{"id": doc.id, "title": doc.title, "source": doc.source, "verified": doc.verified}])
+        return f"{lead} {spoken}"
+
     def _crop_answer(self, s: Session, crop: str, question: str) -> str:
         """Answer a crop question from that crop's own guide: the matching paragraph, or the guide's summary."""
+        card = howto.match(self.a.reg.howto, f"{question} {crop}")
+        if card:
+            return self._howto(s, card)
         docs = [d for d, c in clarify.DOC_CROP.items() if c == crop and d in self.a.reg.knowledge]
         label = clarify.crop_label(self.a.reg.calendar, crop, s.lang)
         if not docs:
@@ -194,7 +208,7 @@ class OfflineAgent:
             return self.f.answer(s, "about", subject, self.a).replace(f"About {label}: ", clarify.s_("for_crop", "en", crop=label), 1)
         doc = self.a.reg.knowledge[docs[0]]
         summary = t(doc.summary, s.lang) if doc.summary else plain(doc.body)[:300]
-        return clarify.s_("for_crop", s.lang, crop=label) + summary + (" " + s_("verify", s.lang) if not doc.verified else "")
+        return (clarify.s_("for_crop", s.lang, crop=label) + summary + " " + self._verify_note(doc, s.lang)).strip()
 
     def _only_farm_crop(self, s: Session) -> str | None:
         crops = {c["crop"] for c in self.a.farm.get(s.user_id)["crops"] if c["crop"] in self.a.reg.calendar["crops"]}
@@ -208,6 +222,9 @@ class OfflineAgent:
 
     def _route(self, s: Session, text: str) -> str:
         lang = s.lang
+        card = howto.match(self.a.reg.howto, text)
+        if card:
+            return self._howto(s, card)
 
         toks = set(tokens(text))
         if (toks & PLAN_WORDS or any(w.startswith("வாரத்") for w in toks)) and not self.a.reg.match_service(text):
@@ -235,7 +252,8 @@ class OfflineAgent:
             # a pointed English question ("how much", "which documents") gets the paragraph that answers it
             if s.lang == "en" and toks & DETAIL_WORDS and h["best_passage"]:
                 answer = plain(h["best_passage"])[:400]
-            return f"{h['title']}: {answer} {s_('verify', lang) if not h['verified'] else ''}".strip()
+            doc = self.a.reg.knowledge[h["id"]]
+            return f"{answer} {self._verify_note(doc, lang)}".strip()
         return s_("not_found", lang)
 
     # ---------------------------------------------------------------
@@ -266,10 +284,11 @@ class OfflineAgent:
         self.f.set_topic(s, t(svc.title, s.lang), [d.id for d in docs], svc.id)
         s.emit("sources", [{"id": best.id, "title": best.title, "source": best.source, "verified": best.verified}])
         answer = t(best.summary, s.lang) if best.summary else best.body[:400]
-        out = f"{answer} {s_('verify', s.lang) if not best.verified else ''}".strip()
-        if others:
-            out += " " + s_("also", s.lang, topics=", ".join(d.title for d in others))
-        return out
+        return f"{answer} {self._verify_note(best, s.lang)}".strip()
+
+    def _verify_note(self, doc, lang: str) -> str:
+        """Scheme rules change, so those answers say "confirm at the office"; farming advice doesn't need it."""
+        return s_("verify", lang) if not doc.verified and doc.approach == "info" else ""
 
     def _begin_form(self, s: Session, form_id: str) -> str:
         self.a.start_form(s, form_id)

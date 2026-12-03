@@ -1,0 +1,71 @@
+{
+ "_note": "Practical answers to common problems: one plain sentence, 2-4 steps, and where to get help, in en/ta/hi. 'when' lists groups of trigger words; a question matches when every group has at least one word in it. Every step must come from the linked article ('doc'); no doses that aren't in it.",
+ "cards": [
+  {
+   "id": "pension_stopped",
+   "doc": "social_security_pension",
+   "when": [
+    [
+     "pension",
+     "ooyvoothiyam",
+     "pinchan",
+     "ஓய்வூதியம்",
+     "பென்சன்",
+     "பென்ஷன்",
+     "உதவித்தொகை",
+     "पेंशन"
+    ],
+    [
+     "not come",
+     "not came",
+     "not received",
+     "not credited",
+     "didn't get",
+     "did not get",
+     "stopped",
+     "not coming",
+     "pending",
+     "varala",
+     "varavillai",
+     "nikkuthu",
+     "வரவில்லை",
+     "வரல",
+     "வரலை",
+     "நின்று",
+     "நின்னு",
+     "நிறுத்த",
+     "கிடைக்கவில்லை",
+     "नहीं आया",
+     "नहीं आई",
+     "नहीं आए",
+     "रुक गई",
+     "रुका",
+     "nahi aaya",
+     "nahi aayi"
+    ]
+   ],
+   "answer": {
+    "en": "When a pension stops, it is usually one of these. Check them:",
+    "ta": "ஓய்வூதியம் நின்றால், பெரும்பாலும் இவற்றில் ஒன்றுதான் காரணம். சரிபாருங்கள்:",
+    "hi": "पेंशन रुके तो आमतौर पर इनमें से कोई वजह होती है। जाँचें:"
+   },
+   "steps": {
+    "en": [
+     "Aadhaar and bank: the name and account must match, and the account must be linked to Aadhaar.",
+     "Life certificate: if it wasn't given this year, give it at the bank or an e-Sevai centre.",
+     "Ask the Social Security Tahsildar at the taluk office for the reason in writing."
+    ],
+    "ta": [
+     "ஆதார், வங்கி: பெயரும் கணக்கும் பொருந்த வேண்டும்; கணக்கு ஆதாருடன் இணைந்திருக்க வேண்டும்.",
+     "உயிர்வாழ் சான்று: இந்த ஆண்டு கொடுக்கவில்லை என்றால், வங்கி அல்லது இ-சேவை மையத்தில் கொடுங்கள்.",
+     "வட்டாட்சியர் அலுவலகத்தில் சமூகப் பாதுகாப்புத் தனி வட்டாட்சியரிடம் காரணத்தை எழுத்து மூலம் கேளுங்கள்."
+    ],
+    "hi": [
+     "आधार और बैंक: नाम और खाता मेल खाने चाहिए, और खाता आधार से जुड़ा होना चाहिए।",
+     "जीवन प्रमाण पत्र: इस साल नहीं दिया हो तो बैंक या ई-सेवा केंद्र पर दें।",
+     "तहसील कार्यालय में सामाजिक सुरक्षा तहसीलदार से वजह लिखित में माँगें।"
+    ]
+   }
+  }
+ ]
+}

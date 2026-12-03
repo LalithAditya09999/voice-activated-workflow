@@ -56,6 +56,7 @@ const UI = {
   speechKeyNotSet: { en: "Speech key not set: using this phone's own voice recognition.", ta: "பேச்சு சாவி அமைக்கப்படவில்லை: இந்த போனின் குரல் அறிதல் பயன்படுத்தப்படுகிறது.", hi: "स्पीच कुंजी सेट नहीं है: फ़ोन की अपनी आवाज़ पहचान इस्तेमाल हो रही है।" },
   wisprOn: { en: "Listening by Wispr Flow.", ta: "குரலைக் கேட்பது: Wispr Flow.", hi: "आवाज़ सुनना: Wispr Flow." },
   voiceBy: { en: "Voice by Wispr Flow", ta: "குரல்: Wispr Flow", hi: "आवाज़: Wispr Flow" },
+  whatToDo: { en: "What to do", ta: "என்ன செய்ய வேண்டும்", hi: "क्या करें" },
   talkingAbout: { en: "Talking about", ta: "பேசுவது", hi: "विषय" },
   newTopic: { en: "New topic", ta: "புதிய கேள்வி", hi: "नया विषय" },
   askNext: { en: "You can also ask", ta: "இதையும் கேட்கலாம்", hi: "यह भी पूछ सकते हैं" },
@@ -214,7 +215,7 @@ function showReply(text, { thinking = false, full = null } = {}) {
   const box = $("#replyText");
   box.replaceChildren();
   const parts = sentences(text);
-  if (parts.length <= 1 || thinking) {
+  if (parts.length <= 1 || thinking || text.length <= 160) {   // short answers show in full
     box.textContent = text;
   } else {
     // keep the screen light: one sentence, the rest behind "Read more" (all of it is spoken)
@@ -295,6 +296,11 @@ function applicationCard(a) {
     el("p", { class: "follow" }, `${tr("followUp")}: ${a.follow_up_on}`),
     el("a", { class: "btn wide", href: a.print_url, target: "_blank", rel: "noopener" }, "🖨 " + tr("print")),
     extra);
+}
+
+function stepsCard(items) {
+  return el("div", { class: "card light steps-card" }, el("h3", {}, "✅ " + tr("whatToDo")),
+    el("ol", { class: "steps-list" }, items.map((x) => el("li", {}, x))));
 }
 
 function documentsCard(items) {
@@ -565,6 +571,7 @@ async function sendText(text) {
     const evs = (type) => res.events.filter((ev) => ev.type === type);
     let display = res.reply;
     for (const d of evs("documents")) display = display.replace(d.data.sentence, "").replace(/\s{2,}/g, " ").trim();
+    for (const st of evs("steps")) display = display.replace(st.data.spoken, "").trim();   // the steps show as a checklist
     display = display.replace(/[:：]\s*$/, "");   // "About Drip subsidy:" + the checklist card below
     if (evs("application").length) display = tr("doneShort");
     else if (res.form?.awaiting_confirmation) display = tr("checkDetails");
@@ -581,6 +588,7 @@ async function sendText(text) {
       else if (ev.type === "eligibility") card = eligibilityCard(ev.data);
       else if (ev.type === "applications") card = applicationsCard(ev.data);
       else if (ev.type === "topic") { renderTopic(ev.data.title); continue; }
+      else if (ev.type === "steps") { $("#after").append(stepsCard(ev.data.items)); continue; }
       else if (ev.type === "suggestions") { $("#after").append(suggestionsRow(ev.data)); continue; }
       else if (ev.type === "plan") { $("#after").append(planCard(ev.data)); continue; }
       else if (ev.type === "farm_suggestions") { $("#after").append(suggestionCard(ev.data)); continue; }

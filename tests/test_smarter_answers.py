@@ -64,7 +64,7 @@ def test_asks_which_crop_instead_of_guessing(agent):
 
 def test_crop_answer_comes_from_that_crops_guide(agent):
     _, r = talk(agent, "en", "what fertiliser should I give?", "Paddy")
-    assert r[1].startswith("For Paddy:") and "soil test" not in r[1].lower()[:30]
+    assert r[1].startswith("For paddy") and "3 to 4 split doses" in r[1]   # the practical paddy steps
 
 
 def test_uses_the_farmers_only_crop_without_asking(agent):
@@ -93,3 +93,40 @@ def test_weather_questions_point_to_the_forecast(agent, lang, question):
 def test_crop_damage_still_goes_to_insurance(agent):
     _, r = talk(agent, "en", "Rain destroyed my paddy yesterday")
     assert "72 hours" in r[0]
+
+
+# ---------------- practical "what to do" answers ----------------
+def test_every_practical_answer_has_steps_in_all_three_languages(reg):
+    assert len(reg.howto) >= 8
+    for card in reg.howto:
+        assert card["doc"] in reg.knowledge, card["id"]
+        for lang in ("en", "ta", "hi"):
+            assert card["answer"].get(lang), (card["id"], lang)
+            assert 2 <= len(card["steps"].get(lang, [])) <= 5, (card["id"], lang)
+        assert len({len(card["steps"][lang]) for lang in ("en", "ta", "hi")}) == 1, card["id"]  # same steps in each language
+
+
+@pytest.mark.parametrize("lang,question,expect", [
+    ("en", "My PM-KISAN money has not come", "155261"),
+    ("ta", "பிஎம் கிசான் பணம் வரவில்லை", "155261"),
+    ("en", "Red palm weevil is attacking my coconut tree", "pheromone traps"),
+    ("ta", "தென்னை மரத்தில் காண்டாமிருக வண்டு", "மெட்டாரைசியம்"),
+    ("en", "banana leaves are turning yellow", "Panama wilt"),
+    ("en", "How do I make jeevamirtham?", "200 litres"),
+    ("en", "where can I sell my tomatoes for a good price?", "Uzhavar Sandhai"),
+    ("hi", "मेरी पेंशन नहीं आई", "तहसीलदार"),
+])
+def test_problems_get_practical_steps(agent, lang, question, expect):
+    s, r = talk(agent, lang, question)
+    assert expect in r[0]
+    assert any(e["type"] == "steps" for e in s.events)
+
+
+def test_which_is_better_still_gets_both_sides_not_steps(agent):
+    s, r = talk(agent, "en", "Chemical fertiliser or organic — which is better for my paddy?")
+    assert "Common practice" in r[0] and not any(e["type"] == "steps" for e in s.events)
+
+
+def test_farming_advice_does_not_say_check_the_rules(agent):
+    _, r = talk(agent, "en", "How do I take care of coconut trees")
+    assert "rules" not in r[0]
