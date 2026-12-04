@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#14261A">
+  <meta name="theme-color" content="#F5F0E6">
   <title>Velan — வேலன்</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Madurai:wght@400;500;600&family=Public+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -57,8 +57,7 @@
     <main class="stage" id="stage">
 
       <div id="home" class="home">
-        <p class="hello" data-i18n="helloTitle">வணக்கம்!</p>
-        <p class="hello-sub" data-i18n="helloSub">Tap the mic and tell me what you need.</p>
+        <h1 class="hello"><span data-i18n="helloTitle">வணக்கம்!</span><span class="soft" data-i18n="helloSub">Tap the mic and tell me what you need.</span></h1>
         <div class="tiles" id="tiles"></div>
         <div class="farm-row">
           <button id="weekBtn" class="quiet-btn"></button>
@@ -99,6 +98,9 @@
         </button>
       </div>
       <form id="textForm" class="text-form" hidden>
+        <button type="button" id="micSmall" class="mic-small" data-i18n-aria="speak" aria-label="Speak">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+        </button>
         <input id="textInput" autocomplete="off" data-i18n-ph="typeHere" placeholder="Type here…">
         <button type="submit" data-i18n="send">Send</button>
       </form>

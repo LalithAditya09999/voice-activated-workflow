@@ -104,17 +104,48 @@ const UI = {
   today: { en: "today", ta: "இன்று", hi: "आज" },
 };
 
+/* thin line icons (24px grid, 1.6 stroke), one visual language instead of emoji */
+const ICONS = {
+  sparkle: '<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+  drop: '<path d="M12 3.5c3.6 4.6 6 7.8 6 10.8a6 6 0 0 1-12 0c0-3 2.4-6.2 6-10.8z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+  wallet: '<path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h13v14H6a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M15 12.5h2.5"/>',
+  idcard: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.3 16.2c.6-1.3 1.6-1.9 2.7-1.9s2.1.6 2.7 1.9M14.5 10h3.5M14.5 13.5h2.5"/>',
+  leaf: '<path d="M5 19c0-8.3 6.2-14 14-14 0 7.8-5.7 14-14 14z"/><path d="M5 19l7.5-7.5"/>',
+  book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15.5H5.5A1.5 1.5 0 0 0 4 21z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15.5h5.5A1.5 1.5 0 0 1 20 21z"/>',
+  rain: '<path d="M7 14.5a4 4 0 0 1 .4-8 5 5 0 0 1 9.7 1.6A3.3 3.3 0 0 1 17 14.5z"/><path d="M8.5 17.5l-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/>',
+  person: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/>',
+  megaphone: '<path d="M4 10v4h3l6.5 4.5v-13L7 10z"/><path d="M16.5 9.5a3.5 3.5 0 0 1 0 5"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  home: '<path d="M4 11l8-6.5 8 6.5v9H4z"/><path d="M10 20v-5h4v5"/>',
+  list: '<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="5" cy="6.5" r=".9"/><circle cx="5" cy="12" r=".9"/><circle cx="5" cy="17.5" r=".9"/>',
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  printer: '<path d="M7 9V4h10v5M6 18H4v-7h16v7h-2"/><path d="M7 14h10v6H7z"/>',
+  folder: '<path d="M3 7h6l2 2h10v10H3z"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+function icon(name, cls = "ico") {
+  const span = document.createElement("span");
+  span.className = cls;
+  span.setAttribute("aria-hidden", "true");
+  span.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ""}</svg>`;
+  return span;
+}
+/* a card heading: line icon + short label */
+const cardHead = (name, text) => el("h3", { class: "card-head" }, icon(name), el("span", {}, text));
+
 /* the home tiles: a short label to read, and a sentence that starts the request */
 const TILES = [
-  { ico: "💧", label: { ta: "சொட்டு நீர்", en: "Drip irrigation", hi: "ड्रिप सिंचाई" }, say: { ta: "சொட்டு நீர் பாசனம் வேண்டும்", en: "I want drip irrigation", hi: "मुझे ड्रिप सिंचाई चाहिए" } },
-  { ico: "☀️", label: { ta: "சோலார் பம்ப்", en: "Solar pump", hi: "सोलर पंप" }, say: { ta: "சோலார் பம்ப் வேண்டும்", en: "I want a solar pump", hi: "मुझे सोलर पंप चाहिए" } },
-  { ico: "🪙", label: { ta: "பிஎம்-கிசான்", en: "PM-KISAN", hi: "पीएम-किसान" }, say: { ta: "பிஎம் கிசான்", en: "PM Kisan", hi: "पीएम किसान" } },
-  { ico: "🪪", label: { ta: "விவசாயி அடையாள எண்", en: "Farmer ID", hi: "फार्मर आईडी" }, say: { ta: "விவசாயி அடையாள எண் எப்படி பெறுவது", en: "How do I get a Farmer ID?", hi: "फार्मर आईडी कैसे बनवाएँ" } },
-  { ico: "🌿", label: { ta: "இயற்கை / ரசாயனம்", en: "Organic or chemical", hi: "जैविक या रासायनिक" }, say: { ta: "ரசாயன உரமா இயற்கை உரமா, எது நல்லது?", en: "Chemical or organic fertiliser, which is better?", hi: "रासायनिक या जैविक खाद, कौन सा बेहतर है?" } },
-  { ico: "🪔", label: { ta: "நம்மாழ்வார் முறை", en: "Nammalvar’s way", hi: "नम्मालवार विधि" }, say: { ta: "நம்மாழ்வார் இயற்கை வேளாண்மை", en: "Nammalvar natural farming", hi: "नम्मालवार प्राकृतिक खेती" } },
-  { ico: "🌾", label: { ta: "பயிர் சேதம்", en: "Crop damage", hi: "फसल नुकसान" }, say: { ta: "நேற்று மழையில் என் நெல் சேதமானது", en: "Rain destroyed my paddy yesterday", hi: "कल बारिश से मेरी फसल खराब हो गई" } },
-  { ico: "🙏", label: { ta: "ஓய்வூதியம்", en: "Pension", hi: "पेंशन" }, say: { ta: "முதியோர் ஓய்வூதியம்", en: "Old age pension", hi: "वृद्धावस्था पेंशन" } },
-  { ico: "📣", label: { ta: "புகார்", en: "Complaint", hi: "शिकायत" }, say: { ta: "புகார் கொடுக்க வேண்டும்", en: "I want to file a complaint", hi: "मुझे शिकायत करनी है" } },
+  { ico: "drop", label: { ta: "சொட்டு நீர்", en: "Drip irrigation", hi: "ड्रिप सिंचाई" }, say: { ta: "சொட்டு நீர் பாசனம் வேண்டும்", en: "I want drip irrigation", hi: "मुझे ड्रिप सिंचाई चाहिए" } },
+  { ico: "sun", label: { ta: "சோலார் பம்ப்", en: "Solar pump", hi: "सोलर पंप" }, say: { ta: "சோலார் பம்ப் வேண்டும்", en: "I want a solar pump", hi: "मुझे सोलर पंप चाहिए" } },
+  { ico: "wallet", label: { ta: "பிஎம்-கிசான்", en: "PM-KISAN", hi: "पीएम-किसान" }, say: { ta: "பிஎம் கிசான்", en: "PM Kisan", hi: "पीएम किसान" } },
+  { ico: "idcard", label: { ta: "விவசாயி அடையாள எண்", en: "Farmer ID", hi: "फार्मर आईडी" }, say: { ta: "விவசாயி அடையாள எண் எப்படி பெறுவது", en: "How do I get a Farmer ID?", hi: "फार्मर आईडी कैसे बनवाएँ" } },
+  { ico: "leaf", label: { ta: "இயற்கை / ரசாயனம்", en: "Organic or chemical", hi: "जैविक या रासायनिक" }, say: { ta: "ரசாயன உரமா இயற்கை உரமா, எது நல்லது?", en: "Chemical or organic fertiliser, which is better?", hi: "रासायनिक या जैविक खाद, कौन सा बेहतर है?" } },
+  { ico: "book", label: { ta: "நம்மாழ்வார் முறை", en: "Nammalvar’s way", hi: "नम्मालवार विधि" }, say: { ta: "நம்மாழ்வார் இயற்கை வேளாண்மை", en: "Nammalvar natural farming", hi: "नम्मालवार प्राकृतिक खेती" } },
+  { ico: "rain", label: { ta: "பயிர் சேதம்", en: "Crop damage", hi: "फसल नुकसान" }, say: { ta: "நேற்று மழையில் என் நெல் சேதமானது", en: "Rain destroyed my paddy yesterday", hi: "कल बारिश से मेरी फसल खराब हो गई" } },
+  { ico: "person", label: { ta: "ஓய்வூதியம்", en: "Pension", hi: "पेंशन" }, say: { ta: "முதியோர் ஓய்வூதியம்", en: "Old age pension", hi: "वृद्धावस्था पेंशन" } },
+  { ico: "megaphone", label: { ta: "புகார்", en: "Complaint", hi: "शिकायत" }, say: { ta: "புகார் கொடுக்க வேண்டும்", en: "I want to file a complaint", hi: "मुझे शिकायत करनी है" } },
 ];
 const pick = (o) => o[state.lang] || o.en;
 
@@ -190,11 +221,11 @@ async function loadServices() {
 
 function renderTiles() {
   const box = $("#tiles");
-  const chip = (ico, label, say, cls = "") => el("button", { class: `chip ${cls}`, onclick: () => sendText(say) },
-    el("span", { class: "ico", "aria-hidden": "true" }, ico), el("span", {}, label));
+  const tile = (ico, label, say, cls = "") => el("button", { class: `tile ${cls}`, onclick: () => sendText(say) },
+    icon(ico), el("span", { class: "t-name" }, label), cls ? icon("arrow", "t-go") : null);
   box.replaceChildren(
-    chip("✨", tr("schemesChip"), tr("findSchemes"), "main"),
-    ...TILES.slice(0, 6).map((t) => chip(t.ico, pick(t.label), pick(t.say))));
+    tile("sparkle", tr("schemesChip"), tr("findSchemes"), "wide"),
+    ...TILES.slice(0, 6).map((t) => tile(t.ico, pick(t.label), pick(t.say))));
 }
 
 function showHome(on) {
@@ -291,20 +322,20 @@ function applicationCard(a) {
     el("p", {}, el("b", {}, tr("takeTo") + ": "), a.submit_to),
     a.next_step ? el("p", {}, a.next_step) : null);
   return el("div", { class: "card done-card" },
-    el("p", { class: "ref-label" }, "✅ " + tr("prepared") + " · " + tr("reference")),
+    el("p", { class: "ref-label" }, icon("check"), tr("prepared") + " · " + tr("reference")),
     el("p", { class: "ref" }, a.id),
     el("p", { class: "follow" }, `${tr("followUp")}: ${a.follow_up_on}`),
-    el("a", { class: "btn wide", href: a.print_url, target: "_blank", rel: "noopener" }, "🖨 " + tr("print")),
+    el("a", { class: "btn wide", href: a.print_url, target: "_blank", rel: "noopener" }, icon("printer"), tr("print")),
     extra);
 }
 
 function stepsCard(items) {
-  return el("div", { class: "card light steps-card" }, el("h3", {}, "✅ " + tr("whatToDo")),
+  return el("div", { class: "card light steps-card" }, cardHead("list", tr("whatToDo")),
     el("ol", { class: "steps-list" }, items.map((x) => el("li", {}, x))));
 }
 
 function documentsCard(items) {
-  return el("div", { class: "card light" }, el("h3", {}, "📄 " + tr("bring")),
+  return el("div", { class: "card light" }, cardHead("doc", tr("bring")),
     el("ul", { class: "checks" }, items.map((d) => el("li", {}, d))));
 }
 
@@ -315,7 +346,7 @@ function reviewCard(form) {
 }
 
 function eligibilityCard(results) {
-  return el("div", { class: "card" }, el("h3", {}, "✨ " + tr("schemes")),
+  return el("div", { class: "card" }, cardHead("sparkle", tr("schemes")),
     el("ul", { class: "elig" }, results.map((r) => el("li", {},
       el("div", {}, el("span", { class: `tag ${r.status}` }, tr(r.status)), el("b", {}, r.name)),
       r.status !== "not_eligible" ? el("div", { class: "why" }, r.benefit) : el("div", { class: "why" }, r.reasons[0] || ""),
@@ -324,7 +355,7 @@ function eligibilityCard(results) {
 
 function applicationsCard(apps) {
   if (!apps.length) return null;
-  return el("div", { class: "card" }, el("h3", {}, "📋 " + tr("myApps")),
+  return el("div", { class: "card" }, cardHead("folder", tr("myApps")),
     el("ul", { class: "mini-list" }, apps.map((a) => el("li", {},
       el("span", {}, a.title),
       el("a", { href: `/api/applications/${a.id}/print`, target: "_blank", rel: "noopener" }, `${a.id}${a.overdue ? " ⚠️" : ""}`)))));
@@ -346,9 +377,10 @@ async function refreshFarmRow() {
     state.plan = plan; state.farm = farm;
   } catch { return; }
   const n = state.plan.items.length;
-  $("#weekBtn").textContent = `📅 ${tr("thisWeek")} · ` + (n ? `${n} ${tr("suggestions")}` : (state.plan.has_crops ? tr("nothingDue") : tr("nothingYet")));
+  $("#weekBtn").replaceChildren(icon("calendar"), el("span", { class: "fb-text" }, el("b", {}, tr("thisWeek")),
+    el("small", {}, n ? `${n} ${tr("suggestions")}` : (state.plan.has_crops ? tr("nothingDue") : tr("nothingYet")))));
   const waiting = state.farm.suggestions.length;
-  $("#farmBtn").replaceChildren("🏡 " + tr("myFarm"), waiting ? el("span", { class: "dot-badge", "aria-label": String(waiting) }, String(waiting)) : "");
+  $("#farmBtn").replaceChildren(icon("home"), el("span", {}, tr("myFarm")), waiting ? el("span", { class: "dot-badge", "aria-label": String(waiting) }, String(waiting)) : "");
   if (!$("#weekSheet").hidden) renderWeek();
   if (!$("#farmSheet").hidden) renderFarm();
 }
@@ -415,7 +447,7 @@ $("#ownForm").addEventListener("submit", async (e) => {
 
 function planCard(plan) {
   const items = plan.items.slice(0, 3);
-  return el("div", { class: "card light" }, el("h3", {}, "📅 " + tr("thisWeek")),
+  return el("div", { class: "card light" }, cardHead("calendar", tr("thisWeek")),
     items.length ? el("ul", { class: "plan-mini" }, items.map((it) => planItem(it, { compact: true }))) : el("p", {}, plan.has_crops ? tr("nothingDue") : tr("noPlan")),
     el("button", { class: "btn ghost wide", onclick: plan.has_crops ? openWeek : openFarm }, plan.has_crops ? tr("openWeek") : tr("myFarm")));
 }
@@ -436,7 +468,7 @@ function suggestionRow(sg) {
 }
 function suggestionCard(list) {
   if (!state.farm) state.farm = { field_labels: {} };
-  return el("div", { class: "card light" }, el("h3", {}, "🏡 " + tr("noticed")), el("ul", { class: "sg-list" }, list.map(suggestionRow)));
+  return el("div", { class: "card light" }, cardHead("home", tr("noticed")), el("ul", { class: "sg-list" }, list.map(suggestionRow)));
 }
 
 function renderFarm() {
@@ -769,7 +801,7 @@ micBtn.addEventListener("click", async () => {
   const canServer = state.config?.server_stt && navigator.mediaDevices && window.MediaRecorder;
   if (!Recognition && !canServer) {
     setLive("noMic");
-    $("#textForm").hidden = false;
+    setTyping(true);
     return;
   }
   state.listening = true;
@@ -781,16 +813,19 @@ micBtn.addEventListener("click", async () => {
   } catch {
     stopListening();
     setLive("noMic");
-    $("#textForm").hidden = false;
+    setTyping(true);
   }
 });
 
 /* ---------------- typing, sheets, notices ---------------- */
-$("#kbBtn").addEventListener("click", () => {
-  const f = $("#textForm");
-  f.hidden = !f.hidden;
-  if (!f.hidden) $("#textInput").focus();
-});
+/* typing: one slim row (small mic, text box, send) instead of the big mic plus a text box */
+function setTyping(on) {
+  $("#textForm").hidden = !on;
+  app.classList.toggle("typing", on);
+  if (on) $("#textInput").focus();
+}
+$("#kbBtn").addEventListener("click", () => setTyping(true));
+$("#micSmall").addEventListener("click", () => { setTyping(false); micBtn.click(); });
 $("#textForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const inp = $("#textInput");
