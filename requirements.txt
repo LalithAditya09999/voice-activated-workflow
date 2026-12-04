@@ -5,3 +5,5 @@ httpx2
 python-multipart
 pytest
 sarvamai
+# 1.46.0 crashes every FastAPI request (TypeError in fastapi.telemetry get_logger); remove once fixed upstream
+opentelemetry-api<1.46
