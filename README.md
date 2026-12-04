@@ -96,7 +96,14 @@ history is kept. **When listening or speaking is slow:** each speech service get
 (default 6), then the next takes over: Wispr Flow → Sarvam → **Bhashini** for listening, Sarvam voice (if on)
 → **Bhashini** for speaking, and finally the phone's own voice (`app/core/bhashini.py`). Bhashini, the
 Government of India's free language platform, has no chat model, so it covers speech only. It needs an
-approved account at dashboard.bhashini.co.in (`BHASHINI_USER_ID`, `BHASHINI_API_KEY`, `BHASHINI_PIPELINE_ID`). `scripts/sarvam_first_call.py` is a one-call check.
+approved account at dashboard.bhashini.co.in (`BHASHINI_USER_ID`, `BHASHINI_API_KEY`, `BHASHINI_PIPELINE_ID`).
+
+**Daily limits** (`app/core/limits.py`): each visitor gets 30 AI answers and 60 Sarvam speech-to-text clips a
+day, counted by browser id and internet address together, and the whole app is capped at 2,000 AI answers a day
+(about ₹14 at Sarvam's current price). Over a limit, Velan says so once and keeps helping with the free offline
+assistant and the phone's own speech recognition. Counts are kept in `data/usage.db`, so a restart doesn't reset
+them. Change them with `VELAN_AI_TURNS_PER_VISITOR`, `VELAN_AI_TURNS_TOTAL`, `VELAN_STT_PER_VISITOR` and
+`VELAN_STT_TOTAL`. `scripts/sarvam_first_call.py` is a one-call check.
 
 ### Voice: Wispr Flow first
 

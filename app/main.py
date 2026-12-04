@@ -8,7 +8,7 @@ import logging
 from datetime import date
 
 import anthropic
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
@@ -19,6 +19,7 @@ from .core.actions import Actions, Session
 from .core.domains import load_registry
 from .core.farm import PROFILE_FIELDS, STATUSES, STYLES, build_plan
 from .core.forms import render_application_html, t
+from .core.limits import DailyLimits
 from .core.offline_agent import OfflineAgent
 from .core.tracker import Tracker
 
@@ -27,6 +28,7 @@ log = logging.getLogger("velan")
 
 registry = load_registry(config.DOMAINS_DIR, config.ENABLED_DOMAINS)
 tracker = Tracker(config.DB_PATH)
+limits = DailyLimits(config.DB_PATH.with_name("usage.db"))
 actions = Actions(registry, tracker)
 offline_agent = OfflineAgent(actions)
 claude_agent = None
@@ -41,6 +43,18 @@ elif config.use_sarvam_chat():
                                answer_seconds=config.ANSWER_SECONDS)
 
 sessions: dict[str, Session] = {}
+
+LIMIT_NOTE = {
+    "en": "(You've used today's AI assistant limit, so I'm answering in simple mode. It resets tomorrow.)",
+    "ta": "(இன்றைய AI உதவி வரம்பு முடிந்தது, அதனால் எளிய முறையில் பதில் சொல்கிறேன். நாளை மீண்டும் கிடைக்கும்.)",
+    "hi": "(आज की AI सहायता की सीमा पूरी हो गई, इसलिए मैं सरल तरीके से जवाब दे रहा हूँ। कल फिर मिलेगी।)",
+}
+
+
+def visitor_ip(request: Request) -> str:
+    """The visitor's address. Behind Render's proxy it is the first X-Forwarded-For entry."""
+    forwarded = request.headers.get("x-forwarded-for", "")
+    return (forwarded.split(",")[0].strip() if forwarded else "") or (request.client.host if request.client else "")
 
 app = FastAPI(title="Velan — voice-first government & farm helper")
 
@@ -101,18 +115,23 @@ def new_session(body: NewSession):
 
 
 @app.post("/api/chat")
-def chat(body: ChatIn):
+def chat(body: ChatIn, request: Request):
     s = _session(body.session_id)
     if body.lang in config.LANGUAGES and body.lang != s.lang:
         s.lang = body.lang
     s.events = []
     agent_used = "offline"
     try:
-        if claude_agent:
+        allowed = bool(claude_agent) and limits.take(
+            "ai", [f"user:{s.user_id}", f"ip:{visitor_ip(request)}"], config.AI_TURNS_PER_VISITOR, config.AI_TURNS_TOTAL)
+        if allowed:
             reply = claude_agent.respond(s, body.text)
             agent_used = claude_agent.name
         else:
             reply = offline_agent.respond(s, body.text)
+            if claude_agent and not s.limit_noticed:   # over today's limit: say so once, keep helping offline
+                s.limit_noticed = True
+                reply = f"{reply} {t(LIMIT_NOTE, s.lang)}"
     except (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.InternalServerError,
             anthropic.AuthenticationError, anthropic.PermissionDeniedError) as e:
         # keep the conversation alive on flaky networks: answer this turn offline
@@ -144,9 +163,14 @@ def forget_topic(session_id: str):
 
 
 @app.post("/api/stt")
-async def stt(audio: UploadFile = File(...), lang: str = Form(config.DEFAULT_LANG)):
+async def stt(request: Request, audio: UploadFile = File(...), lang: str = Form(config.DEFAULT_LANG),
+              user_id: str = Form("")):
     if not speech.stt_enabled():
         raise HTTPException(501, "server speech-to-text not configured; use browser recognition")
+    if not limits.take("stt", [f"user:{user_id}" if user_id else "", f"ip:{visitor_ip(request)}"],
+                       config.STT_PER_VISITOR, config.STT_TOTAL):
+        # over today's limit: the phone falls back to its own (free) speech recognition
+        raise HTTPException(429, "today's speech limit reached; use browser recognition")
     data = await audio.read()
     try:
         return await speech.transcribe(data, audio.filename or "speech.wav", audio.content_type or "audio/wav", lang)

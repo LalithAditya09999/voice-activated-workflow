@@ -742,6 +742,7 @@ async function startServerRecording() {
       const fd = new FormData();
       fd.append("audio", wav, "speech.wav");
       fd.append("lang", state.lang);
+      fd.append("user_id", USER);
       const res = await fetch("/api/stt", { method: "POST", body: fd });
       if (!res.ok) throw new Error(String(res.status));
       const { text } = await res.json();

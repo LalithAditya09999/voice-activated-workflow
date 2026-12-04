@@ -65,6 +65,11 @@ BHASHINI_USER_ID = _secret("BHASHINI_USER_ID")
 BHASHINI_API_KEY = _secret("BHASHINI_API_KEY")
 BHASHINI_PIPELINE_ID = os.environ.get("BHASHINI_PIPELINE_ID", "").strip()
 SPEECH_SECONDS = float(os.environ.get("VELAN_SPEECH_SECONDS", "6"))   # per speech service, before trying the next
+# daily limits on paid AI calls (a public link must not run up the bill); -1 means no limit
+AI_TURNS_PER_VISITOR = int(os.environ.get("VELAN_AI_TURNS_PER_VISITOR", "30"))
+AI_TURNS_TOTAL = int(os.environ.get("VELAN_AI_TURNS_TOTAL", "2000"))
+STT_PER_VISITOR = int(os.environ.get("VELAN_STT_PER_VISITOR", "60"))
+STT_TOTAL = int(os.environ.get("VELAN_STT_TOTAL", "3000"))
 
 
 def use_sarvam_chat() -> bool:

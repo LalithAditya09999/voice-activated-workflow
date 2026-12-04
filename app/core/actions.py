@@ -25,6 +25,7 @@ class Session:
     farming_style: str = "both"           # "organic" | "conventional" | "both" — what advice to lead with
     topic: dict | None = None             # what the conversation is about, for follow-up questions
     pending_crop_question: str = ""       # asked "which crop?", waiting for the answer
+    limit_noticed: bool = False           # told the visitor once that today's AI limit is reached
     messages: list = field(default_factory=list)  # Claude conversation history
     events: list = field(default_factory=list)    # UI events for the current turn
 
