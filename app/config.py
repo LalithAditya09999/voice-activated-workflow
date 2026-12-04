@@ -56,6 +56,15 @@ DEFAULT_LANG = "ta"
 
 # Sarvam chat (docs.sarvam.ai): "sarvam-105b-conversations" is tuned for real-time dialogue
 SARVAM_CHAT_MODEL = os.environ.get("VELAN_SARVAM_MODEL", "sarvam-105b-conversations")
+# how long a farmer waits for the AI answer before Velan answers that turn offline instead
+ANSWER_SECONDS = float(os.environ.get("VELAN_ANSWER_SECONDS", "8"))
+# Sarvam voices cost about ₹1 a reply (Bulbul v3), so they are off unless asked for; the phone's voice is free
+SARVAM_VOICE = os.environ.get("VELAN_SARVAM_VOICE", "").lower() in ("1", "true", "yes", "on")
+# Bhashini (dashboard.bhashini.co.in, free after approval): fallback for listening and speaking
+BHASHINI_USER_ID = _secret("BHASHINI_USER_ID")
+BHASHINI_API_KEY = _secret("BHASHINI_API_KEY")
+BHASHINI_PIPELINE_ID = os.environ.get("BHASHINI_PIPELINE_ID", "").strip()
+SPEECH_SECONDS = float(os.environ.get("VELAN_SPEECH_SECONDS", "6"))   # per speech service, before trying the next
 
 
 def use_sarvam_chat() -> bool:

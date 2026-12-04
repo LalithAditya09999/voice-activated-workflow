@@ -87,8 +87,16 @@ With `SARVAM_API_KEY` set (and no Claude key), Velan talks through Sarvam's `sar
 It is **grounded**: before every turn Velan searches its own checked articles, practical steps and short
 Tamil/Hindi answers and gives them to the model with the question, and the model uses Velan's tools (search,
 forms, My farm) exactly like the Claude mode. The same key switches on Sarvam speech-to-text (Saaras v4, with
-scheme and place names as keyterms) and Tamil voices (Bulbul v3). If Sarvam is down or slow, that turn is
-answered by the offline assistant, so the app keeps working. `scripts/sarvam_first_call.py` is a one-call check.
+scheme and place names as keyterms). Sarvam's Tamil voices (Bulbul v3) cost about ₹1 a reply, so they stay
+off unless `VELAN_SARVAM_VOICE=on`; otherwise the phone's own voice speaks.
+
+**When an answer takes too long:** if Sarvam hasn't answered within `VELAN_ANSWER_SECONDS` (default 8), that
+turn is answered instantly by the offline assistant (same checked facts, less chatty); the conversation
+history is kept. **When listening or speaking is slow:** each speech service gets `VELAN_SPEECH_SECONDS`
+(default 6), then the next takes over: Wispr Flow → Sarvam → **Bhashini** for listening, Sarvam voice (if on)
+→ **Bhashini** for speaking, and finally the phone's own voice (`app/core/bhashini.py`). Bhashini, the
+Government of India's free language platform, has no chat model, so it covers speech only. It needs an
+approved account at dashboard.bhashini.co.in (`BHASHINI_USER_ID`, `BHASHINI_API_KEY`, `BHASHINI_PIPELINE_ID`). `scripts/sarvam_first_call.py` is a one-call check.
 
 ### Voice: Wispr Flow first
 

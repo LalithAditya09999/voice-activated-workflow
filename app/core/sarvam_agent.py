@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import re
+import time
 
 from sarvamai import SarvamAI
 
@@ -56,13 +58,18 @@ class SarvamAgent(ClaudeAgent):
     MAX_STEPS = 8
     HISTORY = 30   # messages kept per conversation (older turns are dropped at a user turn)
 
-    def __init__(self, actions: Actions, model: str, api_key: str, client: SarvamAI | None = None):
+    def __init__(self, actions: Actions, model: str, api_key: str, client: SarvamAI | None = None,
+                 answer_seconds: float = 8.0):
         super().__init__(actions, model, client=object())   # the Anthropic client is never used here
         self.client = client or SarvamAI(api_subscription_key=api_key, timeout=40)
         self.system = self.system + EXTRA
+        # a farmer shouldn't wait long: past this, the turn is answered by the offline assistant instead
+        self.answer_seconds = answer_seconds
 
-    def _call(self, messages: list[dict]):
+    def _call(self, messages: list[dict], seconds_left: float | None = None):
         extra = {} if self.model.endswith("conversations") else {"reasoning_effort": None}   # thinking off: faster replies
+        if seconds_left is not None:
+            extra["request_options"] = {"timeout_in_seconds": max(1, math.ceil(seconds_left)), "max_retries": 0}
         return self.client.chat.completions(model=self.model, messages=messages, tools=FUNCTIONS, tool_choice="auto",
                                             temperature=0.4, max_tokens=900, **extra)
 
@@ -99,10 +106,22 @@ class SarvamAgent(ClaudeAgent):
         if s.form:
             st = self.a.form_status(s)
             note += f" [Active form: {st['form_id']}; next field: {st['next_field']['id'] if st['next_field'] else 'none — ready for read-back'}]"
+        before = list(s.messages)   # if this turn fails or times out, forget only this turn, not the conversation
+        try:
+            return self._turn(s, note, text)
+        except Exception:
+            s.messages = before
+            raise
+
+    def _turn(self, s: Session, note: str, text: str) -> str:
         s.messages = self._trim(s.messages + [{"role": "user", "content": f"{note}\n{text}{self._notes(s, text)}"}])
 
+        started = time.monotonic()
         for _ in range(self.MAX_STEPS):
-            response = self._call([{"role": "system", "content": self.system}] + s.messages)
+            left = self.answer_seconds - (time.monotonic() - started)
+            if left < 0.5:
+                raise TimeoutError(f"no answer within {self.answer_seconds:.0f}s")
+            response = self._call([{"role": "system", "content": self.system}] + s.messages, left)
             msg = response.choices[0].message
             calls = msg.tool_calls or []
             if not calls:

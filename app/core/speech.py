@@ -18,7 +18,13 @@ import os
 
 import httpx2 as httpx
 
-from ..config import LANGUAGES, SARVAM_API_KEY, WISPR_API_KEY, WISPR_API_URL
+import asyncio
+import logging
+
+from . import bhashini
+from ..config import LANGUAGES, SARVAM_API_KEY, SARVAM_VOICE, SPEECH_SECONDS, WISPR_API_KEY, WISPR_API_URL
+
+log = logging.getLogger("velan.speech")
 
 BASE = "https://api.sarvam.ai"
 STT_MODEL = "saaras:v4"         # Sarvam speech-to-text (docs.sarvam.ai, Dec 2026)
@@ -35,8 +41,32 @@ DICTIONARY = [
 ]
 
 
+def _listeners() -> list[str]:
+    """Speech-to-text services in order of preference; each later one is the fallback for the one before."""
+    order = []
+    if WISPR_API_KEY:
+        order.append("wispr")
+    if SARVAM_API_KEY:
+        order.append("sarvam")
+    if bhashini.enabled():
+        order.append("bhashini")
+    return order
+
+
+def _voices() -> list[str]:
+    """Text-to-speech services in order. Sarvam voices cost about ₹1 a reply, so only with VELAN_SARVAM_VOICE;
+    Bhashini is free. With neither, the phone's own voice speaks."""
+    order = []
+    if SARVAM_API_KEY and SARVAM_VOICE:
+        order.append("sarvam")
+    if bhashini.enabled():
+        order.append("bhashini")
+    return order
+
+
 def stt_provider() -> str | None:
-    return "wispr" if WISPR_API_KEY else ("sarvam" if SARVAM_API_KEY else None)
+    listeners = _listeners()
+    return listeners[0] if listeners else None
 
 
 def stt_enabled() -> bool:
@@ -44,11 +74,23 @@ def stt_enabled() -> bool:
 
 
 def tts_enabled() -> bool:
-    return bool(SARVAM_API_KEY)
+    return bool(_voices())
 
 
 def enabled() -> bool:   # kept for older callers
     return stt_enabled() or tts_enabled()
+
+
+async def _first_that_works(attempts: list[tuple[str, object]]):
+    """Try each service for at most SPEECH_SECONDS; a slow or failing one hands over to the next."""
+    last: Exception | None = None
+    for name, make_call in attempts:
+        try:
+            return await asyncio.wait_for(make_call(), timeout=SPEECH_SECONDS)
+        except Exception as e:   # includes asyncio.TimeoutError
+            log.warning("speech service %s failed or too slow (%s); trying the next", name, type(e).__name__)
+            last = e
+    raise last or RuntimeError("no speech service configured")
 
 
 def wispr_request(wav_16k: bytes, lang: str | None) -> dict:
@@ -78,13 +120,12 @@ def _headers() -> dict:
 
 async def transcribe(audio: bytes, filename: str, content_type: str, lang: str | None) -> dict:
     """The browser sends 16 kHz mono WAV (converted on the phone), which every provider accepts."""
-    if WISPR_API_KEY:
-        try:
-            return await _wispr_transcribe(audio, lang)
-        except Exception:
-            if not SARVAM_API_KEY:
-                raise
-    return await _sarvam_transcribe(audio, filename, content_type, lang)
+    calls = {
+        "wispr": lambda: _wispr_transcribe(audio, lang),
+        "sarvam": lambda: _sarvam_transcribe(audio, filename, content_type, lang),
+        "bhashini": lambda: bhashini.transcribe(audio, lang if lang in LANGUAGES else "ta"),
+    }
+    return await _first_that_works([(name, calls[name]) for name in _listeners()])
 
 
 async def _sarvam_transcribe(audio: bytes, filename: str, content_type: str, lang: str | None) -> dict:
@@ -101,6 +142,11 @@ async def _sarvam_transcribe(audio: bytes, filename: str, content_type: str, lan
 
 
 async def synthesize(text: str, lang: str) -> bytes:
+    calls = {"sarvam": lambda: _sarvam_synthesize(text, lang), "bhashini": lambda: bhashini.synthesize(text, lang)}
+    return await _first_that_works([(name, calls[name]) for name in _voices()])
+
+
+async def _sarvam_synthesize(text: str, lang: str) -> bytes:
     payload = {
         "text": text[:1500],
         "target_language_code": LANGUAGES.get(lang, LANGUAGES["en"])["bcp47"],

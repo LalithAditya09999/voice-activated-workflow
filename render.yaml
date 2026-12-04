@@ -15,3 +15,10 @@ services:
       # optional: paste your Sarvam key in the Render dashboard for natural conversation and Tamil voices
       - key: SARVAM_API_KEY
         sync: false
+      # optional, free once approved: Bhashini as the fallback for listening and speaking
+      - key: BHASHINI_USER_ID
+        sync: false
+      - key: BHASHINI_API_KEY
+        sync: false
+      - key: BHASHINI_PIPELINE_ID
+        sync: false

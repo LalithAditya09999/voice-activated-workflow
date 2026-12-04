@@ -37,7 +37,8 @@ if config.use_claude():
 elif config.use_sarvam_chat():
     from .core.sarvam_agent import SarvamAgent
 
-    claude_agent = SarvamAgent(actions, config.SARVAM_CHAT_MODEL, config.SARVAM_API_KEY)
+    claude_agent = SarvamAgent(actions, config.SARVAM_CHAT_MODEL, config.SARVAM_API_KEY,
+                               answer_seconds=config.ANSWER_SECONDS)
 
 sessions: dict[str, Session] = {}
 
@@ -123,8 +124,7 @@ def chat(body: ChatIn):
     except Exception as e:   # Sarvam (or any AI service) down or slow: answer this turn offline
         if not claude_agent or claude_agent.name == "claude":
             raise
-        log.warning("%s unavailable (%s); answering offline", claude_agent.name, type(e).__name__)
-        s.messages = []
+        log.warning("%s unavailable or too slow (%s); answering offline", claude_agent.name, type(e).__name__)
         reply = offline_agent.respond(s, body.text)
     return {
         "reply": reply,
