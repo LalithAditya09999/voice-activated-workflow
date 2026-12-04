@@ -13,15 +13,17 @@ models or field names have changed (they're isolated here so that's a one-file f
 from __future__ import annotations
 
 import base64
+import json
+import os
 
 import httpx2 as httpx
 
 from ..config import LANGUAGES, SARVAM_API_KEY, WISPR_API_KEY, WISPR_API_URL
 
 BASE = "https://api.sarvam.ai"
-STT_MODEL = "saarika:v2.5"
-TTS_MODEL = "bulbul:v2"
-TTS_SPEAKER = "anushka"
+STT_MODEL = "saaras:v4"         # Sarvam speech-to-text (docs.sarvam.ai, Dec 2026)
+TTS_MODEL = "bulbul:v3"         # Sarvam text-to-speech
+TTS_SPEAKER = os.environ.get("VELAN_TTS_SPEAKER", "kavitha")
 
 
 # words Velan's users say that a general speech model often gets wrong
@@ -86,7 +88,10 @@ async def transcribe(audio: bytes, filename: str, content_type: str, lang: str |
 
 
 async def _sarvam_transcribe(audio: bytes, filename: str, content_type: str, lang: str | None) -> dict:
-    data = {"model": STT_MODEL, "language_code": LANGUAGES[lang]["bcp47"] if lang in LANGUAGES else "unknown"}
+    data = {"model": STT_MODEL, "mode": "transcribe",
+            "language_code": LANGUAGES[lang]["bcp47"] if lang in LANGUAGES else "unknown",
+            # scheme, place and document names a general model mishears (Saaras v4 keyterms, max 50)
+            "keyterms": json.dumps(DICTIONARY[:50], ensure_ascii=False)}
     async with httpx.AsyncClient(timeout=30) as client:
         r = await client.post(f"{BASE}/speech-to-text", headers=_headers(), data=data,
                               files={"file": (filename, audio, content_type)})

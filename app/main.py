@@ -34,6 +34,10 @@ if config.use_claude():
     from .core.claude_agent import ClaudeAgent
 
     claude_agent = ClaudeAgent(actions, config.MODEL)
+elif config.use_sarvam_chat():
+    from .core.sarvam_agent import SarvamAgent
+
+    claude_agent = SarvamAgent(actions, config.SARVAM_CHAT_MODEL, config.SARVAM_API_KEY)
 
 sessions: dict[str, Session] = {}
 
@@ -66,8 +70,8 @@ def _session(session_id: str) -> Session:
 @app.get("/api/config")
 def get_config():
     return {
-        "agent": "claude" if claude_agent else "offline",
-        "model": config.MODEL if claude_agent else None,
+        "agent": claude_agent.name if claude_agent else "offline",
+        "model": claude_agent.model if claude_agent else None,
         "server_speech": speech.enabled(),
         "server_stt": speech.stt_enabled(),
         "server_tts": speech.tts_enabled(),
@@ -105,7 +109,7 @@ def chat(body: ChatIn):
     try:
         if claude_agent:
             reply = claude_agent.respond(s, body.text)
-            agent_used = "claude"
+            agent_used = claude_agent.name
         else:
             reply = offline_agent.respond(s, body.text)
     except (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.InternalServerError,
@@ -116,6 +120,12 @@ def chat(body: ChatIn):
     except anthropic.APIStatusError as e:
         log.error("Claude API error %s: %s", e.status_code, e.message)
         raise HTTPException(502, "assistant error") from e
+    except Exception as e:   # Sarvam (or any AI service) down or slow: answer this turn offline
+        if not claude_agent or claude_agent.name == "claude":
+            raise
+        log.warning("%s unavailable (%s); answering offline", claude_agent.name, type(e).__name__)
+        s.messages = []
+        reply = offline_agent.respond(s, body.text)
     return {
         "reply": reply,
         "agent": agent_used,

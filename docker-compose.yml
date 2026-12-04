@@ -11,6 +11,7 @@ services:
       VELAN_MODEL: ${VELAN_MODEL:-claude-opus-5-5}
       WISPR_API_KEY: ${WISPR_API_KEY:-}
       SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      VELAN_SARVAM_MODEL: ${VELAN_SARVAM_MODEL:-sarvam-105b-conversations}
       VELAN_DOMAINS: ${VELAN_DOMAINS:-farmer,citizen}
     volumes:
       - velan-data:/app/data

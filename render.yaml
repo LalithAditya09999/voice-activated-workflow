@@ -12,3 +12,6 @@ services:
       # paste your Wispr Flow API key in the Render dashboard (Environment); leave empty to use browser speech
       - key: WISPR_API_KEY
         sync: false
+      # optional: paste your Sarvam key in the Render dashboard for natural conversation and Tamil voices
+      - key: SARVAM_API_KEY
+        sync: false

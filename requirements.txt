@@ -4,3 +4,4 @@ anthropic>=2.0
 httpx2
 python-multipart
 pytest
+sarvamai

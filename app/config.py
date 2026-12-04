@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def _load_dotenv() -> None:
     env_file = ROOT / ".env"
-    if not env_file.exists():
+    if not env_file.exists() or os.environ.get("VELAN_IGNORE_DOTENV"):   # tests never use real keys
         return
     for line in env_file.read_text(encoding="utf-8").splitlines():
         line = line.strip()
@@ -52,6 +52,17 @@ LANGUAGES = {
     "en": {"name": "English", "bcp47": "en-IN"},
 }
 DEFAULT_LANG = "ta"
+
+
+# Sarvam chat (docs.sarvam.ai): "sarvam-105b-conversations" is tuned for real-time dialogue
+SARVAM_CHAT_MODEL = os.environ.get("VELAN_SARVAM_MODEL", "sarvam-105b-conversations")
+
+
+def use_sarvam_chat() -> bool:
+    """VELAN_AGENT=sarvam, or auto with a Sarvam key and no Claude key."""
+    if AGENT_MODE == "sarvam":
+        return bool(SARVAM_API_KEY)
+    return AGENT_MODE == "auto" and bool(SARVAM_API_KEY) and not ANTHROPIC_API_KEY
 
 
 def use_claude() -> bool:

@@ -6,6 +6,7 @@ import secrets
 from dataclasses import dataclass, field
 
 from .domains import Registry
+from . import howto
 from .eligibility import evaluate
 from .farm import PROFILE_FIELDS, FarmStore, build_plan
 from .forms import FieldError, FormSession, message, t
@@ -50,10 +51,18 @@ class Actions:
         crops = [c["crop"] for c in self.farm.get(s.user_id)["crops"]]
         hits = self.reg.search(query, k, prefer=crops)
         s.emit("sources", [{"id": d.id, "title": d.title, "source": d.source, "verified": d.verified} for d, _ in hits])
+        out = {}
+        card = howto.match(self.reg.howto, query)
+        if card:   # a checked "what to do" answer for this exact problem, in the user's language
+            lead, _spoken, steps = howto.render(card, s.lang)
+            out["practical_steps"] = {"lead": lead, "steps": steps, "from_article": card["doc"]}
+            s.emit("steps", {"lead": lead, "spoken": "", "items": steps})
         return {
+            **out,
             "results": [
                 {"id": d.id, "title": d.title, "summary": t(d.summary, s.lang) if d.summary else "",
                  "best_passage": self.reg.best_passage(d.id, query),
+                 "short_answers": {k: t(v, s.lang) for k, v in self.reg.facts.get(d.id, {}).items()},
                  "content": d.body, "source": d.source, "verified": d.verified,
                  "last_checked": d.last_checked or "not yet checked against the official source"}
                 for d, _ in hits

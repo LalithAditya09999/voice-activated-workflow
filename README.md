@@ -80,6 +80,16 @@ longer ends with "confirm the rules at the office"; scheme answers still do.
 To add one: copy a card in `howto.json`, set `doc` to the article it comes from, list the trigger words in
 `when` (one group per idea, e.g. the crop and the problem), and write the steps in all three languages.
 
+### Conversation mode with Sarvam AI
+
+With `SARVAM_API_KEY` set (and no Claude key), Velan talks through Sarvam's `sarvam-105b-conversations` model
+(`app/core/sarvam_agent.py`): natural, everyday Tamil, Hindi and English, with follow-ups that keep the thread.
+It is **grounded**: before every turn Velan searches its own checked articles, practical steps and short
+Tamil/Hindi answers and gives them to the model with the question, and the model uses Velan's tools (search,
+forms, My farm) exactly like the Claude mode. The same key switches on Sarvam speech-to-text (Saaras v4, with
+scheme and place names as keyterms) and Tamil voices (Bulbul v3). If Sarvam is down or slow, that turn is
+answered by the offline assistant, so the app keeps working. `scripts/sarvam_first_call.py` is a one-call check.
+
 ### Voice: Wispr Flow first
 
 Velan listens through **Wispr Flow** when `WISPR_API_KEY` is set (`app/core/speech.py`). The phone records,
