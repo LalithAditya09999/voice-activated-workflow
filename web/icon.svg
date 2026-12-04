@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#1f6f43"/><path d="M32 50V26" stroke="#f0bd45" stroke-width="4" stroke-linecap="round"/><path d="M32 34c-8 0-13-6-13-14 8 0 13 6 13 14Zm0-4c0-8 5-14 13-14 0 8-5 14-13 14Z" fill="#f0bd45"/><path d="M18 46c4-3 9-4 14-4s10 1 14 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Velan app icon: the kolam mark in turmeric on deep green. The mark sits inside the central
+       60% so it survives Android's maskable crop. -->
+  <rect width="512" height="512" rx="112" fill="#153C25"/>
+  <g transform="translate(112 112) scale(6)" color="#D9952B">
+    <g fill="currentColor"><circle cx="12" cy="12" r="2.4"/><circle cx="24" cy="12" r="2.4"/><circle cx="36" cy="12" r="2.4"/><circle cx="12" cy="24" r="2.4"/><circle cx="24" cy="24" r="2.4"/><circle cx="36" cy="24" r="2.4"/><circle cx="12" cy="36" r="2.4"/><circle cx="24" cy="36" r="2.4"/><circle cx="36" cy="36" r="2.4"/></g>
+    <path d="M24 4c6 4 6 12 0 16-6-4-6-12 0-16zM24 28c6 4 6 12 0 16-6-4-6-12 0-16zM4 24c4-6 12-6 16 0-4 6-12 6-16 0zM28 24c4-6 12-6 16 0-4 6-12 6-16 0z" fill="none" stroke="currentColor" stroke-width="2"/>
+  </g>
+</svg>

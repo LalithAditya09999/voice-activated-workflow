@@ -56,6 +56,8 @@ const UI = {
   speechKeyNotSet: { en: "Speech key not set: using this phone's own voice recognition.", ta: "பேச்சு சாவி அமைக்கப்படவில்லை: இந்த போனின் குரல் அறிதல் பயன்படுத்தப்படுகிறது.", hi: "स्पीच कुंजी सेट नहीं है: फ़ोन की अपनी आवाज़ पहचान इस्तेमाल हो रही है।" },
   wisprOn: { en: "Listening by Wispr Flow.", ta: "குரலைக் கேட்பது: Wispr Flow.", hi: "आवाज़ सुनना: Wispr Flow." },
   voiceBy: { en: "Voice by Wispr Flow", ta: "குரல்: Wispr Flow", hi: "आवाज़: Wispr Flow" },
+  offline: { en: "No internet connection. Check your signal and try again.", ta: "இணைய இணைப்பு இல்லை. சிக்னலைப் பார்த்து மீண்டும் முயலுங்கள்.", hi: "इंटरनेट कनेक्शन नहीं है। सिग्नल देखकर फिर से कोशिश करें।" },
+  serverError: { en: "Something went wrong on our side. Please try again.", ta: "எங்கள் பக்கம் ஏதோ தவறு நடந்தது. மீண்டும் முயலுங்கள்.", hi: "हमारी तरफ़ कुछ गड़बड़ हुई। कृपया फिर से कोशिश करें।" },
   whatToDo: { en: "What to do", ta: "என்ன செய்ய வேண்டும்", hi: "क्या करें" },
   talkingAbout: { en: "Talking about", ta: "பேசுவது", hi: "विषय" },
   newTopic: { en: "New topic", ta: "புதிய கேள்வி", hi: "नया विषय" },
@@ -597,6 +599,7 @@ async function sendText(text) {
   app.classList.add("busy");
   setLive("thinking");
   try {
+    if (!state.sessionId) await newSession();
     const res = await api("/api/chat", { session_id: state.sessionId, text, lang: state.lang });
     if (!res.events.some((ev) => ev.type === "topic")) renderTopic(null);
     renderTask(res.form);
@@ -633,7 +636,8 @@ async function sendText(text) {
     speak(res.reply);
   } catch (err) {
     if (String(err).startsWith("Error: 404")) { await newSession(); }
-    else { showReply("⚠️ " + err.message); setLive("tap"); }
+    else if (err instanceof TypeError || !navigator.onLine) { showReply(tr("offline")); setLive("tap"); }   // no signal
+    else { showReply(tr("serverError")); setLive("tap"); }
   } finally {
     state.busy = false;
     app.classList.remove("busy");
@@ -777,6 +781,12 @@ async function toWav16k(blob) {
   return new Blob([buf], { type: "audio/wav" });
 }
 
+function showOffline() {
+  state.sessionId = null;
+  showHome(true);
+  setLive(null, tr("offline"));
+}
+
 function didNotCatch() {
   showHome(false);
   showReply(tr("heardNothing"));
@@ -854,11 +864,16 @@ function renderModeChip() {
 }
 
 /* ---------------- start ---------------- */
+const DEFAULT_CONFIG = { agent: "offline", server_stt: false, server_tts: false,
+  languages: { ta: { bcp47: "ta-IN" }, hi: { bcp47: "hi-IN" }, en: { bcp47: "en-IN" } } };
+
 (async function boot() {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   if ("speechSynthesis" in window) speechSynthesis.getVoices();
-  state.config = await api("/api/config");
+  // draw the home screen even with no signal; the answers need the server, so say so plainly
+  try { state.config = await api("/api/config"); } catch { state.config = DEFAULT_CONFIG; }
   applyLang();
   await loadServices();
-  await newSession();
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  try { await newSession(); } catch { showOffline(); }
 })();
+window.addEventListener("online", async () => { if (!state.sessionId) { try { await newSession(); } catch { /* still offline */ } } });

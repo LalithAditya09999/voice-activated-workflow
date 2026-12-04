@@ -1,9 +1,20 @@
 {
-  "name": "Velan — voice helper for farmers & citizens",
+  "id": "/",
+  "name": "Velan — வேலன்",
   "short_name": "Velan",
+  "description": "Voice helper for farmers and citizens in Tamil Nadu: schemes, applications and farming advice in Tamil, Hindi and English.",
+  "lang": "ta",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f4ea",
-  "theme_color": "#1f6f43",
-  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+  "orientation": "portrait",
+  "background_color": "#F5F0E6",
+  "theme_color": "#F5F0E6",
+  "categories": ["productivity", "utilities", "education"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
 }
