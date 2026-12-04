@@ -10,6 +10,9 @@ Run it on your own computer: data.gov.in often refuses connections from outside 
   # 1. Get a free key: sign in at https://data.gov.in -> My Account -> generate API key
   python scripts/collect_farmer_questions.py kcc --api-key YOUR_KEY --districts THENI,MADURAI
   python scripts/collect_farmer_questions.py kcc --api-key YOUR_KEY --fields      # just show the columns
+  python scripts/collect_farmer_questions.py kcc --api-key YOUR_KEY              # every Tamil Nadu record
+  python scripts/collect_farmer_questions.py kcc --api-key YOUR_KEY --state ALL  # all of India (very large)
+  # A long download that stops (network, server) carries on where it left off: run the same command again.
   # 2. optional
   python scripts/collect_farmer_questions.py youtube --api-key YOUR_YOUTUBE_KEY
 
@@ -65,7 +68,7 @@ def pick(rec: dict, *names: str) -> str:
 def kcc(args):
     base = f"https://api.data.gov.in/resource/{args.resource}"
     params = {"api-key": args.api_key, "format": "json", "limit": args.page}
-    if args.state:
+    if args.state and args.state.upper() != "ALL":
         params[f"filters[{args.state_field}]"] = args.state
     first = get_json(base + "?" + urllib.parse.urlencode({**params, "limit": 3}))
     if "records" not in first:
@@ -83,10 +86,28 @@ def kcc(args):
     districts = {d.strip().upper() for d in args.districts.split(",") if d.strip()}
     OUT.mkdir(parents=True, exist_ok=True)
     out_path = OUT / "kcc_questions.jsonl"
+    progress = OUT / "kcc_progress.json"       # where a long download stopped, so it can carry on
+    total = int(first.get("total") or 0)
+    limit = args.max if args.max > 0 else total or 10**9
     seen, kept, offset = set(), 0, 0
-    with out_path.open("w", encoding="utf-8") as out:
-        while offset < args.max:
-            page = get_json(base + "?" + urllib.parse.urlencode({**params, "offset": offset}))
+    mode = "w"
+    if args.resume and out_path.exists() and progress.exists():
+        state = json.loads(progress.read_text(encoding="utf-8"))
+        if state.get("params") == {k: v for k, v in params.items() if k != "api-key"}:
+            offset = state["offset"]
+            for line in out_path.open(encoding="utf-8"):
+                seen.add(json.loads(line)["text"].lower())
+            kept, mode = len(seen), "a"
+            print(f"resuming at record {offset} with {kept} questions already saved")
+        else:
+            print("previous download used different settings; starting over")
+    with out_path.open(mode, encoding="utf-8") as out:
+        while offset < limit:
+            try:
+                page = get_json(base + "?" + urllib.parse.urlencode({**params, "offset": offset}), tries=8)
+            except Exception as e:
+                out.flush()
+                sys.exit(f"stopped at record {offset} ({e}). Run the same command again to carry on.")
             recs = page.get("records", [])
             if not recs:
                 break
@@ -109,7 +130,10 @@ def kcc(args):
                 }, ensure_ascii=False) + "\n")
                 kept += 1
             offset += len(recs)
-            print(f"  read {offset}, kept {kept}")
+            out.flush()
+            progress.write_text(json.dumps({"offset": offset, "params": {k: v for k, v in params.items()
+                                                                          if k != "api-key"}}), encoding="utf-8")
+            print(f"  read {offset}" + (f" of {total}" if total else "") + f", kept {kept}")
             time.sleep(args.delay)   # be polite to the government server
     print(f"saved {kept} questions -> {out_path.relative_to(ROOT)}")
 
@@ -231,7 +255,9 @@ def main():
     k.add_argument("--state", default="TAMILNADU")
     k.add_argument("--state-field", default="StateName")
     k.add_argument("--districts", default="", help="e.g. THENI,MADURAI (empty = whole state)")
-    k.add_argument("--max", type=int, default=50000)
+    k.add_argument("--max", type=int, default=0, help="records to read; 0 = everything")
+    k.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True,
+                   help="carry on from where the last run stopped (default); --no-resume starts over")
     k.add_argument("--page", type=int, default=500)
     k.add_argument("--delay", type=float, default=1.0)
     k.add_argument("--fields", action="store_true", help="only show the dataset's columns and a sample")
