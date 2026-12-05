@@ -76,7 +76,12 @@ def main():
     for p in sorted((ROOT / "data" / "collected").glob("*.json")):
         if p.name == "kcc_questions.json":
             continue
-        for r in json.loads(p.read_text(encoding="utf-8")):
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(data, list):                 # e.g. kcc_progress.json, the downloader's bookmark
+            continue
+        for r in data:
+            if not isinstance(r, dict):
+                continue
             if r.get("article"):                       # KCC questions labelled by crop / query type
                 rows.append((r["text"], r["article"]))
             elif r.get("topic") in TOPIC_TO_ARTICLE:   # YouTube comments labelled by search topic
